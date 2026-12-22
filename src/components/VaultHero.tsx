@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, FileText } from '@phosphor-icons/react';
+import { ArrowDown, ArrowUpRight, FileText, Sparkle } from '@phosphor-icons/react';
 import { CORE_DISCIPLINES, PORTFOLIO_TICKER, STUDENT_PROFILE } from '../data/vault';
 import { HeroLivingBackdrop } from './HeroLivingBackdrop';
 import { Magnetic, RevealWords } from './MotionPrimitives';
@@ -7,73 +7,75 @@ import { ThreeCardStage } from './ThreeCardStage';
 
 interface VaultHeroProps {
   onOpenCv: () => void;
+  theme: 'light' | 'dark';
 }
 
-export function VaultHero({ onOpenCv }: VaultHeroProps) {
+export function VaultHero({ onOpenCv, theme }: VaultHeroProps) {
   const [focusedCard, setFocusedCard] = useState<number>(0);
 
   return (
-    <div id="beranda" className="relative overflow-hidden bg-[var(--soot)] pt-[68px]">
-      {/* Real GLSL Volumetric Smoke + Vivid Painted Turquoise/Ember Sky + Fireflies */}
-      <HeroLivingBackdrop />
+    <div id="beranda" className="relative overflow-hidden bg-canvas pt-[70px]">
+      {/* Soft Silk-Aurora & Watercolor Mist WebGL Backdrop (Adapts to Light & Dark Mode) */}
+      <HeroLivingBackdrop theme={theme} />
 
       {/* Main Official Student Portfolio Hero */}
-      <section className="vault-wrap relative z-10 flex min-h-[calc(100vh-68px)] flex-col justify-between py-10 lg:py-12">
-        <div className="my-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+      <section className="studio-wrap relative z-10 flex min-h-[calc(100vh-70px)] flex-col justify-between py-10 lg:py-12">
+        <div className="my-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Nada Salsabilah Verified Identity */}
           <div className="lg:col-span-5">
-            <div className="vault-eyebrow">
+            <div className="studio-eyebrow">
               <span>
-                S1 SISTEM INFORMASI · SEMESTER 5 · {STUDENT_PROFILE.universityShort}
+                S1 Sistem Informasi · Semester 5 · {STUDENT_PROFILE.universityShort}
               </span>
             </div>
 
             <div className="mt-5">
               <RevealWords
                 as="h1"
-                text="NADA"
-                className="vault-h1 text-[4rem] tracking-[-0.03em] sm:text-[5.2rem] xl:text-[5.9rem]"
+                text="Nada"
+                italicWord="Salsabilah"
+                className="studio-h1 text-[3.2rem] sm:text-[4.1rem] xl:text-[4.6rem]"
               />
-              <p className="mt-1 font-display text-xl tracking-[0.18em] text-[var(--gold-2)] sm:text-2xl">
-                SALSABILAH
+              <p className="mt-3 text-lg font-medium text-ink sm:text-xl">
+                {STUDENT_PROFILE.headline}
               </p>
-              <p className="mt-3 font-serif text-xl leading-snug text-[var(--vellum)] sm:text-2xl">
-                <span className="vault-italic-gold">UI/UX Designer</span> &amp; Web Developer
-                <span className="block text-base text-[var(--vellum-2)] sm:text-lg">
-                  {STUDENT_PROFILE.university} · IPK {STUDENT_PROFILE.gpa}
-                </span>
-              </p>
+              <div className="mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-surface/85 px-3.5 py-1.5 text-xs font-medium text-ink-muted backdrop-blur-sm">
+                <Sparkle size={13} weight="fill" className="text-rosebrand" aria-hidden="true" />
+                <span>{STUDENT_PROFILE.university}</span>
+                <span aria-hidden="true" className="text-ink-subtle">·</span>
+                <span className="font-semibold text-rosebrand">IPK {STUDENT_PROFILE.gpa}</span>
+              </div>
             </div>
 
-            <p className="mt-5 max-w-[42ch] font-serif text-[16.5px] leading-[1.68] text-[var(--vellum-2)] drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
+            <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.72] text-ink-muted">
               {STUDENT_PROFILE.objective}
             </p>
 
             {/* Primary CTA + View CV + Scroll cue */}
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Magnetic>
-                <a href="#portofolio" className="btn-vault-gold">
+                <a href="#portofolio" className="btn-studio-primary">
                   <span>Lihat Portofolio</span>
-                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                 </a>
               </Magnetic>
 
               <button
                 type="button"
                 onClick={onOpenCv}
-                className="inline-flex min-h-[46px] items-center gap-2 border border-gold/45 bg-soot/65 px-5 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[var(--vellum)] backdrop-blur-sm transition-colors hover:border-[var(--gold-2)] hover:text-[var(--gold-2)]"
+                className="btn-studio-secondary"
               >
-                <FileText size={14} aria-hidden="true" />
+                <FileText size={15} aria-hidden="true" />
                 <span>Lihat CV</span>
               </button>
 
               <a
                 href="#tentang"
-                className="group inline-flex items-center gap-1.5 font-mono text-[10px] font-light uppercase tracking-[0.24em] text-[var(--vellum-2)] transition-colors hover:text-[var(--gold-2)]"
+                className="group inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-ink-muted transition-colors hover:text-rosebrand"
               >
-                <span>Tentang</span>
+                <span>Tentang Saya</span>
                 <ArrowDown
-                  size={12}
+                  size={13}
                   className="transition-transform group-hover:translate-y-0.5"
                   aria-hidden="true"
                 />
@@ -81,14 +83,18 @@ export function VaultHero({ onOpenCv }: VaultHeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Illuminated Painted Three.js 3D Competency Card Fan */}
+          {/* Right Column: Clean Editorial Three.js 3D Competency Cards (No Fantasy Characters) */}
           <div className="relative lg:col-span-7">
-            <ThreeCardStage activeIndex={focusedCard} onSelectIndex={setFocusedCard} />
+            <ThreeCardStage
+              activeIndex={focusedCard}
+              onSelectIndex={setFocusedCard}
+              theme={theme}
+            />
           </div>
         </div>
 
         {/* Bottom 4-Column Competency Index Dock synced to Three.js 3D Cards */}
-        <div className="mt-8 grid grid-cols-2 border-t border-[var(--hair)] bg-soot/65 backdrop-blur-md lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CORE_DISCIPLINES.map((disc, idx) => {
             const isActive = focusedCard === idx;
             return (
@@ -98,57 +104,43 @@ export function VaultHero({ onOpenCv }: VaultHeroProps) {
                 onMouseEnter={() => setFocusedCard(idx)}
                 onClick={() => setFocusedCard(idx)}
                 aria-pressed={isActive}
-                className={`group relative border-b border-r border-[var(--hair)] px-5 py-4 text-left transition-colors duration-300 last:border-r-0 lg:border-b-0 ${
-                  isActive ? 'bg-crypt/85' : 'hover:bg-crypt/55'
+                className={`group relative rounded-2xl border p-4 text-left backdrop-blur-md transition-all duration-300 ${
+                  isActive
+                    ? 'border-[var(--color-border-strong)] bg-surface shadow-[var(--card-shadow)]'
+                    : 'border-line/10 bg-surface/65 hover:border-[var(--color-border-strong)] hover:bg-surface/90'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300 ${
-                    isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-45'
-                  }`}
-                  style={{ backgroundColor: disc.color }}
-                />
-
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[9.5px] font-light uppercase tracking-[0.24em] text-[var(--gold)]">
-                    {disc.tag.split(' · ')[0]}
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-rosebrand">
+                    {disc.code} · {disc.tag}
                   </span>
                   <span
-                    className="h-2 w-2 rotate-45 border border-vellum/35"
+                    className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: disc.color }}
                     aria-hidden="true"
                   />
                 </div>
 
-                <p
-                  className={`mt-1.5 font-display text-sm tracking-[0.05em] transition-colors ${
-                    isActive
-                      ? 'text-[var(--gold-2)]'
-                      : 'text-[var(--vellum)] group-hover:text-[var(--gold-2)]'
-                  }`}
-                >
+                <p className="mt-2 font-display text-[17px] font-medium text-ink transition-colors group-hover:text-rosebrand">
                   {disc.title}
                 </p>
-                <p className="mt-0.5 font-serif text-xs italic text-[var(--vellum-2)]">
-                  {disc.subtitle}
-                </p>
+                <p className="mt-0.5 text-xs text-ink-muted">{disc.subtitle}</p>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Seamless Slow Horizontal Marquee */}
-      <div className="relative z-10 overflow-hidden border-y border-[var(--hair)] bg-pitch/90 py-3.5">
-        <div className="oath-track">
+      {/* Seamless Editorial Marquee */}
+      <div className="relative z-10 overflow-hidden border-y border-line/10 bg-surface/75 py-3.5 backdrop-blur-sm">
+        <div className="marquee-track">
           {[...PORTFOLIO_TICKER, ...PORTFOLIO_TICKER].map((item, idx) => (
             <span
               key={idx}
-              className="mx-8 inline-flex items-center gap-8 font-mono text-[10.5px] font-light uppercase tracking-[0.28em] text-[var(--mute)]"
+              className="mx-7 inline-flex items-center gap-7 text-xs font-medium tracking-[0.04em] text-ink-muted"
             >
               <span>{item}</span>
-              <span className="h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-rosebrand/60" aria-hidden="true" />
             </span>
           ))}
         </div>

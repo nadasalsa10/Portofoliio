@@ -1,10 +1,14 @@
 import { BestsellerBooks } from '../shaders/bestseller-books/BestsellerBooks';
 import '../shaders/threeui.css';
 
-export function Scene() {
+interface SceneProps {
+  background?: 'dark' | 'light';
+}
+
+export function Scene({ background = 'light' }: SceneProps) {
   return (
     <div className="shader-frame">
-      <BestsellerBooks />
+      <BestsellerBooks background={background} />
     </div>
   );
 }

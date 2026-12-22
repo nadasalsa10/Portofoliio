@@ -47,24 +47,24 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
         aria-hidden="true"
       />
 
-      <div className="gb relative z-10 w-full max-w-3xl overflow-hidden bg-[var(--modal-bg)] shadow-[0_40px_110px_rgba(0,0,0,0.95)]">
+      <div className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-[var(--color-border-strong)] bg-surface shadow-2xl">
         <div className="max-h-[86vh] overflow-y-auto p-6 sm:p-10">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--hair)] pb-6">
+          <div className="flex items-start justify-between gap-4 border-b border-line/10 pb-6">
             <div>
-              <p className="font-mono text-[10px] font-light uppercase tracking-[0.28em] text-[var(--gold)]">
-                CURRICULUM VITAE · OFFICIAL DOSSIER
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-rosebrand">
+                Curriculum Vitae · Resmi
               </p>
               <h2
                 id="cv-modal-title"
-                className="mt-2 font-display text-2xl tracking-[0.06em] text-[var(--vellum)] sm:text-3xl"
+                className="mt-1.5 font-display text-2xl font-medium text-ink sm:text-3xl"
               >
                 {STUDENT_PROFILE.name}
               </h2>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--gold-2)]">
+              <p className="mt-1 text-sm font-medium text-rosebrand">
                 {STUDENT_PROFILE.headline}
               </p>
-              <p className="mt-2 font-mono text-[10px] text-[var(--mute)]">
+              <p className="mt-2 text-xs text-ink-subtle">
                 {STUDENT_PROFILE.email} · {STUDENT_PROFILE.phone} · {STUDENT_PROFILE.location}
               </p>
             </div>
@@ -74,36 +74,39 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Tutup pratinjau CV"
-              className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--hair)] bg-[var(--pitch)] text-[var(--vellum-2)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold-2)]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/15 bg-surface-soft text-ink-muted transition-colors hover:border-rosebrand hover:text-rosebrand"
             >
-              <X size={16} aria-hidden="true" />
+              <X size={17} aria-hidden="true" />
             </button>
           </div>
 
           {/* Objective */}
           <div className="mt-6">
-            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
-              PROFESSIONAL OBJECTIVE
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Ringkasan Profil
             </h3>
-            <p className="mt-2 font-serif text-base leading-relaxed text-[var(--vellum-2)]">
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               {STUDENT_PROFILE.objective}
             </p>
           </div>
 
           {/* Education */}
-          <div className="mt-6 border-t border-[var(--hair)] pt-6">
-            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
-              EDUCATION
+          <div className="mt-6 border-t border-line/10 pt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Pendidikan
             </h3>
             {EDUCATION_LIST.map((edu) => (
-              <div key={edu.institution} className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+              <div
+                key={edu.institution}
+                className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2"
+              >
                 <div>
-                  <p className="font-display text-base text-[var(--vellum)]">{edu.degree}</p>
-                  <p className="font-serif text-sm text-[var(--vellum-2)]">
+                  <p className="font-display text-base font-medium text-ink">{edu.degree}</p>
+                  <p className="text-sm text-ink-muted">
                     {edu.institution} — {edu.location}
                   </p>
                 </div>
-                <div className="text-right font-mono text-[10px] text-[var(--gold-2)]">
+                <div className="text-right text-xs font-medium text-rosebrand">
                   <p>{edu.period}</p>
                   <p>{edu.gpa}</p>
                 </div>
@@ -112,73 +115,71 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
           </div>
 
           {/* Experience & Projects */}
-          <div className="mt-6 border-t border-[var(--hair)] pt-6">
-            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
-              EXPERIENCE &amp; PROJECTS
+          <div className="mt-6 border-t border-line/10 pt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Pengalaman &amp; Proyek
             </h3>
             <div className="mt-3 space-y-4">
               {PORTFOLIO_PROJECTS.map((proj) => (
-                <div key={proj.id} className="border-l border-gold/40 pl-4">
+                <div key={proj.id} className="border-l-2 border-rosebrand/35 pl-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-display text-sm text-[var(--vellum)]">{proj.title}</p>
-                    <span className="font-mono text-[9.5px] text-[var(--gold-2)]">{proj.period}</span>
+                    <p className="font-display text-base font-medium text-ink">{proj.title}</p>
+                    <span className="text-xs font-medium text-rosebrand">{proj.period}</span>
                   </div>
-                  <p className="font-serif text-xs italic text-[var(--mute)]">
+                  <p className="text-xs text-ink-subtle">
                     {proj.role} · {proj.context}
                   </p>
-                  <p className="mt-1 font-serif text-sm text-[var(--vellum-2)]">{proj.summary}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{proj.summary}</p>
                 </div>
               ))}
               {EXPERIENCE_LIST.filter((e) => e.type === 'Organisasi').map((org) => (
-                <div key={org.organization} className="border-l border-gold/40 pl-4">
+                <div key={org.organization} className="border-l-2 border-sage/50 pl-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-display text-sm text-[var(--vellum)]">
+                    <p className="font-display text-base font-medium text-ink">
                       {org.role} — {org.organization}
                     </p>
-                    <span className="font-mono text-[9.5px] text-[var(--gold-2)]">{org.period}</span>
+                    <span className="text-xs font-medium text-sage">{org.period}</span>
                   </div>
-                  <p className="mt-1 font-serif text-sm text-[var(--vellum-2)]">{org.summary}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{org.summary}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Publications */}
-          <div className="mt-6 border-t border-[var(--hair)] pt-6">
-            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
-              PUBLICATIONS
+          <div className="mt-6 border-t border-line/10 pt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Publikasi Ilmiah
             </h3>
             {PUBLICATIONS.map((pub) => (
               <div key={pub.doiUrl} className="mt-2.5">
-                <p className="font-serif text-sm leading-relaxed text-[var(--vellum-2)]">
-                  {pub.authors} ({pub.year}). <em className="text-[var(--vellum)]">{pub.title}</em>.{' '}
+                <p className="text-sm leading-relaxed text-ink-muted">
+                  {pub.authors} ({pub.year}). <em className="text-ink">{pub.title}</em>.{' '}
                   {pub.venue}.
                 </p>
                 <a
                   href={pub.doiUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] text-[var(--gold-2)] hover:underline"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-rosebrand hover:underline"
                 >
                   <span>{pub.doiLabel}</span>
-                  <ArrowUpRight size={12} aria-hidden="true" />
+                  <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </div>
             ))}
           </div>
 
           {/* Skills */}
-          <div className="mt-6 border-t border-[var(--hair)] pt-6">
-            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
-              TECHNICAL SKILLS &amp; LANGUAGES
+          <div className="mt-6 border-t border-line/10 pt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Keahlian Teknis &amp; Bahasa
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {SKILL_GROUPS.map((g) => (
-                <div key={g.code} className="border border-[var(--hair)] bg-pitch/70 p-3">
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[var(--gold-2)]">
-                    {g.title}
-                  </p>
-                  <p className="mt-1.5 font-serif text-sm text-[var(--vellum-2)]">
+                <div key={g.code} className="rounded-xl border border-line/10 bg-surface-soft p-3.5">
+                  <p className="text-xs font-semibold text-rosebrand">{g.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">
                     {g.items.join(' · ')}
                   </p>
                 </div>
@@ -187,13 +188,13 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
           </div>
 
           {/* Actions */}
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--hair)] pt-5">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-5">
             <div className="flex flex-wrap gap-3">
               <a
                 href={STUDENT_PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-vault-gold"
+                className="btn-studio-primary"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
@@ -201,13 +202,13 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="btn-vault-ghost gb"
+                className="btn-studio-secondary"
               >
-                <Printer size={14} aria-hidden="true" />
+                <Printer size={15} aria-hidden="true" />
                 <span>Cetak / PDF</span>
               </button>
             </div>
-            <button type="button" onClick={onClose} className="btn-vault-ghost gb">
+            <button type="button" onClick={onClose} className="btn-studio-secondary">
               Tutup
             </button>
           </div>

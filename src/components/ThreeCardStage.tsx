@@ -5,6 +5,7 @@ import { CORE_DISCIPLINES, type DisciplineCard } from '../data/vault';
 interface ThreeCardStageProps {
   activeIndex: number;
   onSelectIndex: (index: number) => void;
+  theme: 'light' | 'dark';
 }
 
 function createRoundedCardShape(w: number, h: number, r: number) {
@@ -23,29 +24,31 @@ function createRoundedCardShape(w: number, h: number, r: number) {
   return s;
 }
 
-/**
- * Procedural Studio-Crypt Equirectangular Environment Probe so metallic gold/iron
- * bevels reflect real warm candlelight & turquoise sky highlights instead of pitch black!
- */
-function buildCryptEnvironment(renderer: THREE.WebGLRenderer) {
+function buildStudioEnvironment(renderer: THREE.WebGLRenderer, isDark: boolean) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
 
-  // Ambient sphere base
   const envSphere = new THREE.Mesh(
-    new THREE.SphereGeometry(20, 24, 16),
-    new THREE.MeshBasicMaterial({ color: 0x162426, side: THREE.BackSide })
+    new THREE.SphereGeometry(20, 20, 14),
+    new THREE.MeshBasicMaterial({
+      color: isDark ? 0x261e20 : 0xf4ece4,
+      side: THREE.BackSide,
+    })
   );
   envScene.add(envSphere);
 
-  // Bright warm antique-gold studio softboxes (create gleaming specular highlights on gold bevels!)
-  const panels: Array<{ pos: [number, number, number]; scale: [number, number, number]; color: number }> = [
-    { pos: [6, 5, 7], scale: [6, 3.5, 1], color: 0xfff0c8 },
-    { pos: [-7, 6, 4], scale: [7, 4, 1], color: 0x7ef0e8 },
-    { pos: [0, -6, 6], scale: [8, 3, 1], color: 0xe68442 },
-    { pos: [-4, 1, 9], scale: [2.5, 8, 1], color: 0xf4d898 },
-    { pos: [7, -2, 3], scale: [4, 5, 1], color: 0xc8a24e },
-  ];
+  const panels: Array<{ pos: [number, number, number]; scale: [number, number, number]; color: number }> =
+    isDark
+      ? [
+          { pos: [6, 5, 7], scale: [6, 4, 1], color: 0xfbe5e7 },
+          { pos: [-6, 5, 5], scale: [6, 4, 1], color: 0xf2dfc6 },
+          { pos: [0, -6, 6], scale: [8, 3, 1], color: 0xb8848a },
+        ]
+      : [
+          { pos: [6, 5, 7], scale: [7, 5, 1], color: 0xffffff },
+          { pos: [-6, 5, 5], scale: [7, 5, 1], color: 0xf8ebe6 },
+          { pos: [0, -6, 6], scale: [8, 4, 1], color: 0xeed9cf },
+        ];
 
   const panelGeo = new THREE.PlaneGeometry(1, 1);
   const panelMats: THREE.Material[] = [];
@@ -60,7 +63,7 @@ function buildCryptEnvironment(renderer: THREE.WebGLRenderer) {
     envScene.add(mesh);
   }
 
-  const rt = pmrem.fromScene(envScene, 0.04);
+  const rt = pmrem.fromScene(envScene, 0.05);
   panelGeo.dispose();
   envSphere.geometry.dispose();
   (envSphere.material as THREE.Material).dispose();
@@ -70,162 +73,127 @@ function buildCryptEnvironment(renderer: THREE.WebGLRenderer) {
 }
 
 /**
- * Draws a museum-grade physical collectible/editorial card texture combining:
- * - Full-color painted artwork inset in the upper 62%
- * - Ornate gold-foil inlaid guilloche frame, corner diamonds, and crisp Cinzel/Garamond typography
- * - Matching roughnessMap so gold foil gleams brightly while oil painting stays rich satin
+ * Clean, feminine editorial 3D card face — NO fantasy characters!
+ * Features a refined dashed visual placeholder box labeled with the exact mockup position.
  */
-function buildPaintedCardMaps(card: DisciplineCard, artImg?: HTMLImageElement) {
+function buildEditorialCardTexture(card: DisciplineCard, isDark: boolean) {
   const W = 640;
-  const H = 900;
+  const H = 880;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
 
-  const diffCanvas = document.createElement('canvas');
-  diffCanvas.width = W;
-  diffCanvas.height = H;
-  const ctx = diffCanvas.getContext('2d')!;
-
-  const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = W;
-  roughCanvas.height = H;
-  const rctx = roughCanvas.getContext('2d')!;
-
-  // Matte-satin default roughness
-  rctx.fillStyle = '#a8a8a8';
-  rctx.fillRect(0, 0, W, H);
-
-  // Rich dark velvet/obsidian plate backdrop
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#1e1914');
-  bg.addColorStop(0.65, '#120e0b');
-  bg.addColorStop(1, '#090706');
+  // Silk-white (light) or Velvet-espresso (dark) stationery background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  if (isDark) {
+    bg.addColorStop(0, '#272022');
+    bg.addColorStop(1, '#181415');
+  } else {
+    bg.addColorStop(0, '#FFFFFF');
+    bg.addColorStop(1, '#F6EFE7');
+  }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Painted artwork window (top 64% of card, crisp museum print framing)
-  const artX = 36;
-  const artY = 76;
-  const artW = W - 72;
-  const artH = 515;
+  // Subtle top pastel aura tint matching discipline color
+  const tint = ctx.createRadialGradient(W * 0.5, 160, 20, W * 0.5, 200, 380);
+  tint.addColorStop(0, isDark ? `${card.color}36` : `${card.color}22`);
+  tint.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = tint;
+  ctx.fillRect(0, 0, W, H);
 
-  if (artImg && artImg.complete && artImg.naturalWidth > 0) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(artX, artY, artW, artH);
-    ctx.clip();
+  // Clean outer hairline frame
+  ctx.strokeStyle = isDark ? 'rgba(223, 163, 168, 0.45)' : 'rgba(157, 92, 99, 0.35)';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
 
-    // Cover-crop the painted artwork neatly
-    const scale = Math.max(artW / artImg.naturalWidth, artH / artImg.naturalHeight);
-    const dw = artImg.naturalWidth * scale;
-    const dh = artImg.naturalHeight * scale;
-    const dx = artX + (artW - dw) / 2;
-    const dy = artY + (artH - dh) * 0.22;
-    ctx.drawImage(artImg, dx, dy, dw, dh);
-
-    // Subtle painterly edge vignette inside the art window
-    const vig = ctx.createLinearGradient(0, artY, 0, artY + artH);
-    vig.addColorStop(0, 'rgba(10, 9, 8, 0.25)');
-    vig.addColorStop(0.55, 'rgba(10, 9, 8, 0.0)');
-    vig.addColorStop(1, 'rgba(10, 9, 8, 0.82)');
-    ctx.fillStyle = vig;
-    ctx.fillRect(artX, artY, artW, artH);
-    ctx.restore();
-  } else {
-    const fallback = ctx.createRadialGradient(W / 2, artY + artH * 0.45, 30, W / 2, artY + artH * 0.45, 320);
-    fallback.addColorStop(0, `${card.color}88`);
-    fallback.addColorStop(1, '#120f0c');
-    ctx.fillStyle = fallback;
-    ctx.fillRect(artX, artY, artW, artH);
-  }
-
-  // Glossy gold-foil borders (painted bright on diffuse + dark/glossy on roughnessMap!)
-  const drawFoilRect = (x: number, y: number, w: number, h: number, lw: number, color: string) => {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = lw;
-    ctx.strokeRect(x, y, w, h);
-
-    rctx.strokeStyle = '#1e1e1e';
-    rctx.lineWidth = lw + 2;
-    rctx.strokeRect(x, y, w, h);
-  };
-
-  drawFoilRect(18, 18, W - 36, H - 36, 4, '#e6c887');
-  drawFoilRect(28, 28, W - 56, H - 56, 1.5, 'rgba(230, 200, 135, 0.55)');
-  drawFoilRect(artX, artY, artW, artH, 2.2, '#c8a24e');
-
-  // Top Header Strip: Discipline index + glowing metal diamond
-  ctx.fillStyle = '#f2dcb0';
-  ctx.font = '500 18px "JetBrains Mono", monospace';
+  // Top Header Row: Code + Tag
+  ctx.fillStyle = isDark ? '#DFA3A8' : '#9D5C63';
+  ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(card.tag, 42, 54);
+  ctx.fillText(`${card.code}  ·  ${card.tag.toUpperCase()}`, 52, 74);
+
+  // Small elegant accent dot
+  ctx.fillStyle = card.color;
+  ctx.beginPath();
+  ctx.arc(W - 60, 67, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Clean Labeled Visual Placeholder Frame (replaces fantasy characters!)
+  const boxX = 52;
+  const boxY = 112;
+  const boxW = W - 104;
+  const boxH = 420;
+
+  ctx.fillStyle = isDark ? 'rgba(46, 38, 41, 0.72)' : 'rgba(243, 236, 228, 0.85)';
+  ctx.fillRect(boxX, boxY, boxW, boxH);
 
   ctx.save();
-  ctx.translate(W - 52, 48);
-  ctx.rotate(Math.PI / 4);
-  ctx.fillStyle = card.color;
-  ctx.fillRect(-8, -8, 16, 16);
-  ctx.strokeStyle = '#f8e6bd';
+  ctx.setLineDash([10, 8]);
+  ctx.strokeStyle = isDark ? 'rgba(223, 163, 168, 0.5)' : 'rgba(157, 92, 99, 0.48)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(-8, -8, 16, 16);
+  ctx.strokeRect(boxX, boxY, boxW, boxH);
   ctx.restore();
 
-  // Center-Bottom Gilded Monogram Medallion straddling art frame bottom edge
-  ctx.save();
-  ctx.translate(W / 2, artY + artH);
-  ctx.fillStyle = '#120e0b';
+  // Subtle decorative monogram circle inside placeholder
+  ctx.strokeStyle = isDark ? 'rgba(223, 163, 168, 0.55)' : 'rgba(157, 92, 99, 0.45)';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.arc(0, 0, 28, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#e6c887';
-  ctx.lineWidth = 2.6;
+  ctx.arc(W / 2, boxY + boxH * 0.42, 46, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#f5e2b8';
-  ctx.font = '600 24px "Cinzel", Georgia, serif';
+  ctx.fillStyle = isDark ? '#F6F0EA' : '#231E1B';
+  ctx.font = '500 38px "Playfair Display", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('N', 0, 2);
-  ctx.restore();
+  ctx.fillText('N', W / 2, boxY + boxH * 0.42 + 2);
 
-  // Crisp High-Contrast Editorial Plaque Text below artwork
-  ctx.fillStyle = '#f6efe0';
-  ctx.font = '500 32px "Cinzel", Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(card.title.toUpperCase(), W / 2, 668);
+  // Explicit Border/Slot Explanation Text
+  ctx.fillStyle = isDark ? '#DFA3A8' : '#9D5C63';
+  ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(card.slotLabel.toUpperCase(), W / 2, boxY + boxH * 0.68);
 
-  ctx.fillStyle = '#e6c887';
-  ctx.font = 'italic 26px "EB Garamond", Georgia, serif';
-  ctx.fillText(card.subtitle, W / 2, 712);
+  ctx.fillStyle = isDark ? '#B8ABA1' : '#736862';
+  ctx.font = '400 16px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Siap diisi foto / screenshot proyek', W / 2, boxY + boxH * 0.77);
 
-  // Thin divider rule
-  ctx.strokeStyle = 'rgba(230, 200, 135, 0.35)';
-  ctx.lineWidth = 1.2;
+  // Card Title (Playfair Display)
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = isDark ? '#F6F0EA' : '#231E1B';
+  ctx.font = '500 38px "Playfair Display", Georgia, serif';
+  ctx.fillText(card.title, 52, 616);
+
+  // Subtitle (Playfair Display Italic)
+  ctx.fillStyle = isDark ? '#DFA3A8' : '#9D5C63';
+  ctx.font = 'italic 26px "Playfair Display", Georgia, serif';
+  ctx.fillText(card.subtitle, 52, 662);
+
+  // Hairline divider
+  ctx.strokeStyle = isDark ? 'rgba(246, 240, 234, 0.14)' : 'rgba(35, 30, 27, 0.12)';
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(84, 748);
-  ctx.lineTo(W - 84, 748);
+  ctx.moveTo(52, 706);
+  ctx.lineTo(W - 52, 706);
   ctx.stroke();
 
-  // Stack & Experience Footer
-  ctx.fillStyle = '#c9bda3';
-  ctx.font = '400 15px "JetBrains Mono", monospace';
-  ctx.fillText(card.engraving, W / 2, 788);
+  // Footer stack & label
+  ctx.fillStyle = isDark ? '#C0B3AC' : '#605650';
+  ctx.font = '500 17px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(card.engraving, 52, 754);
 
-  ctx.fillStyle = '#e6c887';
-  ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText(card.experience.toUpperCase(), W / 2, 830);
+  ctx.fillStyle = isDark ? '#968983' : '#847972';
+  ctx.font = '400 15px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`Nada Salsabilah · ${card.experience}`, 52, 796);
 
-  const map = new THREE.CanvasTexture(diffCanvas);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
-
-  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-  return { map, roughnessMap };
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
 }
 
-/**
- * Museum-Grade PMREM Environment-Lit Three.js 3D Fanned Portfolio Cards
- * with painted art plates, glossy gold-foil inlay, pointer-projected raking light & 3D dust.
- */
-export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStageProps) {
+export function ThreeCardStage({ activeIndex, onSelectIndex, theme }: ThreeCardStageProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(activeIndex);
   activeRef.current = activeIndex;
@@ -236,6 +204,7 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
     const container = hostRef.current;
     if (!container) return;
 
+    const isDark = theme === 'dark';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
     try {
@@ -249,7 +218,7 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
     }
 
     const scene = new THREE.Scene();
-    const envRT = buildCryptEnvironment(renderer);
+    const envRT = buildStudioEnvironment(renderer, isDark);
     scene.environment = envRT.texture;
 
     const camera = new THREE.PerspectiveCamera(
@@ -258,67 +227,55 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
       0.1,
       40
     );
-    camera.position.set(0, 0.08, 8.1);
+    camera.position.set(0, 0.05, 8.2);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = isDark ? 1.15 : 1.05;
     container.appendChild(renderer.domElement);
 
-    // Rich Balanced Studio + Teal Sky + Warm Candle Lighting
-    const ambient = new THREE.AmbientLight(0xdbe8e6, 0.9);
+    const ambient = new THREE.AmbientLight(isDark ? 0xf2e4e6 : 0xffffff, isDark ? 1.0 : 1.35);
     scene.add(ambient);
 
-    const rimTeal = new THREE.DirectionalLight(0x7beee6, 2.2);
-    rimTeal.position.set(-4.5, 5.4, 2.2);
-    scene.add(rimTeal);
+    const keyLight = new THREE.DirectionalLight(0xfff5ee, isDark ? 2.2 : 1.6);
+    keyLight.position.set(3.5, 5.2, 5.5);
+    scene.add(keyLight);
 
-    const emberBounce = new THREE.PointLight(0xe07b39, 2.8, 16);
-    emberBounce.position.set(1.2, -3.8, 3.6);
-    scene.add(emberBounce);
-
-    const candleKey = new THREE.PointLight(0xffe7b8, 3.4, 18);
-    candleKey.position.set(2.5, 2.8, 5.2);
-    scene.add(candleKey);
-
-    const pointerLamp = new THREE.PointLight(0xfff0cc, 3.6, 14);
-    pointerLamp.position.set(0, 0.5, 4.4);
+    const pointerLamp = new THREE.PointLight(isDark ? 0xf5d6d9 : 0xfff3eb, isDark ? 2.6 : 1.4, 14);
+    pointerLamp.position.set(0, 0.6, 4.5);
     scene.add(pointerLamp);
 
-    // 4 Beveled Physical 3D Art Cards
     const group = new THREE.Group();
     scene.add(group);
 
-    const cardW = 2.16;
-    const cardH = 3.04;
-    const shape = createRoundedCardShape(cardW, cardH, 0.075);
+    const cardW = 2.18;
+    const cardH = 3.0;
+    const shape = createRoundedCardShape(cardW, cardH, 0.14);
     const bevelGeo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.06,
+      depth: 0.05,
       bevelEnabled: true,
-      bevelThickness: 0.024,
-      bevelSize: 0.022,
-      bevelSegments: 3,
+      bevelThickness: 0.02,
+      bevelSize: 0.018,
+      bevelSegments: 4,
     });
     bevelGeo.center();
 
-    const frontPlaneGeo = new THREE.PlaneGeometry(cardW - 0.05, cardH - 0.05);
+    const frontPlaneGeo = new THREE.PlaneGeometry(cardW - 0.06, cardH - 0.06);
 
     const textures: THREE.Texture[] = [];
     const materials: THREE.Material[] = [];
-    const faceMaterials: THREE.MeshStandardMaterial[] = [];
     const cardGroups: THREE.Group[] = [];
     const pickTargets: THREE.Mesh[] = [];
 
     CORE_DISCIPLINES.forEach((card, idx) => {
       const cardRoot = new THREE.Group();
 
-      // Brushed gilded metallic chassis & beveled edge
       const bodyMat = new THREE.MeshStandardMaterial({
-        color: card.metalHex,
-        metalness: 0.88,
-        roughness: 0.24,
-        envMapIntensity: 1.45,
+        color: isDark ? card.metalHex : 0xe4d4cb,
+        metalness: isDark ? 0.68 : 0.38,
+        roughness: 0.28,
+        envMapIntensity: 1.2,
       });
       materials.push(bodyMat);
 
@@ -327,66 +284,29 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
       cardRoot.add(bodyMesh);
       pickTargets.push(bodyMesh);
 
-      const initialMaps = buildPaintedCardMaps(card);
-      textures.push(initialMaps.map, initialMaps.roughnessMap);
-
+      const tex = buildEditorialCardTexture(card, isDark);
+      textures.push(tex);
       const faceMat = new THREE.MeshStandardMaterial({
-        map: initialMaps.map,
-        roughnessMap: initialMaps.roughnessMap,
-        metalness: 0.22,
-        roughness: 0.72,
-        envMapIntensity: 1.15,
+        map: tex,
+        metalness: 0.08,
+        roughness: 0.58,
       });
       materials.push(faceMat);
-      faceMaterials.push(faceMat);
 
       const frontFace = new THREE.Mesh(frontPlaneGeo, faceMat);
-      frontFace.position.z = 0.056;
+      frontFace.position.z = 0.048;
       frontFace.userData.cardIndex = idx;
       cardRoot.add(frontFace);
       pickTargets.push(frontFace);
 
       const backFace = new THREE.Mesh(frontPlaneGeo, faceMat);
-      backFace.position.z = -0.056;
+      backFace.position.z = -0.048;
       backFace.rotation.y = Math.PI;
       cardRoot.add(backFace);
 
       group.add(cardRoot);
       cardGroups.push(cardRoot);
-
-      // Asynchronously load the painted artwork & upgrade the card's CanvasTexture crisply!
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        if (disposed) return;
-        const upgraded = buildPaintedCardMaps(card, img);
-        textures.push(upgraded.map, upgraded.roughnessMap);
-        faceMat.map = upgraded.map;
-        faceMat.roughnessMap = upgraded.roughnessMap;
-        faceMat.needsUpdate = true;
-      };
-      img.src = card.image;
     });
-
-    // Subtle 3D Golden Dust Motes floating around the card fan
-    const dustCount = 65;
-    const dustPos = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      dustPos[i * 3] = (Math.random() - 0.5) * 7.8;
-      dustPos[i * 3 + 1] = (Math.random() - 0.5) * 5.2;
-      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 3.6 + 1.4;
-    }
-    const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-    const dustMat = new THREE.PointsMaterial({
-      color: 0xf4dca0,
-      size: 0.036,
-      transparent: true,
-      opacity: 0.52,
-      depthWrite: false,
-    });
-    const dust = new THREE.Points(dustGeo, dustMat);
-    scene.add(dust);
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const raycaster = new THREE.Raycaster();
@@ -431,7 +351,6 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
     resizeObserver.observe(container);
 
     let visible = true;
-    let disposed = false;
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
     });
@@ -448,27 +367,23 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
       pointer.x += (pointer.tx - pointer.x) * 0.08;
       pointer.y += (pointer.ty - pointer.y) * 0.08;
 
-      group.rotation.y = pointer.x * 0.32 - 0.12 + (reducedMotion ? 0 : Math.sin(t * 0.5) * 0.035);
-      group.rotation.x = -pointer.y * 0.18 + 0.04;
-
-      pointerLamp.position.x = pointer.x * 3.8;
-      pointerLamp.position.y = pointer.y * 2.6 + 0.4;
-      candleKey.intensity = reducedMotion
-        ? 3.4
-        : 3.3 + Math.sin(t * 5.8) * 0.2 + Math.sin(t * 13.1) * 0.1;
+      group.rotation.y = pointer.x * 0.28 - 0.1 + (reducedMotion ? 0 : Math.sin(t * 0.45) * 0.03);
+      group.rotation.x = -pointer.y * 0.16 + 0.03;
+      pointerLamp.position.x = pointer.x * 3.5;
+      pointerLamp.position.y = pointer.y * 2.4 + 0.5;
 
       const active = activeRef.current;
       cardGroups.forEach((cg, idx) => {
-        const offsetFromCenter = idx - 1.5;
+        const offset = idx - 1.5;
         const isFront = idx === active;
-        const targetX = offsetFromCenter * 0.92 + (isFront ? 0 : offsetFromCenter * 0.12);
+        const targetX = offset * 0.92 + (isFront ? 0 : offset * 0.12);
         const targetY =
-          -Math.abs(offsetFromCenter) * 0.12 +
-          (isFront ? 0.16 : 0) +
-          (reducedMotion ? 0 : Math.sin(t * 1.05 + idx * 1.3) * 0.045);
-        const targetZ = isFront ? 1.25 : -Math.abs(idx - active) * 0.48;
-        const targetRotZ = -offsetFromCenter * 0.13;
-        const targetRotY = isFront ? 0.04 : -offsetFromCenter * 0.14;
+          -Math.abs(offset) * 0.11 +
+          (isFront ? 0.14 : 0) +
+          (reducedMotion ? 0 : Math.sin(t * 0.95 + idx * 1.2) * 0.04);
+        const targetZ = isFront ? 1.2 : -Math.abs(idx - active) * 0.48;
+        const targetRotZ = -offset * 0.11;
+        const targetRotY = isFront ? 0.03 : -offset * 0.12;
 
         cg.position.x += (targetX - cg.position.x) * 0.1;
         cg.position.y += (targetY - cg.position.y) * 0.1;
@@ -477,17 +392,12 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
         cg.rotation.y += (targetRotY - cg.rotation.y) * 0.1;
       });
 
-      if (!reducedMotion) {
-        dust.rotation.y = t * 0.03;
-      }
-
       renderer.render(scene, camera);
     };
 
     animate();
 
     return () => {
-      disposed = true;
       cancelAnimationFrame(rafId);
       io.disconnect();
       resizeObserver.disconnect();
@@ -496,8 +406,6 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
       container.removeEventListener('click', onClick);
       bevelGeo.dispose();
       frontPlaneGeo.dispose();
-      dustGeo.dispose();
-      dustMat.dispose();
       envRT.dispose();
       textures.forEach((tx) => tx.dispose());
       materials.forEach((m) => m.dispose());
@@ -506,14 +414,14 @@ export function ThreeCardStage({ activeIndex, onSelectIndex }: ThreeCardStagePro
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div
       ref={hostRef}
       role="group"
-      aria-label="Interactive Three.js 3D portfolio showcase cards"
-      className="relative h-[440px] w-full sm:h-[520px]"
+      aria-label="Kartu 3D keahlian portofolio Nada Salsabilah"
+      className="relative h-[430px] w-full sm:h-[500px]"
     />
   );
 }

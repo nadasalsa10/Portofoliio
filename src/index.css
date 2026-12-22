@@ -7,21 +7,29 @@
 
 @layer base {
   html {
-    background-color: var(--soot);
-    color: var(--vellum);
-    font-family: var(--font-serif);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    transition: background-color 320ms ease, color 320ms ease;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--soot);
-    color: var(--vellum);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     overflow-x: hidden;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
   :focus-visible {
-    outline: 1.5px solid var(--gold-2);
+    outline: 2px solid var(--color-ring);
     outline-offset: 3px;
   }
 }
@@ -32,9 +40,10 @@
   width: 100%;
   height: 100%;
   min-height: 0;
+  border-radius: 16px;
   overflow: hidden;
-  background: var(--shader-frame-bg);
-  box-shadow: var(--shader-frame-shadow);
+  background: var(--color-surface-soft);
+  box-shadow: var(--card-shadow);
   isolation: isolate;
 }
 
@@ -45,17 +54,16 @@
   height: 100%;
 }
 
-/* Hide default cursor on desktop when custom key / astrolabe cursor is active */
+/* Hide OS cursor only inside BookGate so the custom key cursor is clean */
 @media (hover: hover) and (pointer: fine) {
-  .custom-cursor-scope,
-  .custom-cursor-scope * {
+  .book-key-cursor-scope,
+  .book-key-cursor-scope * {
     cursor: none !important;
   }
 }
 
 @layer components {
-  /* Corvane Vault Architectural Container */
-  .vault-wrap {
+  .studio-wrap {
     width: 100%;
     max-width: var(--maxw);
     margin-left: auto;
@@ -64,182 +72,158 @@
     padding-right: var(--pad);
   }
 
-  /* Eyebrow with Leading Antique Gold Rule */
-  .vault-eyebrow {
+  .studio-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 300;
-    letter-spacing: 0.3em;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--color-accent);
   }
 
-  .vault-eyebrow::before {
+  .studio-eyebrow::before {
     content: "";
     display: block;
-    width: 30px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold-2));
+    width: 24px;
+    height: 1.5px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
   }
 
-  /* Ceremonial Display Headings */
-  .vault-h1 {
+  .studio-h1 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.018em;
-    line-height: 1.03;
-    color: var(--vellum);
-  }
-
-  .vault-h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.08;
-    color: var(--vellum);
+    color: var(--color-foreground);
   }
 
-  .vault-italic-gold {
-    font-family: var(--font-serif);
+  .studio-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+    color: var(--color-foreground);
+  }
+
+  .studio-italic-accent {
+    font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
-    color: var(--gold-2);
-    letter-spacing: 0.01em;
+    color: var(--color-accent);
   }
 
-  /* Shimmering Animated Gilded Border (.gb) inspired by Corvane Vault */
-  .gb {
+  /* Refined editorial card */
+  .studio-card {
     position: relative;
-    border: 1px solid rgba(200, 162, 78, 0.28);
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--card-shadow);
     transition:
-      border-color 280ms var(--ease-vault),
-      background-color 280ms var(--ease-vault),
-      transform 280ms var(--ease-vault);
+      border-color 260ms var(--ease-editorial),
+      box-shadow 260ms var(--ease-editorial),
+      transform 260ms var(--ease-editorial),
+      background-color 260ms var(--ease-editorial);
   }
 
-  .gb::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    padding: 1px;
-    background: linear-gradient(
-      115deg,
-      rgba(124, 95, 40, 0.12) 0%,
-      rgba(230, 200, 135, 0.65) 26%,
-      rgba(124, 95, 40, 0.14) 50%,
-      rgba(217, 122, 52, 0.42) 74%,
-      rgba(124, 95, 40, 0.12) 100%
-    );
-    background-size: 260% 260%;
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0.55;
-    animation: gildShimmer 9s linear infinite;
+  .studio-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--card-shadow-hover);
   }
 
-  .gb:hover::before {
-    opacity: 1;
+  /* Labeled Editorial Media Placeholder Slot */
+  .media-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 1.5px dashed var(--color-placeholder-border);
+    background-color: var(--color-surface-soft);
+    text-align: center;
+    padding: 1.5rem;
+    transition: border-color 240ms ease, background-color 240ms ease;
   }
 
-  /* Solid Gold Rectangular Corvane CTA Button */
-  .btn-vault-gold {
+  .media-slot:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* Primary Editorial Pill/Soft-Rounded CTA */
+  .btn-studio-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 46px;
-    padding: 0 26px;
-    background: var(--gold);
-    color: var(--pitch);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    border: 1px solid var(--gold-2);
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
     transition:
-      background-color 220ms var(--ease-vault),
-      box-shadow 260ms var(--ease-vault),
-      transform 180ms var(--ease-vault);
+      background-color 220ms var(--ease-editorial),
+      transform 180ms var(--ease-editorial),
+      box-shadow 240ms var(--ease-editorial);
   }
 
-  .btn-vault-gold:hover {
-    background: var(--gold-2);
-    box-shadow: 0 12px 36px rgba(200, 162, 78, 0.34);
+  .btn-studio-primary:hover {
+    background-color: var(--color-accent-hover);
     transform: translateY(-1px);
+    box-shadow: 0 12px 28px -10px rgba(157, 92, 99, 0.48);
   }
 
-  /* Ghost Gilded Corvane CTA Button */
-  .btn-vault-ghost {
+  /* Secondary Soft Outline CTA */
+  .btn-studio-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 46px;
-    padding: 0 26px;
-    background: rgba(16, 13, 11, 0.72);
-    color: var(--vellum);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
     transition:
-      background-color 220ms var(--ease-vault),
-      color 220ms var(--ease-vault),
-      transform 180ms var(--ease-vault);
+      border-color 220ms var(--ease-editorial),
+      background-color 220ms var(--ease-editorial),
+      color 220ms var(--ease-editorial),
+      transform 180ms var(--ease-editorial);
   }
 
-  .btn-vault-ghost:hover {
-    background: rgba(200, 162, 78, 0.12);
-    color: var(--gold-2);
+  .btn-studio-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
     transform: translateY(-1px);
   }
 }
 
-/* Oath Ticker Marquee */
-.oath-track {
+/* Marquee Ticker */
+.marquee-track {
   display: flex;
   width: max-content;
-  animation: oathMarquee 44s linear infinite;
+  animation: marqueeScroll 42s linear infinite;
 }
 
-.oath-track:hover {
+.marquee-track:hover {
   animation-play-state: paused;
 }
 
-/* Global subtle film grain overlay */
-.vault-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-}
-
-/* Global Vignette */
-.vault-vignette {
-  background: radial-gradient(
-    ellipse 76% 72% at 50% 48%,
-    transparent 45%,
-    rgba(5, 4, 4, 0.72) 100%
-  );
-}
-
-/* Keyframes */
-@keyframes gildShimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 260% 50%;
-  }
-}
-
-@keyframes oathMarquee {
+@keyframes marqueeScroll {
   0% {
     transform: translateX(0);
   }
@@ -248,26 +232,7 @@
   }
 }
 
-@keyframes plaqueDrift {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes slowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes vaultEnter {
+@keyframes studioEnter {
   from {
     opacity: 0;
   }
@@ -276,16 +241,8 @@
   }
 }
 
-.animate-plaque-drift {
-  animation: plaqueDrift 6.5s ease-in-out infinite;
-}
-
-.animate-slow-spin {
-  animation: slowSpin 38s linear infinite;
-}
-
-.animate-vault-enter {
-  animation: vaultEnter 780ms var(--ease-vault) both;
+.animate-studio-enter {
+  animation: studioEnter 520ms var(--ease-editorial) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

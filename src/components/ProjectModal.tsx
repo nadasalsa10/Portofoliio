@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Check, X } from '@phosphor-icons/react';
 import type { PortfolioProject } from '../data/vault';
+import { MediaPlaceholder } from './MediaPlaceholder';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -42,9 +43,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         aria-hidden="true"
       />
 
-      <div className="gb relative z-10 w-full max-w-2xl overflow-hidden bg-[var(--modal-bg)] shadow-[0_40px_110px_rgba(0,0,0,0.95)]">
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-[var(--color-border-strong)] bg-surface shadow-2xl">
         <div
-          className="h-[2px] w-full"
+          className="h-1 w-full"
           style={{
             background: `linear-gradient(90deg, transparent, ${project.accent}, transparent)`,
           }}
@@ -53,16 +54,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] font-light uppercase tracking-[0.24em] text-[var(--gold)]">
-                PROYEK {project.code} · {project.category} · {project.period}
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+                Proyek {project.code} · {project.category} · {project.period}
               </p>
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-2xl tracking-[0.04em] text-[var(--vellum)] sm:text-3xl"
+                className="mt-2 font-display text-2xl font-medium text-ink sm:text-3xl"
               >
                 {project.title}
               </h3>
-              <p className="mt-1 font-serif text-base italic text-[var(--vellum-2)]">
+              <p className="mt-1 text-sm text-ink-muted">
                 {project.role} — {project.context}
               </p>
             </div>
@@ -72,46 +73,54 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Tutup detail proyek"
-              className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--hair)] bg-[var(--pitch)] text-[var(--vellum-2)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold-2)]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/15 bg-surface-soft text-ink-muted transition-colors hover:border-rosebrand hover:text-rosebrand"
             >
-              <X size={16} aria-hidden="true" />
+              <X size={17} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="my-6 h-px bg-[var(--hair)]" />
+          <div className="mt-6">
+            <MediaPlaceholder
+              src={project.imageUrl}
+              alt={project.title}
+              positionLabel={project.slotPosition}
+              description={project.slotDescription}
+              ratioHint="Rasio 16:9"
+              variant="landscape"
+              className="aspect-[16/9] w-full"
+            />
+          </div>
 
-          <p className="font-serif text-lg leading-relaxed text-[var(--vellum)]">
+          <p className="mt-6 text-[15.5px] leading-relaxed text-ink-muted">
             {project.description}
           </p>
 
-          <div className="mt-6 flex items-baseline justify-between gap-4 border border-[var(--hair)] bg-pitch/80 px-5 py-4">
-            <span className="font-mono text-[10px] font-light uppercase tracking-[0.22em] text-[var(--mute)]">
-              CAKUPAN UTAMA
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line/10 bg-surface-soft px-5 py-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-ink-subtle">
+              Cakupan Utama
             </span>
             <div className="text-right">
-              <span className="font-display text-2xl text-[var(--gold-2)]">
+              <span className="font-display text-xl font-medium text-rosebrand">
                 {project.metricValue}
               </span>
-              <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--vellum-2)]">
-                {project.metricUnit}
-              </span>
+              <span className="ml-2 text-xs text-ink-muted">{project.metricUnit}</span>
             </div>
           </div>
 
           <div className="mt-6">
-            <h4 className="font-mono text-[10px] font-light uppercase tracking-[0.26em] text-[var(--gold)]">
-              KONTRIBUSI &amp; DELIVERABLES
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
+              Kontribusi &amp; Deliverables
             </h4>
             <ul className="mt-3.5 space-y-2.5">
               {project.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 font-serif text-base leading-relaxed text-[var(--vellum-2)]"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted"
                 >
                   <Check
                     size={15}
                     weight="bold"
-                    className="mt-1.5 shrink-0 text-[var(--gold)]"
+                    className="mt-0.5 shrink-0 text-rosebrand"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -124,33 +133,33 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="border border-[var(--hair)] bg-[var(--pitch)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--vellum-2)]"
+                className="rounded-full border border-line/10 bg-surface-soft px-3 py-1 text-xs font-medium text-ink-muted"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--hair)] pt-6">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pt-6">
             <div className="flex flex-wrap gap-3">
               {project.relatedDoi ? (
                 <a
                   href={project.relatedDoi}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-vault-gold"
+                  className="btn-studio-primary"
                 >
                   <span>Baca Publikasi DOI</span>
-                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                 </a>
               ) : (
-                <a href="#kontak" onClick={onClose} className="btn-vault-gold">
+                <a href="#kontak" onClick={onClose} className="btn-studio-primary">
                   <span>Diskusikan Proyek Ini</span>
-                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
                 </a>
               )}
             </div>
-            <button type="button" onClick={onClose} className="btn-vault-ghost gb">
+            <button type="button" onClick={onClose} className="btn-studio-secondary">
               Kembali ke Portofolio
             </button>
           </div>

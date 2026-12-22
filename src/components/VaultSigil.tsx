@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-/** Architectural pediment & keyhole emblem inspired by Corvane Vault */
+/** Minimal feminine editorial monogram mark for Nada Salsabilah */
 export function VaultSigil(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -10,28 +10,24 @@ export function VaultSigil(props: SVGProps<SVGSVGElement>) {
       aria-hidden="true"
       {...props}
     >
-      <path
-        d="M5 13.5L18 5L31 13.5"
+      <rect
+        x="3.5"
+        y="3.5"
+        width="29"
+        height="29"
+        rx="10"
         stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="square"
+        strokeWidth="1.4"
+        strokeOpacity="0.88"
       />
       <path
-        d="M7.5 14V31H28.5V14"
+        d="M12.5 24.5V11.5L23.5 24.5V11.5"
         stroke="currentColor"
-        strokeWidth="1.2"
-        strokeOpacity="0.82"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <line
-        x1="4.5"
-        y1="31"
-        x2="31.5"
-        y2="31"
-        stroke="currentColor"
-        strokeWidth="1.3"
-      />
-      <circle cx="18" cy="19.5" r="2.8" fill="currentColor" />
-      <path d="M16.4 21.4L15.3 27.5H20.7L19.6 21.4H16.4Z" fill="currentColor" />
+      <circle cx="18" cy="7.5" r="1.15" fill="currentColor" opacity="0.7" />
     </svg>
   );
 }
