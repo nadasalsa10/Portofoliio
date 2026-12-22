@@ -53,8 +53,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] font-light uppercase tracking-[0.26em] text-[var(--gold)]">
-                PROYEK {project.code} · {project.category} · {project.year}
+              <p className="font-mono text-[10px] font-light uppercase tracking-[0.24em] text-[var(--gold)]">
+                PROYEK {project.code} · {project.category} · {project.period}
               </p>
               <h3
                 id="project-modal-title"
@@ -63,7 +63,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.title}
               </h3>
               <p className="mt-1 font-serif text-base italic text-[var(--vellum-2)]">
-                {project.role} — {project.courseOrContext}
+                {project.role} — {project.context}
               </p>
             </div>
 
@@ -86,7 +86,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <div className="mt-6 flex items-baseline justify-between gap-4 border border-[var(--hair)] bg-pitch/80 px-5 py-4">
             <span className="font-mono text-[10px] font-light uppercase tracking-[0.22em] text-[var(--mute)]">
-              RINGKASAN HASIL
+              CAKUPAN UTAMA
             </span>
             <div className="text-right">
               <span className="font-display text-2xl text-[var(--gold-2)]">
@@ -100,7 +100,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <div className="mt-6">
             <h4 className="font-mono text-[10px] font-light uppercase tracking-[0.26em] text-[var(--gold)]">
-              KONTRIBUSI &amp; RUANG LINGKUP
+              KONTRIBUSI &amp; DELIVERABLES
             </h4>
             <ul className="mt-3.5 space-y-2.5">
               {project.highlights.map((item) => (
@@ -132,12 +132,26 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--hair)] pt-6">
-            <a href="#kontak" onClick={onClose} className="btn-vault-gold">
-              <span>Diskusikan Proyek Ini</span>
-              <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              {project.relatedDoi ? (
+                <a
+                  href={project.relatedDoi}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-vault-gold"
+                >
+                  <span>Baca Publikasi DOI</span>
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                </a>
+              ) : (
+                <a href="#kontak" onClick={onClose} className="btn-vault-gold">
+                  <span>Diskusikan Proyek Ini</span>
+                  <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                </a>
+              )}
+            </div>
             <button type="button" onClick={onClose} className="btn-vault-ghost gb">
-              Kembali ke Daftar Proyek
+              Kembali ke Portofolio
             </button>
           </div>
         </div>

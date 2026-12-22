@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 
 const RAIL_SECTIONS = [
-  { id: 'perjalanan', label: 'PERJALANAN' },
-  { id: 'profil', label: 'PROFIL' },
-  { id: 'keahlian', label: 'KEAHLIAN' },
-  { id: 'proyek', label: 'PROYEK' },
-  { id: 'pengalaman', label: 'AKADEMIK' },
+  { id: 'beranda', label: 'BERANDA' },
+  { id: 'tentang', label: 'TENTANG' },
+  { id: 'pengalaman', label: 'PENGALAMAN' },
+  { id: 'portofolio', label: 'PORTOFOLIO' },
+  { id: 'kontak', label: 'KONTAK' },
 ];
 
 interface Ember {
@@ -34,7 +34,7 @@ interface AshWisp {
 export function VaultAtmosphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<string>('perjalanan');
+  const [activeId, setActiveId] = useState<string>('beranda');
   const [cursorVisible, setCursorVisible] = useState(false);
   const [cursorHovering, setCursorHovering] = useState(false);
 
