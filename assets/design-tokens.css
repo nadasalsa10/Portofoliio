@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Nada Vault — Three-Layer Design Tokens (Corvane Vault Dark Gilded System)
+   ========================================================================== */
+
+/* === LAYER 1: PRIMITIVES === */
+:root {
+  --soot: #0a0908;
+  --pitch: #050404;
+  --crypt: #100d0b;
+  --crypt-elevated: #171310;
+
+  --vellum: #e9e0cc;
+  --vellum-2: #c9bda3;
+  --mute: #8a8071;
+  --faint: #3a342c;
+
+  --gold: #c8a24e;
+  --gold-2: #e6c887;
+  --gold-deep: #7c5f28;
+  --oxblood: #7a2129;
+  --oxblood-bright: #9e2c36;
+  --oxblood-deep: #3c0e13;
+  --verdigris: #527a6a;
+  --ember: #d97a34;
+  --iron: #8a9099;
+  --charter-featured-top: #1c160f;
+  --charter-featured-mid: #130f0c;
+  --charter-featured-bot: #0b0908;
+
+  --hair: rgba(233, 224, 204, 0.11);
+  --hair-2: rgba(233, 224, 204, 0.055);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --pad: clamp(20px, 5.4vw, 92px);
+  --maxw: 1640px;
+
+  --ease-vault: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === LAYER 2: SEMANTIC === */
+:root {
+  --color-background: var(--soot);
+  --color-pitch: var(--pitch);
+  --color-surface: var(--crypt);
+  --color-surface-elevated: var(--crypt-elevated);
+
+  --color-foreground: var(--vellum);
+  --color-foreground-muted: var(--vellum-2);
+  --color-foreground-subtle: var(--mute);
+
+  --color-accent: var(--gold);
+  --color-accent-bright: var(--gold-2);
+  --color-accent-deep: var(--gold-deep);
+  --color-accent-foreground: var(--pitch);
+
+  --color-border: var(--hair);
+  --color-border-subtle: var(--hair-2);
+  --color-border-strong: rgba(200, 162, 78, 0.36);
+  --color-ring: var(--gold-2);
+}
+
+/* === LAYER 3: COMPONENTS === */
+:root {
+  --shader-frame-bg: #1d1b1b;
+  --shader-frame-border: rgba(200, 162, 78, 0.32);
+  --shader-frame-shadow: 0 42px 110px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(233, 224, 204, 0.1);
+  --modal-scrim: rgba(5, 4, 4, 0.88);
+  --modal-bg: #100d0b;
+}

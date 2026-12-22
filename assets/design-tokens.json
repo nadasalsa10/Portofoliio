@@ -1,0 +1,89 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "name": "Nada Portfolio Design Tokens",
+    "version": "1.0.0",
+    "source": "docs/brand-guidelines.md"
+  },
+  "primitive": {
+    "color": {
+      "obsidian": {
+        "950": { "$value": "#0F0E0D", "$type": "color" },
+        "900": { "$value": "#141211", "$type": "color" },
+        "850": { "$value": "#1D1B1B", "$type": "color" },
+        "800": { "$value": "#211E1C", "$type": "color" },
+        "700": { "$value": "#2C2824", "$type": "color" }
+      },
+      "parchment": {
+        "50": { "$value": "#FAF6EE", "$type": "color" },
+        "100": { "$value": "#F3EBDC", "$type": "color" },
+        "200": { "$value": "#E5D7BC", "$type": "color" },
+        "300": { "$value": "#B5A892", "$type": "color" },
+        "400": { "$value": "#8C806D", "$type": "color" }
+      },
+      "brass": {
+        "300": { "$value": "#E6CA8E", "$type": "color" },
+        "400": { "$value": "#D4B475", "$type": "color" },
+        "500": { "$value": "#B6924E", "$type": "color" },
+        "600": { "$value": "#786245", "$type": "color" }
+      },
+      "volume": {
+        "codex": { "$value": "#363126", "$type": "color" },
+        "sienna": { "$value": "#945A3E", "$type": "color" },
+        "olive": { "$value": "#566044", "$type": "color" }
+      }
+    },
+    "font": {
+      "display": { "$value": "'Playfair Display', 'Iowan Old Style', Georgia, serif", "$type": "fontFamily" },
+      "serif": { "$value": "'Source Serif 4', Georgia, serif", "$type": "fontFamily" },
+      "sans": { "$value": "'Inter', system-ui, -apple-system, sans-serif", "$type": "fontFamily" },
+      "mono": { "$value": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace", "$type": "fontFamily" }
+    },
+    "space": {
+      "1": { "$value": "0.25rem", "$type": "dimension" },
+      "2": { "$value": "0.5rem", "$type": "dimension" },
+      "3": { "$value": "0.75rem", "$type": "dimension" },
+      "4": { "$value": "1rem", "$type": "dimension" },
+      "6": { "$value": "1.5rem", "$type": "dimension" },
+      "8": { "$value": "2rem", "$type": "dimension" },
+      "12": { "$value": "3rem", "$type": "dimension" },
+      "16": { "$value": "4rem", "$type": "dimension" },
+      "24": { "$value": "6rem", "$type": "dimension" }
+    },
+    "radius": {
+      "sm": { "$value": "0.25rem", "$type": "dimension" },
+      "md": { "$value": "0.5rem", "$type": "dimension" },
+      "lg": { "$value": "0.75rem", "$type": "dimension" },
+      "xl": { "$value": "1rem", "$type": "dimension" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "background": { "$value": "{primitive.color.obsidian.900}", "$type": "color" },
+      "stage": { "$value": "{primitive.color.obsidian.850}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.obsidian.800}", "$type": "color" },
+      "surface-elevated": { "$value": "{primitive.color.obsidian.700}", "$type": "color" },
+      "foreground": { "$value": "{primitive.color.parchment.100}", "$type": "color" },
+      "foreground-muted": { "$value": "{primitive.color.parchment.300}", "$type": "color" },
+      "foreground-subtle": { "$value": "{primitive.color.parchment.400}", "$type": "color" },
+      "accent": { "$value": "{primitive.color.brass.400}", "$type": "color" },
+      "accent-hover": { "$value": "{primitive.color.brass.300}", "$type": "color" },
+      "accent-foreground": { "$value": "{primitive.color.obsidian.950}", "$type": "color" }
+    }
+  },
+  "component": {
+    "shader-frame": {
+      "bg": { "$value": "{semantic.color.stage}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.xl}", "$type": "dimension" }
+    },
+    "button": {
+      "primary-bg": { "$value": "{primitive.color.parchment.100}", "$type": "color" },
+      "primary-fg": { "$value": "{primitive.color.obsidian.950}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" }
+    },
+    "card": {
+      "bg": { "$value": "{semantic.color.surface}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.lg}", "$type": "dimension" }
+    }
+  }
+}
