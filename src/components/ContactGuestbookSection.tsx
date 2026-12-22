@@ -40,7 +40,10 @@ const DEFAULT_NOTES: GuestNote[] = [
 ];
 
 /**
- * 2-Column Contact & Live Guestbook Section + Official Student Footer
+ * Site-2 Exact Contact & Guestbook Layout:
+ * Left: Hubungi Saya form + Find Me official verified links (Email, WhatsApp, LinkedIn, GitHub)
+ * Right: Interactive Buku Tamu / Komentar Pengunjung (persisted in localStorage)
+ * Bottom: Official UMDP Student Footer
  */
 export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSectionProps) {
   const [selectedTopic, setSelectedTopic] = useState(INQUIRY_TOPICS[0]);
@@ -114,34 +117,35 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
     <>
       <section
         id="kontak"
-        className="border-b border-line/10 bg-canvas py-24 lg:py-32"
+        className="border-b border-[var(--hair)] bg-[var(--soot)] py-24 lg:py-32"
       >
-        <div className="studio-wrap">
-          <div className="grid grid-cols-1 items-end gap-6 border-b border-line/10 pb-10 lg:grid-cols-12">
+        <div className="vault-wrap">
+          <div className="grid grid-cols-1 items-end gap-8 border-b border-[var(--hair)] pb-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="studio-eyebrow">
-                <span>Hubungi Saya &amp; Buku Tamu</span>
+              <div className="vault-eyebrow">
+                <span>HUBUNGI SAYA &amp; BUKU TAMU</span>
               </div>
               <RevealWords
-                text="Terhubung untuk Peluang"
+                text="TERHUBUNG UNTUK PELUANG"
                 italicWord="kolaborasi"
-                className="studio-h2 mt-3.5 text-3xl sm:text-5xl"
+                className="vault-h2 mt-4 text-3xl sm:text-5xl"
               />
             </div>
             <RevealBlock delayMs={100} className="lg:col-span-5">
-              <p className="text-[15.5px] leading-relaxed text-ink-muted">
+              <p className="font-serif text-lg leading-relaxed text-[var(--vellum-2)]">
                 Terbuka untuk program magang UI/UX Design, pengembangan web, maupun diskusi proyek.
                 Kirim pesan langsung atau tinggalkan catatan di buku tamu.
               </p>
             </RevealBlock>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Site-2 2-Column Grid: Left (Contact Form + Find Me) | Right (Guestbook / Komentar) */}
+          <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Column: Contact Form + Find Me Card */}
-            <div className="space-y-6 lg:col-span-6">
-              <div className="studio-card p-7 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
-                  Kirim Pesan Langsung
+            <div className="space-y-7 lg:col-span-6">
+              <div className="gb bg-crypt/90 p-7 sm:p-8">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
+                  KIRIM PESAN LANGSUNG
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -152,10 +156,10 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                         key={topic}
                         type="button"
                         onClick={() => setSelectedTopic(topic)}
-                        className={`min-h-[34px] rounded-full border px-3.5 text-xs font-medium transition-colors ${
+                        className={`min-h-[32px] border px-3 font-mono text-[9.5px] uppercase tracking-[0.14em] transition-colors ${
                           active
-                            ? 'border-rosebrand bg-rosebrand-soft text-rosebrand'
-                            : 'border-line/15 bg-surface-soft text-ink-muted hover:border-rosebrand/50 hover:text-ink'
+                            ? 'border-[var(--gold-2)] bg-gold/15 text-[var(--gold-2)]'
+                            : 'border-[var(--hair)] bg-pitch/80 text-[var(--mute)] hover:border-gold/40 hover:text-[var(--vellum)]'
                         }`}
                       >
                         {topic}
@@ -178,8 +182,8 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                         setContactEmail(e.target.value);
                         if (contactSent) setContactSent(false);
                       }}
-                      placeholder="Alamat email Anda"
-                      className="min-h-[44px] w-full rounded-xl border border-line/15 bg-surface-soft px-4 text-sm text-ink placeholder:text-ink-subtle focus:border-rosebrand focus:outline-none"
+                      placeholder="ALAMAT EMAIL ANDA"
+                      className="min-h-[44px] w-full border border-[var(--hair)] bg-pitch/90 px-4 font-mono text-[11px] tracking-[0.12em] text-[var(--vellum)] placeholder:text-[var(--mute)] focus:border-[var(--gold)] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -192,11 +196,11 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                       value={contactMsg}
                       onChange={(e) => setContactMsg(e.target.value)}
                       placeholder="Tulis pesan singkat atau detail magang / proyek..."
-                      className="w-full rounded-xl border border-line/15 bg-surface-soft px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:border-rosebrand focus:outline-none"
+                      className="w-full border border-[var(--hair)] bg-pitch/90 px-4 py-3 font-serif text-base text-[var(--vellum)] placeholder:text-[var(--mute)] focus:border-[var(--gold)] focus:outline-none"
                     />
                   </div>
-                  <Magnetic strength={0.14} className="w-full">
-                    <button type="submit" className="btn-studio-primary w-full">
+                  <Magnetic strength={0.15} className="w-full">
+                    <button type="submit" className="btn-vault-gold w-full">
                       <span>Kirim Pesan ({selectedTopic})</span>
                     </button>
                   </Magnetic>
@@ -205,65 +209,55 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                 {contactSent && (
                   <p
                     role="status"
-                    className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[var(--color-border-strong)] bg-rosebrand-soft/60 px-4 py-2.5 text-xs font-medium text-rosebrand"
+                    className="mt-4 inline-flex items-center gap-2 border border-gold/45 bg-[var(--pitch)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--gold-2)]"
                   >
-                    <Check size={15} weight="bold" aria-hidden="true" />
+                    <Check size={14} weight="bold" aria-hidden="true" />
                     <span>Pesan terkirim — Nada akan membalas secepatnya.</span>
                   </p>
                 )}
               </div>
 
               {/* Find Me Official Links Card */}
-              <div className="studio-card p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
-                  Find Me · Kontak Resmi
+              <div className="border border-[var(--hair)] bg-crypt/80 p-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
+                  FIND ME · KONTAK RESMI
                 </p>
 
                 <div className="mt-5 space-y-3">
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-line/10 bg-surface-soft px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 border border-[var(--hair)] bg-pitch/75 px-4 py-3">
                     <a
                       href={`mailto:${STUDENT_PROFILE.email}`}
-                      className="inline-flex min-w-0 items-center gap-3 text-sm font-medium text-ink hover:text-rosebrand"
+                      className="inline-flex min-w-0 items-center gap-3 text-sm text-[var(--vellum)] hover:text-[var(--gold-2)]"
                     >
-                      <EnvelopeSimple
-                        size={17}
-                        weight="duotone"
-                        className="shrink-0 text-rosebrand"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{STUDENT_PROFILE.email}</span>
+                      <EnvelopeSimple size={16} className="shrink-0 text-[var(--gold)]" aria-hidden="true" />
+                      <span className="truncate font-mono text-xs">{STUDENT_PROFILE.email}</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => handleCopy(STUDENT_PROFILE.email, 'email')}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-rosebrand shadow-sm"
+                      className="inline-flex shrink-0 items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[var(--gold-2)]"
                     >
-                      {copiedField === 'email' ? <Check size={13} /> : <Copy size={13} />}
+                      {copiedField === 'email' ? <Check size={12} /> : <Copy size={12} />}
                       <span>{copiedField === 'email' ? 'Tersalin' : 'Salin'}</span>
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-line/10 bg-surface-soft px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 border border-[var(--hair)] bg-pitch/75 px-4 py-3">
                     <a
                       href={STUDENT_PROFILE.whatsappUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-w-0 items-center gap-3 text-sm font-medium text-ink hover:text-rosebrand"
+                      className="inline-flex min-w-0 items-center gap-3 text-sm text-[var(--vellum)] hover:text-[var(--gold-2)]"
                     >
-                      <WhatsappLogo
-                        size={17}
-                        weight="duotone"
-                        className="shrink-0 text-sage"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{STUDENT_PROFILE.phone}</span>
+                      <WhatsappLogo size={16} className="shrink-0 text-[var(--gold)]" aria-hidden="true" />
+                      <span className="truncate font-mono text-xs">{STUDENT_PROFILE.phone}</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => handleCopy(STUDENT_PROFILE.phone, 'wa')}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-rosebrand shadow-sm"
+                      className="inline-flex shrink-0 items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[var(--gold-2)]"
                     >
-                      {copiedField === 'wa' ? <Check size={13} /> : <Copy size={13} />}
+                      {copiedField === 'wa' ? <Check size={12} /> : <Copy size={12} />}
                       <span>{copiedField === 'wa' ? 'Tersalin' : 'Salin'}</span>
                     </button>
                   </div>
@@ -273,40 +267,40 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                       href={STUDENT_PROFILE.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-line/10 bg-surface-soft px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-rosebrand hover:text-rosebrand"
+                      className="flex items-center justify-between border border-[var(--hair)] bg-pitch/75 px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--vellum-2)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold-2)]"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <LinkedinLogo size={17} weight="duotone" className="text-rosebrand" aria-hidden="true" />
+                        <LinkedinLogo size={16} className="text-[var(--gold)]" aria-hidden="true" />
                         LinkedIn
                       </span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                     <a
                       href={STUDENT_PROFILE.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between rounded-xl border border-line/10 bg-surface-soft px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-rosebrand hover:text-rosebrand"
+                      className="flex items-center justify-between border border-[var(--hair)] bg-pitch/75 px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--vellum-2)] transition-colors hover:border-[var(--gold)] hover:text-[var(--gold-2)]"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <GithubLogo size={17} weight="duotone" className="text-rosebrand" aria-hidden="true" />
+                        <GithubLogo size={16} className="text-[var(--gold)]" aria-hidden="true" />
                         GitHub
                       </span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive Buku Tamu / Komentar */}
-            <div className="studio-card flex flex-col justify-between p-7 sm:p-8 lg:col-span-6">
+            {/* Right Column: Interactive Buku Tamu / Komentar (Site-2 Signature Feature) */}
+            <div className="flex flex-col justify-between border border-[var(--hair)] bg-crypt/85 p-7 sm:p-8 lg:col-span-6">
               <div>
-                <div className="flex items-center justify-between gap-2 border-b border-line/10 pb-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
-                    <ChatCircleText size={17} weight="duotone" aria-hidden="true" />
-                    <span>Buku Tamu &amp; Komentar</span>
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--hair)] pb-4">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--gold)]">
+                    <ChatCircleText size={16} aria-hidden="true" />
+                    <span>BUKU TAMU &amp; KOMENTAR</span>
                   </div>
-                  <span className="rounded-full bg-rosebrand-soft px-3 py-0.5 text-xs font-semibold text-rosebrand">
+                  <span className="font-mono text-[10px] text-[var(--gold-2)]">
                     {notes.length} Catatan
                   </span>
                 </div>
@@ -321,7 +315,7 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                       onChange={(e) => setGuestName(e.target.value)}
                       placeholder="Nama Anda"
                       aria-label="Nama pengunjung"
-                      className="min-h-[42px] rounded-xl border border-line/15 bg-surface-soft px-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-rosebrand focus:outline-none"
+                      className="min-h-[42px] border border-[var(--hair)] bg-pitch/90 px-3.5 font-serif text-sm text-[var(--vellum)] placeholder:text-[var(--mute)] focus:border-[var(--gold)] focus:outline-none"
                     />
                     <input
                       type="text"
@@ -329,7 +323,7 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                       onChange={(e) => setGuestOrg(e.target.value)}
                       placeholder="Kampus / Instansi (opsional)"
                       aria-label="Kampus atau instansi"
-                      className="min-h-[42px] rounded-xl border border-line/15 bg-surface-soft px-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-rosebrand focus:outline-none"
+                      className="min-h-[42px] border border-[var(--hair)] bg-pitch/90 px-3.5 font-serif text-sm text-[var(--vellum)] placeholder:text-[var(--mute)] focus:border-[var(--gold)] focus:outline-none"
                     />
                   </div>
                   <textarea
@@ -339,9 +333,9 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                     onChange={(e) => setGuestText(e.target.value)}
                     placeholder="Tulis kesan, pesan, atau masukan di sini..."
                     aria-label="Pesan buku tamu"
-                    className="w-full rounded-xl border border-line/15 bg-surface-soft px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-rosebrand focus:outline-none"
+                    className="w-full border border-[var(--hair)] bg-pitch/90 px-3.5 py-2.5 font-serif text-sm text-[var(--vellum)] placeholder:text-[var(--mute)] focus:border-[var(--gold)] focus:outline-none"
                   />
-                  <button type="submit" className="btn-studio-secondary w-full">
+                  <button type="submit" className="btn-vault-ghost gb w-full">
                     <span>Kirim ke Buku Tamu</span>
                   </button>
                 </form>
@@ -351,16 +345,18 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
                   {notes.map((note) => (
                     <div
                       key={note.id}
-                      className="rounded-2xl border border-line/10 bg-surface-soft p-4"
+                      className="border border-[var(--hair)] bg-pitch/70 p-4"
                     >
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="font-display text-base font-medium text-ink">
-                          {note.author}
-                        </p>
-                        <span className="text-[11px] text-ink-subtle">{note.date}</span>
+                        <p className="font-display text-sm text-[var(--vellum)]">{note.author}</p>
+                        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--mute)]">
+                          {note.date}
+                        </span>
                       </div>
-                      <p className="text-xs font-medium text-rosebrand">{note.affiliation}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[var(--gold)]">
+                        {note.affiliation}
+                      </p>
+                      <p className="mt-2 font-serif text-[14.5px] leading-relaxed text-[var(--vellum-2)]">
                         {note.message}
                       </p>
                     </div>
@@ -372,19 +368,19 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
         </div>
       </section>
 
-      {/* OFFICIAL STUDENT FOOTER */}
-      <footer className="relative overflow-hidden bg-surface-soft/75 pb-10 pt-14">
+      {/* OFFICIAL FOOTER */}
+      <footer className="relative overflow-hidden bg-[var(--pitch)] pb-10 pt-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1 select-none overflow-hidden text-center font-display text-[13vw] italic leading-none text-ink/[0.03]"
+          className="pointer-events-none absolute inset-x-0 top-2 select-none overflow-hidden text-center font-display text-[15vw] leading-none tracking-[0.18em] text-vellum/[0.03]"
         >
-          Nada Salsabilah
+          NADA
         </div>
 
-        <div className="studio-wrap relative z-10 flex flex-col items-center justify-between gap-5 border-t border-line/10 pt-8 text-center sm:flex-row sm:text-left">
+        <div className="vault-wrap relative z-10 flex flex-col items-center justify-between gap-6 border-t border-[var(--hair)] pt-8 text-center sm:flex-row sm:text-left">
           <div className="flex items-center gap-3">
-            <VaultSigil className="h-6 w-6 text-rosebrand" />
-            <span className="text-xs font-medium text-ink-muted">
+            <VaultSigil className="h-5 w-5 text-[var(--gold)]" />
+            <span className="font-mono text-[10px] font-light uppercase tracking-[0.22em] text-[var(--mute)]">
               © {new Date().getFullYear()} {STUDENT_PROFILE.fullName} · S1 Sistem Informasi ·{' '}
               {STUDENT_PROFILE.university}
             </span>
@@ -393,9 +389,9 @@ export function ContactGuestbookSection({ onReturnToCodex }: ContactGuestbookSec
           <button
             type="button"
             onClick={onReturnToCodex}
-            className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-surface px-4 py-2 text-xs font-semibold text-rosebrand transition-colors hover:border-rosebrand"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--gold-2)] transition-colors hover:text-[var(--vellum)]"
           >
-            <Key size={14} weight="duotone" aria-hidden="true" />
+            <Key size={13} aria-hidden="true" />
             <span>Kembali ke Buku 3D</span>
           </button>
         </div>

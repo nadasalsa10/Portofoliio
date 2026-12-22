@@ -13,7 +13,7 @@ interface RevealWordsProps {
   as?: 'h1' | 'h2' | 'h3';
 }
 
-/** Word-by-word editorial curtain heading reveal */
+/** Word-by-word overflow curtain heading reveal inspired by Corvane Vault */
 export function RevealWords({
   text,
   italicWord,
@@ -38,7 +38,7 @@ export function RevealWords({
           observer.disconnect();
         }
       },
-      { threshold: 0.16 }
+      { threshold: 0.18 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -56,8 +56,8 @@ export function RevealWords({
           <span
             className="inline-block transition-transform duration-700 ease-out"
             style={{
-              transform: shown ? 'translateY(0%)' : 'translateY(110%)',
-              transitionDelay: `${idx * 50}ms`,
+              transform: shown ? 'translateY(0%)' : 'translateY(112%)',
+              transitionDelay: `${idx * 55}ms`,
             }}
           >
             {word}
@@ -68,10 +68,10 @@ export function RevealWords({
       {italicWord && (
         <span className="inline-block overflow-hidden align-bottom pb-[0.08em] pr-[0.06em]">
           <span
-            className="studio-italic-accent inline-block transition-transform duration-700 ease-out"
+            className="vault-italic-gold inline-block transition-transform duration-700 ease-out"
             style={{
-              transform: shown ? 'translateY(0%)' : 'translateY(110%)',
-              transitionDelay: `${words.length * 50}ms`,
+              transform: shown ? 'translateY(0%)' : 'translateY(112%)',
+              transitionDelay: `${words.length * 55}ms`,
             }}
           >
             {italicWord}
@@ -88,7 +88,7 @@ interface RevealBlockProps {
   className?: string;
 }
 
-/** Smooth staggered scroll-triggered entrance block */
+/** Staggered scroll-triggered entrance block */
 export function RevealBlock({
   children,
   delayMs = 0,
@@ -112,7 +112,7 @@ export function RevealBlock({
           observer.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.1 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -124,7 +124,7 @@ export function RevealBlock({
       className={`transition-all duration-700 ease-out ${className}`}
       style={{
         opacity: shown ? 1 : 0,
-        transform: shown ? 'translateY(0px)' : 'translateY(18px)',
+        transform: shown ? 'translateY(0px)' : 'translateY(22px)',
         transitionDelay: `${delayMs}ms`,
       }}
     >
@@ -139,10 +139,10 @@ interface MagneticProps {
   className?: string;
 }
 
-/** Subtle magnetic hover wrapper for primary CTAs */
+/** Magnetic CTA wrapper that subtly pulls toward the cursor on hover */
 export function Magnetic({
   children,
-  strength = 0.2,
+  strength = 0.24,
   className = '',
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -178,11 +178,11 @@ interface CandleCardProps {
   glowColor?: string;
 }
 
-/** Subtle pointer-tracking silk sheen surface compatible with Light & Dark modes */
+/** Pointer-tracking candlelit relighting surface inspired by Corvane Vault */
 export function CandleCard({
   children,
   className = '',
-  glowColor = 'rgba(157, 92, 99, 0.11)',
+  glowColor = 'rgba(230, 200, 135, 0.16)',
 }: CandleCardProps) {
   const [spot, setSpot] = useState({ x: 50, y: 35, active: false });
 

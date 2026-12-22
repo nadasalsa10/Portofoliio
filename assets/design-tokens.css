@@ -1,85 +1,72 @@
 /* ==========================================================================
-   Nada Salsabilah — Feminine Modern Editorial Design Tokens (Light & Dark)
-   Two-font harmony: Playfair Display (Headings) + Plus Jakarta Sans (Body/UI)
+   Nada Vault — Three-Layer Design Tokens (Corvane Vault Dark Gilded System)
    ========================================================================== */
 
-/* === LAYER 1 & 2: LIGHT MODE (DEFAULT — WARM PEARL & DUSTY ROSE) === */
+/* === LAYER 1: PRIMITIVES === */
 :root {
-  --rgb-canvas: 250 247 242;        /* #FAF7F2 Warm Alabaster Pearl */
-  --rgb-surface: 255 255 255;       /* #FFFFFF Pure Silk White */
-  --rgb-surface-soft: 243 236 228;  /* #F3ECE4 Soft Champagne Sand */
+  --soot: #0a0908;
+  --pitch: #050404;
+  --crypt: #100d0b;
+  --crypt-elevated: #171310;
 
-  --rgb-ink: 35 30 27;              /* #231E1B Deep Espresso (15.1:1 on canvas) */
-  --rgb-ink-muted: 96 86 80;        /* #605650 Warm Taupe (6.8:1 on canvas) */
-  --rgb-ink-subtle: 132 121 114;    /* #847972 Soft Stone (4.5:1 on white) */
+  --vellum: #e9e0cc;
+  --vellum-2: #c9bda3;
+  --mute: #8a8071;
+  --faint: #3a342c;
 
-  --rgb-accent: 157 92 99;          /* #9D5C63 Dusty Rose Mauve (5.0:1 on canvas) */
-  --rgb-accent-soft: 242 225 227;   /* #F2E1E3 Blush Silk Tint */
-  --rgb-champagne: 184 146 106;     /* #B8926A Warm Champagne */
-  --rgb-sage: 103 130 118;          /* #678276 Soft Sage */
-  --rgb-border: 35 30 27;           /* Used with /10, /15, /20 opacity */
+  --gold: #c8a24e;
+  --gold-2: #e6c887;
+  --gold-deep: #7c5f28;
+  --oxblood: #7a2129;
+  --oxblood-bright: #9e2c36;
+  --oxblood-deep: #3c0e13;
+  --verdigris: #527a6a;
+  --ember: #d97a34;
+  --iron: #8a9099;
+  --charter-featured-top: #1c160f;
+  --charter-featured-mid: #130f0c;
+  --charter-featured-bot: #0b0908;
 
-  --color-background: #faf7f2;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f3ece4;
-  --color-foreground: #231e1b;
-  --color-foreground-muted: #605650;
-  --color-foreground-subtle: #847972;
-  --color-accent: #9d5c63;
-  --color-accent-hover: #83484f;
-  --color-accent-foreground: #ffffff;
-  --color-champagne: #b8926a;
-  --color-sage: #678276;
-
-  --color-border: rgba(35, 30, 27, 0.11);
-  --color-border-strong: rgba(157, 92, 99, 0.32);
-  --color-placeholder-border: rgba(157, 92, 99, 0.42);
-  --color-ring: #9d5c63;
-  --modal-scrim: rgba(35, 30, 27, 0.45);
-  --card-shadow: 0 18px 46px -22px rgba(62, 42, 36, 0.14);
-  --card-shadow-hover: 0 24px 56px -20px rgba(157, 92, 99, 0.2);
+  --hair: rgba(233, 224, 204, 0.11);
+  --hair-2: rgba(233, 224, 204, 0.055);
 
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  --pad: clamp(20px, 5.2vw, 88px);
-  --maxw: 1320px;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: clamp(20px, 5.4vw, 92px);
+  --maxw: 1640px;
+
+  --ease-vault: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* === DARK MODE (MIDNIGHT VELVET ESPRESSO & ROSE GOLD) === */
-.dark {
-  --rgb-canvas: 20 17 18;           /* #141112 Velvet Espresso */
-  --rgb-surface: 30 25 27;          /* #1E191B Soft Plum Charcoal */
-  --rgb-surface-soft: 40 33 35;     /* #282123 Warm Velvet Card */
+/* === LAYER 2: SEMANTIC === */
+:root {
+  --color-background: var(--soot);
+  --color-pitch: var(--pitch);
+  --color-surface: var(--crypt);
+  --color-surface-elevated: var(--crypt-elevated);
 
-  --rgb-ink: 246 240 234;           /* #F6F0EA Warm Pearl (16.4:1 on canvas) */
-  --rgb-ink-muted: 192 179 172;     /* #C0B3AC Cashmere Muted (9.2:1 on canvas) */
-  --rgb-ink-subtle: 150 137 131;    /* #968983 Soft Mauve Stone (5.4:1 on canvas) */
+  --color-foreground: var(--vellum);
+  --color-foreground-muted: var(--vellum-2);
+  --color-foreground-subtle: var(--mute);
 
-  --rgb-accent: 223 163 168;        /* #DFA3A8 Luminous Rose Gold (8.9:1 on canvas) */
-  --rgb-accent-soft: 68 44 48;      /* #442C30 Deep Rose Velvet */
-  --rgb-champagne: 216 184 144;     /* #D8B890 Champagne Gold */
-  --rgb-sage: 146 179 164;          /* #92B3A4 Soft Moonlit Sage */
-  --rgb-border: 246 240 234;        /* Used with /10, /15, /20 opacity */
+  --color-accent: var(--gold);
+  --color-accent-bright: var(--gold-2);
+  --color-accent-deep: var(--gold-deep);
+  --color-accent-foreground: var(--pitch);
 
-  --color-background: #141112;
-  --color-surface: #1e191b;
-  --color-surface-soft: #282123;
-  --color-foreground: #f6f0ea;
-  --color-foreground-muted: #c0b3ac;
-  --color-foreground-subtle: #968983;
-  --color-accent: #dfa3a8;
-  --color-accent-hover: #ecc0c4;
-  --color-accent-foreground: #1a1416;
-  --color-champagne: #d8b890;
-  --color-sage: #92b3a4;
+  --color-border: var(--hair);
+  --color-border-subtle: var(--hair-2);
+  --color-border-strong: rgba(200, 162, 78, 0.36);
+  --color-ring: var(--gold-2);
+}
 
-  --color-border: rgba(246, 240, 234, 0.11);
-  --color-border-strong: rgba(223, 163, 168, 0.36);
-  --color-placeholder-border: rgba(223, 163, 168, 0.42);
-  --color-ring: #dfa3a8;
-  --modal-scrim: rgba(10, 8, 9, 0.78);
-  --card-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.62);
-  --card-shadow-hover: 0 26px 64px -20px rgba(0, 0, 0, 0.78);
+/* === LAYER 3: COMPONENTS === */
+:root {
+  --shader-frame-bg: #1d1b1b;
+  --shader-frame-border: rgba(200, 162, 78, 0.32);
+  --shader-frame-shadow: 0 42px 110px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(233, 224, 204, 0.1);
+  --modal-scrim: rgba(5, 4, 4, 0.88);
+  --modal-bg: #100d0b;
 }

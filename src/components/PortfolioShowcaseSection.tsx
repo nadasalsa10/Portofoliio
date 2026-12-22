@@ -8,7 +8,6 @@ import {
   type PortfolioProject,
 } from '../data/vault';
 import type { PortfolioTabKey } from './FolderCardsSection';
-import { MediaPlaceholder } from './MediaPlaceholder';
 import { CandleCard, RevealBlock, RevealWords } from './MotionPrimitives';
 
 interface PortfolioShowcaseSectionProps {
@@ -18,10 +17,10 @@ interface PortfolioShowcaseSectionProps {
 }
 
 /**
- * Editorial Portfolio Showcase:
- * 1. Clean Monumental `Portofolio` header
- * 2. 3-Tab Switcher (`Proyek` · `Publikasi & Organisasi` · `Keahlian & Tools`)
- * 3. Labeled Activity & Project Documentation Gallery Slots (zero character imagery)
+ * Site-2 Signature Showcase Flow:
+ * 1. Monumental `PORTOFOLIO` editorial divider
+ * 2. 3-Tab Switcher (`Proyek` · `Publikasi & Akademik` · `Keahlian & Tools`)
+ * 3. Activity & Project Documentation Gallery Strip
  */
 export function PortfolioShowcaseSection({
   activeTab,
@@ -33,30 +32,29 @@ export function PortfolioShowcaseSection({
   return (
     <section
       id="portofolio"
-      className="border-b border-line/10 bg-surface-soft/55 py-24 lg:py-32"
+      className="border-b border-[var(--hair)] bg-[var(--pitch)] py-24 lg:py-32"
     >
-      <div className="studio-wrap">
-        {/* Clean Editorial Statement Banner */}
-        <div className="border-b border-line/10 pb-10 text-center">
-          <div className="studio-eyebrow justify-center">
-            <span>Karya Terverifikasi · Nada Salsabilah</span>
+      <div className="vault-wrap">
+        {/* Dramatic Architectural PORTOFOLIO Statement Banner (Inspired by Site 2's portal divider) */}
+        <div className="border-b border-[var(--hair)] pb-12 text-center">
+          <div className="vault-eyebrow justify-center">
+            <span>KARYA TERVERIFIKASI · NADA SALSABILAH</span>
           </div>
           <RevealWords
-            text="Portofolio"
-            italicWord="pilihan"
-            className="studio-h1 mt-3.5 text-4xl sm:text-5xl lg:text-6xl"
+            text="PORTOFOLIO"
+            className="vault-h1 mt-4 text-5xl tracking-[0.14em] sm:text-6xl lg:text-7xl"
           />
 
-          {/* 3-Tab Pill Switcher */}
+          {/* 3-Tab Switcher (Matches Site 2's Projects / Certificates / Awards tabs) */}
           <div
             role="tablist"
             aria-label="Kategori isi portofolio"
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-line/15 bg-surface p-1.5 shadow-sm"
+            className="mt-9 inline-flex flex-wrap items-center justify-center gap-2 border border-[var(--hair)] bg-soot/90 p-1.5"
           >
             {[
               { id: 'proyek' as const, label: `Proyek (${PORTFOLIO_PROJECTS.length})` },
-              { id: 'publikasi' as const, label: 'Publikasi & Organisasi' },
-              { id: 'keahlian' as const, label: 'Keahlian & Tools' },
+              { id: 'publikasi' as const, label: `Publikasi & Organisasi` },
+              { id: 'keahlian' as const, label: `Keahlian & Tools` },
             ].map((tab) => {
               const selected = activeTab === tab.id;
               return (
@@ -66,10 +64,10 @@ export function PortfolioShowcaseSection({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onChangeTab(tab.id)}
-                  className={`min-h-[38px] rounded-full px-5 text-xs font-semibold transition-all ${
+                  className={`min-h-[38px] px-5 font-mono text-[10.5px] uppercase tracking-[0.22em] transition-colors ${
                     selected
-                      ? 'bg-rosebrand text-[var(--color-accent-foreground)] shadow-sm'
-                      : 'text-ink-muted hover:text-rosebrand'
+                      ? 'bg-[var(--gold)] font-medium text-[var(--pitch)]'
+                      : 'text-[var(--vellum-2)] hover:text-[var(--gold-2)]'
                   }`}
                 >
                   {tab.label}
@@ -79,52 +77,49 @@ export function PortfolioShowcaseSection({
           </div>
         </div>
 
-        {/* TAB 1: PROJECTS SHOWCASE CARDS WITH LABELED MEDIA SLOTS */}
+        {/* TAB 1: PROJECTS SHOWCASE CARDS */}
         {activeTab === 'proyek' && (
-          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+          <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3">
             {PORTFOLIO_PROJECTS.map((project, idx) => (
               <RevealBlock key={project.id} delayMs={idx * 80} className="flex">
                 <CandleCard
-                  glowColor={`${project.accent}1f`}
-                  className="studio-card group flex w-full flex-col justify-between p-5"
+                  glowColor={`${project.accent}2e`}
+                  className="gb group flex w-full flex-col justify-between bg-crypt/90"
                 >
                   <div>
-                    {/* Labeled Visual Mockup Slot (Replaces Fantasy Character Art) */}
-                    <MediaPlaceholder
-                      src={project.imageUrl}
-                      alt={project.title}
-                      positionLabel={project.slotPosition}
-                      description={project.slotDescription}
-                      ratioHint="Rasio 16:10"
-                      variant="landscape"
-                      className="aspect-[16/10] w-full"
-                    />
-
-                    <div className="mt-5 px-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full bg-rosebrand-soft px-3 py-0.5 text-[11px] font-semibold text-rosebrand">
-                          {project.category}
-                        </span>
-                        <span className="text-xs font-medium text-ink-subtle">
-                          {project.period}
-                        </span>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--hair)] bg-[var(--soot)]">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="h-full w-full object-cover object-top opacity-80 saturate-[0.8] contrast-115 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100 group-hover:saturate-100"
+                      />
+                      <div className="absolute left-3 top-3 border border-gold/50 bg-pitch/85 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold-2)]">
+                        {project.category}
                       </div>
+                      <div className="absolute bottom-3 right-3 border border-[var(--hair)] bg-pitch/85 px-2.5 py-1 font-mono text-[9.5px] text-[var(--vellum)]">
+                        {project.metricValue}
+                      </div>
+                    </div>
 
-                      <h3 className="mt-3 font-display text-xl font-medium leading-snug text-ink transition-colors group-hover:text-rosebrand">
+                    <div className="p-6">
+                      <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[var(--gold)]">
+                        {project.period}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl leading-snug tracking-[0.03em] text-[var(--vellum)] transition-colors group-hover:text-[var(--gold-2)]">
                         {project.title}
                       </h3>
-                      <p className="mt-1 text-xs font-medium text-ink-subtle">
+                      <p className="mt-1 font-serif text-sm italic text-[var(--mute)]">
                         {project.role} · {project.context}
                       </p>
-                      <p className="mt-3.5 text-sm leading-relaxed text-ink-muted">
+                      <p className="mt-4 font-serif text-[15px] leading-relaxed text-[var(--vellum-2)]">
                         {project.summary}
                       </p>
 
-                      <div className="mt-4 flex flex-wrap gap-1.5">
+                      <div className="mt-5 flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-full border border-line/10 bg-surface-soft px-2.5 py-1 text-[11px] font-medium text-ink-muted"
+                            className="border border-[var(--hair)] bg-[var(--soot)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--mute)]"
                           >
                             {tech}
                           </span>
@@ -133,11 +128,11 @@ export function PortfolioShowcaseSection({
                     </div>
                   </div>
 
-                  <div className="mt-6 border-t border-line/10 pt-4">
+                  <div className="border-t border-[var(--hair)] p-6 pt-4">
                     <button
                       type="button"
                       onClick={() => onInspectProject(project)}
-                      className="btn-studio-secondary w-full"
+                      className="btn-vault-ghost gb w-full"
                     >
                       <span>Lihat Studi Kasus</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
@@ -151,27 +146,31 @@ export function PortfolioShowcaseSection({
 
         {/* TAB 2: PUBLICATIONS & LEADERSHIP */}
         {activeTab === 'publikasi' && (
-          <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-2">
             {PUBLICATIONS.map((pub) => (
-              <CandleCard key={pub.doiUrl} className="studio-card p-8 sm:p-10">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-rosebrand">
-                  <BookOpenText size={17} weight="duotone" aria-hidden="true" />
-                  <span>Publikasi Ilmiah Terbit · {pub.year}</span>
+              <CandleCard key={pub.doiUrl} className="gb bg-crypt/90 p-8 sm:p-10">
+                <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
+                  <BookOpenText size={16} aria-hidden="true" />
+                  <span>PUBLIKASI ILMIAH TERBIT · {pub.year}</span>
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-medium leading-snug text-ink">
+                <h3 className="mt-4 font-display text-2xl leading-snug text-[var(--vellum)]">
                   {pub.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{pub.authors}</p>
-                <p className="mt-2 text-xs font-semibold text-sage">{pub.venue}</p>
-                <div className="mt-7 border-t border-line/10 pt-5">
+                <p className="mt-3 font-serif text-base italic text-[var(--vellum-2)]">
+                  {pub.authors}
+                </p>
+                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--gold-2)]">
+                  {pub.venue}
+                </p>
+                <div className="mt-7 border-t border-[var(--hair)] pt-5">
                   <a
                     href={pub.doiUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-studio-primary"
+                    className="btn-vault-gold"
                   >
                     <span>Buka Publikasi DOI</span>
-                    <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
                   </a>
                 </div>
               </CandleCard>
@@ -179,27 +178,28 @@ export function PortfolioShowcaseSection({
 
             {leadership && (
               <CandleCard
-                glowColor="rgba(103, 130, 118, 0.14)"
-                className="studio-card p-8 sm:p-10"
+                glowColor="rgba(82, 122, 106, 0.22)"
+                className="gb bg-crypt/90 p-8 sm:p-10"
               >
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-sage">
-                  <UsersThree size={17} weight="duotone" aria-hidden="true" />
-                  <span>Kepemimpinan Organisasi · UMDP</span>
+                <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--gold)]">
+                  <UsersThree size={16} aria-hidden="true" />
+                  <span>KEPEMIMPINAN ORGANISASI · UMDP</span>
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-medium text-ink">
+                <h3 className="mt-4 font-display text-2xl text-[var(--vellum)]">
                   {leadership.role}
                 </h3>
-                <p className="mt-1.5 font-display text-base italic text-rosebrand">
+                <p className="mt-2 font-serif text-base italic text-[var(--gold-2)]">
                   {leadership.organization}
                 </p>
-                <p className="mt-1 text-xs font-medium text-ink-subtle">{leadership.period}</p>
-                <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[var(--mute)]">
+                  {leadership.period}
+                </p>
+                <p className="mt-4 font-serif text-base leading-relaxed text-[var(--vellum-2)]">
                   {leadership.summary}
                 </p>
-                <div className="mt-6 rounded-xl border border-dashed border-[var(--color-placeholder-border)] bg-surface-soft px-4 py-3 text-xs text-ink-muted">
-                  <strong className="font-semibold text-rosebrand">Slot Sertifikat &amp; SK:</strong>{' '}
-                  Siap menampilkan piagam atau sertifikat organisasi saat file dikirim.
-                </div>
+                <p className="mt-6 border-t border-[var(--hair)] pt-4 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[var(--mute)]">
+                  Slot sertifikat &amp; penghargaan tambahan siap ditambahkan saat file dikirim.
+                </p>
               </CandleCard>
             )}
           </div>
@@ -207,24 +207,27 @@ export function PortfolioShowcaseSection({
 
         {/* TAB 3: TECHNICAL SKILLS & TOOLS (EXACT FROM CV) */}
         {activeTab === 'keahlian' && (
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 border-l border-t border-[var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
             {SKILL_GROUPS.map((group) => (
-              <CandleCard key={group.code} className="studio-card p-7">
-                <span className="text-xs font-semibold text-rosebrand">{group.code}</span>
-                <h3 className="mt-2.5 font-display text-xl font-medium text-ink">
-                  {group.title}
-                </h3>
-                <p className="mt-1 text-xs text-ink-subtle">{group.subtitle}</p>
-                <ul className="mt-5 space-y-2.5 border-t border-line/10 pt-4">
+              <CandleCard
+                key={group.code}
+                className="border-b border-r border-[var(--hair)] bg-crypt/80 p-7"
+              >
+                <span className="font-mono text-xs text-[var(--gold)]">{group.code}</span>
+                <h3 className="mt-3 font-display text-xl text-[var(--vellum)]">{group.title}</h3>
+                <p className="mt-1 font-serif text-sm italic text-[var(--mute)]">
+                  {group.subtitle}
+                </p>
+                <ul className="mt-5 space-y-2.5 border-t border-[var(--hair)] pt-4">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-ink-muted"
+                      className="flex items-start gap-2.5 font-serif text-[15px] text-[var(--vellum-2)]"
                     >
                       <Check
-                        size={15}
+                        size={14}
                         weight="bold"
-                        className="mt-0.5 shrink-0 text-rosebrand"
+                        className="mt-1 shrink-0 text-[var(--gold)]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -236,40 +239,41 @@ export function PortfolioShowcaseSection({
           </div>
         )}
 
-        {/* Activity & Project Documentation Gallery Strip (Clean Labeled Slots) */}
-        <div className="mt-24 border-t border-line/10 pt-14">
+        {/* Site-2 Style Activity & Documentation Gallery Strip */}
+        <div className="mt-24 border-t border-[var(--hair)] pt-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="studio-eyebrow">
-                <span>Galeri Dokumentasi &amp; Aktivitas</span>
+              <div className="vault-eyebrow">
+                <span>GALERI DOKUMENTASI &amp; AKTIVITAS</span>
               </div>
-              <h3 className="studio-h2 mt-3 text-2xl sm:text-3xl">
-                Cuplikan Proyek &amp; <span className="studio-italic-accent">kegiatan</span>
+              <h3 className="vault-h2 mt-3 text-2xl sm:text-3xl">
+                Cuplikan Proyek &amp; <span className="vault-italic-gold">kegiatan</span>
               </h3>
             </div>
-            <p className="text-xs font-medium text-ink-subtle">
-              Setiap bingkai diberi keterangan posisi — siap diisi foto asli
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--mute)]">
+              Siap diganti foto dokumentasi asli
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {GALLERY_SLOTS.map((slot) => (
-              <figure key={slot.id} className="studio-card flex flex-col p-4">
-                <MediaPlaceholder
-                  src={slot.imageUrl}
-                  alt={slot.title}
-                  positionLabel={slot.positionLabel}
-                  description={slot.title}
-                  ratioHint="4:3"
-                  variant="compact"
-                  className="aspect-[4/3] w-full"
-                />
-                <figcaption className="mt-3.5 px-1">
-                  <p className="text-[11px] font-semibold text-rosebrand">{slot.period}</p>
-                  <p className="mt-1 font-display text-base font-medium text-ink">
-                    {slot.title}
+              <figure
+                key={slot.id}
+                className="group relative overflow-hidden border border-[var(--hair)] bg-[var(--crypt)]"
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={slot.image}
+                    alt={slot.title}
+                    className="h-full w-full object-cover object-top opacity-75 saturate-[0.75] transition-all duration-500 group-hover:scale-105 group-hover:opacity-95 group-hover:saturate-100"
+                  />
+                </div>
+                <figcaption className="border-t border-[var(--hair)] p-4">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)]">
+                    {slot.period}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                  <p className="mt-1 font-display text-sm text-[var(--vellum)]">{slot.title}</p>
+                  <p className="mt-0.5 font-serif text-xs italic text-[var(--mute)]">
                     {slot.caption}
                   </p>
                 </figcaption>

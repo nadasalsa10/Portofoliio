@@ -2,7 +2,6 @@
  * ============================================================================
  * DATA RESMI PORTOFOLIO — NADA SALSABILAH
  * Sumber: CV Resmi Nada Salsabilah (S1 Sistem Informasi · Semester 5 · UMDP)
- * Tanpa foto karakter fiksi — seluruh slot media berlabel jelas & siap diisi foto asli.
  * ============================================================================
  */
 
@@ -26,21 +25,21 @@ export interface StudentProfile {
   availability: string;
   objective: string;
   languages: string[];
-  photoUrl: string | null;
+  photoUrl: string | null; // Tinggal diisi path foto resmi Nada saat dikirim
 }
 
 export interface DisciplineCard {
   id: 'uiux' | 'dashboard' | 'webdev' | 'leadership';
-  code: string;
   tag: string;
   title: string;
   subtitle: string;
   color: string;
   metalHex: number;
+  accentBg: string;
   experience: string;
   engraving: string;
-  slotLabel: string;
   description: string;
+  image: string;
   stack: string[];
 }
 
@@ -82,14 +81,12 @@ export interface PortfolioProject {
   context: string;
   role: string;
   period: string;
-  category: 'Kerja Praktik' | 'Booking App' | 'Mobile UI';
+  category: 'KERJA PRAKTIK' | 'UI/UX MOBILE' | 'BOOKING APP';
   metricValue: string;
   metricUnit: string;
   summary: string;
   description: string;
-  imageUrl: string | null;
-  slotPosition: string;
-  slotDescription: string;
+  image: string;
   accent: string;
   stack: string[];
   highlights: string[];
@@ -105,20 +102,19 @@ export interface SkillGroup {
 
 export interface GallerySlot {
   id: string;
-  positionLabel: string;
   title: string;
   caption: string;
   period: string;
-  imageUrl: string | null;
+  image: string;
 }
 
 export const STUDENT_PROFILE: StudentProfile = {
-  name: 'Nada Salsabilah',
+  name: 'NADA SALSABILAH',
   fullName: 'Nada Salsabilah',
-  headline: 'UI/UX Designer & Web Developer',
+  headline: 'UI/UX Designer | Web Developer',
   university: 'Universitas Multi Data Palembang',
   universityShort: 'UMDP',
-  major: 'S1 Sistem Informasi',
+  major: 'S1 Sistem Informasi (Bachelor of Information Systems)',
   semester: 'Semester 5 (2024 – Sekarang)',
   gpa: '3.55 / 4.00',
   location: 'Palembang, Sumatera Selatan',
@@ -131,81 +127,81 @@ export const STUDENT_PROFILE: StudentProfile = {
   githubLabel: 'github.com/nadasalsa10',
   availability: 'Terbuka untuk Magang UI/UX Design & Kolaborasi Web',
   objective:
-    'Mahasiswa Sistem Informasi Semester 5 di Universitas Multi Data Palembang dengan fokus pada perancangan UI/UX dan pengembangan web. Berpengalaman merancang admin dashboard, alur pemesanan (booking flow), serta prototipe interaktif melalui proyek akademik dan Kerja Praktik.',
+    'Mahasiswa Sistem Informasi Semester 5 di Universitas Multi Data Palembang dengan fokus pada perancangan UI/UX dan pengembangan web. Berpengalaman merancang admin dashboard, alur pemesanan (booking flow), dan prototipe interaktif melalui proyek akademik serta Kerja Praktik.',
   languages: ['Bahasa Indonesia (Native)', 'English (Intermediate)'],
   photoUrl: null,
 };
 
 export const PORTFOLIO_TICKER = [
-  'Nada Salsabilah',
-  'UI/UX Designer & Web Developer',
-  'S1 Sistem Informasi · Semester 5 · UMDP',
+  'NADA SALSABILAH',
+  'UI/UX DESIGNER & WEB DEVELOPER',
+  'S1 SISTEM INFORMASI · SEMESTER 5 · UMDP',
   'IPK 3.55 / 4.00',
-  'Figma · Canva · draw.io',
-  'RESTful API · NoSQL · JWT · Postman',
-  'Creative Lead · UKM Sendrata UMDP',
-  'Publikasi MDP Student Conference 2026',
+  'FIGMA · CANVA · DRAW.IO',
+  'RESTFUL API · NOSQL · JWT · POSTMAN',
+  'CREATIVE LEAD · UKM SENDRATA UMDP',
+  'MDP STUDENT CONFERENCE 2026 AUTHOR',
 ];
 
 export const CORE_DISCIPLINES: DisciplineCard[] = [
   {
     id: 'uiux',
-    code: '01',
-    tag: 'UI/UX Design',
+    tag: '01 · UI/UX DESIGN',
     title: 'UI/UX & Prototyping',
     subtitle: 'User Flow, Wireframe & Figma',
-    color: '#9D5C63',
-    metalHex: 0xc99399,
+    color: '#c8a24e',
+    metalHex: 0xc8a24e,
+    accentBg: 'linear-gradient(155deg, #241d12 0%, #130f0b 58%, #090807 100%)',
     experience: 'Desktop & Mobile Prototypes',
-    engraving: 'Figma · User Flow · Wireframing',
-    slotLabel: 'Slot Mockup UI/UX & Figma',
+    engraving: 'FIGMA · USER FLOW · WIREFRAME',
     description:
       'Merancang pengalaman pengguna menyeluruh mulai dari pemetaan user flow, wireframe terstruktur, dokumentasi desain, hingga prototipe interaktif desktop & mobile di Figma.',
+    image: '/images/realm/card-architect.jpg',
     stack: ['Figma', 'User Flow', 'Wireframing', 'Prototyping'],
   },
   {
     id: 'dashboard',
-    code: '02',
-    tag: 'Product UI',
+    tag: '02 · PRODUCT UI',
     title: 'Dashboard & Mobile UI',
     subtitle: 'Admin Systems & Booking Flows',
-    color: '#B8926A',
-    metalHex: 0xd4b08a,
+    color: '#8a9099',
+    metalHex: 0x8a9099,
+    accentBg: 'linear-gradient(155deg, #1a1c20 0%, #101113 58%, #070708 100%)',
     experience: 'Kerja Praktik & Proyek Tim',
-    engraving: 'Dashboard · Mobile UI · QRIS Flow',
-    slotLabel: 'Slot Tampilan Dashboard & Mobile',
+    engraving: 'DASHBOARD · MOBILE UI · QRIS',
     description:
-      'Berpengalaman merancang dashboard manajemen stok gudang, sistem pemesanan tiket dengan QRIS, serta 8 layar aplikasi mobile interaktif yang ramah pengguna.',
+      'Berpengalaman merancang dashboard manajemen stok gudang, sistem pemesanan tiket dengan QRIS, serta 8+ layar aplikasi mobile interaktif yang ramah pengguna.',
+    image: '/images/realm/card-runesmith.jpg',
     stack: ['Dashboard Design', 'Mobile UI Design', 'Design Docs'],
   },
   {
     id: 'webdev',
-    code: '03',
-    tag: 'Web Development',
+    tag: '03 · WEB DEVELOPMENT',
     title: 'Web & API Integration',
     subtitle: 'RESTful API, NoSQL & JWT',
-    color: '#678276',
-    metalHex: 0x8fad9f,
+    color: '#9e2e38',
+    metalHex: 0x9e2e38,
+    accentBg: 'linear-gradient(155deg, #271013 0%, #14090b 58%, #090506 100%)',
     experience: 'Backend & API Testing',
-    engraving: 'REST API · NoSQL · JWT · Postman',
-    slotLabel: 'Slot Dokumentasi Web & API',
+    engraving: 'REST API · NOSQL · JWT · POSTMAN',
     description:
-      'Memahami pengembangan web mencakup RESTful API, basis data NoSQL, autentikasi JWT, serta pengujian endpoint terstruktur menggunakan Postman.',
+      'Memahami integrasi sisi pengembangan web mencakup RESTful API, basis data NoSQL, autentikasi JWT, serta pengujian endpoint menggunakan Postman.',
+    image: '/images/realm/guardian-left.jpg',
     stack: ['RESTful API', 'NoSQL Database', 'JWT Auth', 'Postman'],
   },
   {
     id: 'leadership',
-    code: '04',
-    tag: 'Leadership & Riset',
+    tag: '04 · LEADERSHIP & RISET',
     title: 'Creative Lead & Riset',
     subtitle: 'UKM Sendrata & Publikasi 2026',
-    color: '#8C6D82',
-    metalHex: 0xb595ab,
+    color: '#527a6a',
+    metalHex: 0x527a6a,
+    accentBg: 'linear-gradient(155deg, #11201b 0%, #0b1411 58%, #060908 100%)',
     experience: 'MDP Student Conference 2026',
-    engraving: 'UKM Sendrata · Canva · draw.io',
-    slotLabel: 'Slot Publikasi & Kepemimpinan',
+    engraving: 'UKM SENDRATA · CANVA · DRAW.IO',
     description:
       'Aktif sebagai Creative Lead UKM Sendrata UMDP sekaligus penulis publikasi ilmiah MDP Student Conference 5(2) untuk studi kasus pariwisata religi Palembang.',
+    image: '/images/realm/card-alchemist.jpg',
     stack: ['Creative Lead', 'Cross-functional Team', 'Academic Writing'],
   },
 ];
@@ -215,10 +211,10 @@ export const EDUCATION_LIST: EducationItem[] = [
     number: '01',
     institution: 'Universitas Multi Data Palembang',
     degree: 'S1 Sistem Informasi (Bachelor of Information Systems)',
-    period: '2024 – Sekarang · Semester 5',
+    period: '2024 – Sekarang (Semester 5)',
     location: 'Palembang, Sumatera Selatan',
     gpa: 'IPK 3.55 / 4.00',
-    badge: 'Mahasiswa Aktif',
+    badge: 'MAHASISWA AKTIF',
     summary:
       'Berfokus pada perancangan antarmuka (UI/UX), sistem informasi manajemen, pengembangan web berbasis API & NoSQL, serta penulisan karya ilmiah terapan.',
   },
@@ -288,17 +284,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     context: 'Kerja Praktik · CV Xentra Mesin Laundry Palembang',
     role: 'UI/UX Designer',
     period: 'September 2026 – November 2026',
-    category: 'Kerja Praktik',
-    metricValue: '5 Modul Utama',
-    metricUnit: 'Dashboard · Master Data · Laporan',
+    category: 'KERJA PRAKTIK',
+    metricValue: '5 Modul',
+    metricUnit: 'DASHBOARD · MASTER DATA · AUDIT LOG',
     summary:
       'Sistem informasi manajemen stok gudang dengan metrik real-time, alert stok menipis berkode warna, transaksi stok otomatis, ekspor Excel/PDF, dan monitoring owner.',
     description:
       'Merancang antarmuka penuh untuk Sistem Informasi Manajemen Stok Gudang di CV Xentra Mesin Laundry Palembang selama program Kerja Praktik — mencakup operasional admin gudang hingga pemantauan tren bulanan untuk pemilik usaha.',
-    imageUrl: null,
-    slotPosition: 'Slot Proyek 01 · Mockup Dashboard',
-    slotDescription: 'Tampilan Dashboard & Master Data CV Xentra',
-    accent: '#9D5C63',
+    image: '/images/realm/card-architect.jpg',
+    accent: '#c8a24e',
     stack: ['Figma', 'Dashboard Design', 'User Flow', 'Excel/CSV & PDF Report'],
     highlights: [
       'Merancang dashboard dengan metrik stok utama, peringatan low-stock berkode warna, dan log aktivitas stok terbaru.',
@@ -313,20 +307,18 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     code: '02',
     title: 'Museum Al-Qur’an Akbar Ticket Booking App',
     shortTitle: 'Museum Al-Qur’an Akbar',
-    context: 'Proyek Mata Kuliah UI/UX · Publikasi MDP 2026',
+    context: 'Proyek Mata Kuliah UI/UX · Proyek Tim & Publikasi MDP 2026',
     role: 'UI/UX Designer',
     period: 'Oktober 2025 – Januari 2026',
-    category: 'Booking App',
-    metricValue: 'End-to-End QRIS',
-    metricUnit: 'Booking Flow · Terbit Jurnal 2026',
+    category: 'BOOKING APP',
+    metricValue: 'QRIS',
+    metricUnit: 'END-TO-END BOOKING · PUBLISHED PAPER',
     summary:
       'Aplikasi pemesanan tiket wisata religi Museum Al-Qur’an Akbar Palembang — dari onboarding, login multi-metode, pemilihan tanggal & peta lokasi, hingga pembayaran QRIS.',
     description:
       'Merancang alur pengalaman pengguna ujung-ke-ujung untuk digitalisasi informasi dan pemesanan tiket Museum Al-Qur’an Akbar Palembang. Proyek ini juga dipublikasikan pada MDP Student Conference Vol. 5(2) tahun 2026.',
-    imageUrl: null,
-    slotPosition: 'Slot Proyek 02 · Mockup Booking App',
-    slotDescription: 'Alur Pemesanan Tiket & Layar QRIS Museum Al-Qur’an Akbar',
-    accent: '#678276',
+    image: '/images/realm/card-alchemist.jpg',
+    accent: '#527a6a',
     stack: ['Figma', 'Mobile & Web UI', 'Wireframing', 'QRIS Booking Flow'],
     highlights: [
       'Merancang end-to-end user flow mencakup onboarding, login (Email, Google, Facebook), registrasi, dan lupa kata sandi.',
@@ -344,17 +336,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     context: 'Proyek Tim · Perancangan Aplikasi Mobile',
     role: 'UI/UX Designer',
     period: 'Oktober 2026 – November 2026',
-    category: 'Mobile UI',
-    metricValue: '8 Layar Mobile',
-    metricUnit: 'Catalog · Filter Daerah · Favorit',
+    category: 'UI/UX MOBILE',
+    metricValue: '8 Layar',
+    metricUnit: 'MOBILE UI · CATALOG & PERSONALIZATION',
     summary:
       'Aplikasi mobile cerita rakyat & legenda Nusantara dengan 8 layar UI mencakup autentikasi, katalog daerah, tampilan bacaan panjang (Malin Kundang), dan halaman favorit.',
     description:
       'Merancang pengalaman eksplorasi dan membaca cerita rakyat Indonesia yang modern dan mudah diakses melalui struktur pencarian kata kunci, filter berdasarkan wilayah, serta penyimpanan favorit pribadi.',
-    imageUrl: null,
-    slotPosition: 'Slot Proyek 03 · Mockup Mobile UI',
-    slotDescription: 'Cuplikan 8 Layar Aplikasi Mobile NUSALEKA',
-    accent: '#B8926A',
+    image: '/images/realm/card-runesmith.jpg',
+    accent: '#9e2e38',
     stack: ['Figma', 'Mobile UI Design', 'Prototyping', 'Information Architecture'],
     highlights: [
       'Merancang 8 layar UI mobile mencakup autentikasi pengguna (sign-in & registrasi), home discovery, katalog legenda, dan tampilan detail bacaan panjang (contoh: Malin Kundang).',
@@ -393,12 +383,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     code: '04',
     title: 'Collaboration & Languages',
-    subtitle: 'Teamwork & Communication',
+    subtitle: 'Teamwork & Academic Communication',
     items: [
       'Cross-functional Teamwork',
       'Task Distribution',
       'Academic Report Writing',
-      'Bahasa Indonesia (Native)',
+      'Indonesian (Native)',
       'English (Intermediate)',
     ],
   },
@@ -407,35 +397,31 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const GALLERY_SLOTS: GallerySlot[] = [
   {
     id: 'g1',
-    positionLabel: 'Dokumentasi 01',
     title: 'Kerja Praktik · CV Xentra',
-    caption: 'Foto kegiatan atau tampilan akhir dashboard stok gudang',
+    caption: 'Perancangan Dashboard Manajemen Stok Gudang',
     period: 'Sep – Nov 2026',
-    imageUrl: null,
+    image: '/images/realm/card-architect.jpg',
   },
   {
     id: 'g2',
-    positionLabel: 'Dokumentasi 02',
     title: 'Museum Al-Qur’an Akbar',
-    caption: 'Foto presentasi proyek atau cuplikan prototipe booking app',
+    caption: 'UI/UX Ticket Booking & Studi Kasus Publikasi',
     period: 'Okt 2025 – Jan 2026',
-    imageUrl: null,
+    image: '/images/realm/card-alchemist.jpg',
   },
   {
     id: 'g3',
-    positionLabel: 'Dokumentasi 03',
     title: 'NUSALEKA Mobile UI',
-    caption: 'Showcase layar Figma atau proses wireframing aplikasi',
+    caption: '8 Layar Aplikasi Cerita Rakyat Nusantara',
     period: 'Okt – Nov 2026',
-    imageUrl: null,
+    image: '/images/realm/card-runesmith.jpg',
   },
   {
     id: 'g4',
-    positionLabel: 'Dokumentasi 04',
     title: 'UKM Sendrata · UMDP',
-    caption: 'Foto kegiatan Creative Lead atau dokumentasi acara kampus',
+    caption: 'Creative Lead · Organisasi Kemahasiswaan',
     period: 'Agu 2025 – Agu 2026',
-    imageUrl: null,
+    image: '/images/realm/card-hero-mascot.jpg',
   },
 ];
 
