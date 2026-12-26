@@ -1,72 +1,69 @@
 /* ==========================================================================
-   Nada Vault — Three-Layer Design Tokens (Corvane Vault Dark Gilded System)
+   Nada Salsabilah — Juna-Inspired Swiss Editorial System (Pink Gradient Edition)
+   Exact layout, proportions, motion & typography of Juna Kortüm template,
+   with black backgrounds transformed into lush pink gradients.
    ========================================================================== */
 
-/* === LAYER 1: PRIMITIVES === */
-:root {
-  --soot: #0a0908;
-  --pitch: #050404;
-  --crypt: #100d0b;
-  --crypt-elevated: #171310;
+:root,
+[data-tone='pink'] {
+  --bg: #6b1b43;
+  --bg-gradient:
+    radial-gradient(62vw 58vh at 16% 16%, rgba(255, 160, 206, 0.28) 0%, transparent 62%),
+    radial-gradient(58vw 56vh at 84% 78%, rgba(244, 114, 182, 0.30) 0%, transparent 64%),
+    linear-gradient(155deg, #561435 0%, #862254 36%, #b23770 72%, #d25790 100%);
+  --screen-gradient:
+    radial-gradient(70vw 52vh at 82% 18%, rgba(255, 174, 212, 0.22) 0%, transparent 60%),
+    radial-gradient(65vw 50vh at 14% 62%, rgba(236, 72, 153, 0.22) 0%, transparent 62%),
+    linear-gradient(180deg, #5b1639 0%, #7d204e 24%, #9e2d63 52%, #b94079 78%, #711c46 100%);
+  --screen: #7a204d;
+  --ink: #fff7fa;
+  --ink-invert: #561435;
+  --muted: rgba(255, 229, 240, 0.76);
+  --subtle: rgba(255, 218, 234, 0.56);
+  --line: rgba(255, 212, 232, 0.22);
+  --accent: #ffc2de;
+  --accent-strong: #ff9ec9;
+  --accent-text: #4c102e;
+  --chrome: rgba(68, 16, 43, 0.88);
+  --bar: rgba(88, 22, 56, 0.94);
+  --dot: rgba(255, 204, 228, 0.45);
+  --phone-bezel: #2e0b1d;
+  --phone-screen: #5b1639;
+  --glass-surface: rgba(255, 225, 238, 0.10);
+  --cursor-bg: #3b0d24;
+  --cursor-ink: #fff7fa;
+  --grain-opacity: 0.34;
 
-  --vellum: #e9e0cc;
-  --vellum-2: #c9bda3;
-  --mute: #8a8071;
-  --faint: #3a342c;
-
-  --gold: #c8a24e;
-  --gold-2: #e6c887;
-  --gold-deep: #7c5f28;
-  --oxblood: #7a2129;
-  --oxblood-bright: #9e2c36;
-  --oxblood-deep: #3c0e13;
-  --verdigris: #527a6a;
-  --ember: #d97a34;
-  --iron: #8a9099;
-  --charter-featured-top: #1c160f;
-  --charter-featured-mid: #130f0c;
-  --charter-featured-bot: #0b0908;
-
-  --hair: rgba(233, 224, 204, 0.11);
-  --hair-2: rgba(233, 224, 204, 0.055);
-
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-  --pad: clamp(20px, 5.4vw, 92px);
-  --maxw: 1640px;
-
-  --ease-vault: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --ease-juna: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* === LAYER 2: SEMANTIC === */
-:root {
-  --color-background: var(--soot);
-  --color-pitch: var(--pitch);
-  --color-surface: var(--crypt);
-  --color-surface-elevated: var(--crypt-elevated);
-
-  --color-foreground: var(--vellum);
-  --color-foreground-muted: var(--vellum-2);
-  --color-foreground-subtle: var(--mute);
-
-  --color-accent: var(--gold);
-  --color-accent-bright: var(--gold-2);
-  --color-accent-deep: var(--gold-deep);
-  --color-accent-foreground: var(--pitch);
-
-  --color-border: var(--hair);
-  --color-border-subtle: var(--hair-2);
-  --color-border-strong: rgba(200, 162, 78, 0.36);
-  --color-ring: var(--gold-2);
-}
-
-/* === LAYER 3: COMPONENTS === */
-:root {
-  --shader-frame-bg: #1d1b1b;
-  --shader-frame-border: rgba(200, 162, 78, 0.32);
-  --shader-frame-shadow: 0 42px 110px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(233, 224, 204, 0.1);
-  --modal-scrim: rgba(5, 4, 4, 0.88);
-  --modal-bg: #100d0b;
+[data-tone='light'] {
+  --bg: #fff2f7;
+  --bg-gradient:
+    radial-gradient(60vw 55vh at 18% 18%, rgba(255, 182, 215, 0.42) 0%, transparent 62%),
+    radial-gradient(58vw 54vh at 84% 82%, rgba(249, 168, 212, 0.36) 0%, transparent 64%),
+    linear-gradient(155deg, #fff7fa 0%, #fde6f0 45%, #fad2e4 100%);
+  --screen-gradient:
+    radial-gradient(66vw 52vh at 80% 18%, rgba(255, 198, 224, 0.36) 0%, transparent 60%),
+    linear-gradient(180deg, #fff8fb 0%, #feeaf2 38%, #fbd8e8 74%, #fde6f0 100%);
+  --screen: #feeaf2;
+  --ink: #340d21;
+  --ink-invert: #fff8fb;
+  --muted: #7b425e;
+  --subtle: #9d6480;
+  --line: rgba(157, 45, 98, 0.2);
+  --accent: #d43279;
+  --accent-strong: #b82364;
+  --accent-text: #ffffff;
+  --chrome: #f5d8e5;
+  --bar: #eec9da;
+  --dot: rgba(148, 40, 90, 0.36);
+  --phone-bezel: #360f23;
+  --phone-screen: #fff6fa;
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --cursor-bg: #340d21;
+  --cursor-ink: #fff7fa;
+  --grain-opacity: 0.16;
 }

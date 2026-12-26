@@ -1,76 +1,149 @@
-import { useState } from 'react';
-import { BookGate } from './components/BookGate';
-import { ContactGuestbookSection } from './components/ContactGuestbookSection';
-import { CvPreviewModal } from './components/CvPreviewModal';
-import { EducationExperienceSection } from './components/EducationExperienceSection';
-import { FolderCardsSection, type PortfolioTabKey } from './components/FolderCardsSection';
-import { PortfolioShowcaseSection } from './components/PortfolioShowcaseSection';
-import { ProjectModal } from './components/ProjectModal';
-import { StudentAboutSection } from './components/StudentAboutSection';
-import { VaultAtmosphere } from './components/VaultAtmosphere';
-import { VaultHero } from './components/VaultHero';
-import { VaultNav } from './components/VaultNav';
-import type { PortfolioProject } from './data/vault';
+import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import type { FeaturedWorkItem, GallerySiteItem } from './data/junaPortfolio';
+import { JunaAboutAndServices } from './components/juna/JunaAboutAndServices';
+import { JunaFooter } from './components/juna/JunaFooter';
+import { JunaHeroPortal } from './components/juna/JunaHeroPortal';
+import { JunaMoreSitesWall } from './components/juna/JunaMoreSitesWall';
+import { JunaNav } from './components/juna/JunaNav';
+import { JunaProcessSection } from './components/juna/JunaProcessSection';
+import { JunaVoicesAndAwards } from './components/juna/JunaVoicesAndAwards';
+import { JunaWorkDetailModal } from './components/juna/JunaWorkDetailModal';
+import { JunaWriteView } from './components/juna/JunaWriteView';
+
+const TONE_KEY = 'nada-juna-tone-v1';
 
 export function App() {
-  const [enteredPortfolio, setEnteredPortfolio] = useState(false);
-  const [activePortfolioTab, setActivePortfolioTab] = useState<PortfolioTabKey>('proyek');
-  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
-  const [cvOpen, setCvOpen] = useState(false);
+  const [tone, setTone] = useState<'pink' | 'light'>(() => {
+    try {
+      const saved = window.localStorage.getItem(TONE_KEY);
+      if (saved === 'light' || saved === 'pink') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'pink';
+  });
 
-  const handleUnlock = () => {
-    setEnteredPortfolio(true);
+  const [view, setView] = useState<'home' | 'write'>('home');
+  const [selectedWork, setSelectedWork] = useState<FeaturedWorkItem | null>(null);
+  const [selectedSite, setSelectedSite] = useState<GallerySiteItem | null>(null);
+
+  // Apply pink-gradient or light-pink theme attribute to <html>
+  useEffect(() => {
+    document.documentElement.setAttribute('data-tone', tone);
+    try {
+      window.localStorage.setItem(TONE_KEY, tone);
+    } catch {
+      // ignore storage errors
+    }
+  }, [tone]);
+
+  // Lenis silky smooth scroll (matching Juna's tactile scroll choreography)
+  useEffect(() => {
+    if (view !== 'home') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, [view]);
+
+  const toggleTone = () => {
+    setTone((prev) => (prev === 'pink' ? 'light' : 'pink'));
+  };
+
+  const openWrite = () => {
+    setSelectedWork(null);
+    setSelectedSite(null);
+    setView('write');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
-  const handleReturnToCodex = () => {
-    setSelectedProject(null);
-    setCvOpen(false);
-    setEnteredPortfolio(false);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  const backHome = (hash?: string) => {
+    setView('home');
+    if (hash && hash !== '#top') {
+      window.setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
   };
-
-  if (!enteredPortfolio) {
-    return <BookGate onUnlock={handleUnlock} />;
-  }
 
   return (
-    <div className="custom-cursor-scope animate-vault-enter relative min-h-screen bg-[var(--soot)] text-[var(--vellum)]">
-      <VaultAtmosphere />
-      <VaultNav
-        onReturnToCodex={handleReturnToCodex}
-        onOpenCv={() => setCvOpen(true)}
+    <div className="relative min-h-screen text-[var(--ink)]">
+      {/* Exact Juna Architectural Vertical Hairline Grid Lines (.rules) */}
+      <div aria-hidden="true" className="jk-rules">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+
+      {/* Exact Juna Subtle Tactile Film Grain Overlay (.grain) */}
+      <div aria-hidden="true" className="jk-grain" />
+
+      {/* Fixed 64px Top Navigation Bar */}
+      <JunaNav
+        tone={tone}
+        onToggleTone={toggleTone}
+        view={view}
+        onOpenWrite={openWrite}
+        onBackHome={backHome}
       />
 
-      <main className="relative z-10">
-        {/* 1. Living Atmospheric Hero + Three.js 3D Cards */}
-        <VaultHero onOpenCv={() => setCvOpen(true)} />
+      {view === 'write' ? (
+        <JunaWriteView onBackHome={() => backHome('#top')} />
+      ) : (
+        <main className="relative z-10">
+          {/* Acts 1, 2 & 3 (#top -> Zoom into Phone -> #work Featured Showcase) */}
+          <JunaHeroPortal onInspectWork={(w) => setSelectedWork(w)} />
 
-        {/* 2. Symmetric 3-Col Student About + Formal Photo Frame + View CV */}
-        <StudentAboutSection onOpenCv={() => setCvOpen(true)} />
+          {/* 3-Column Parallax Gallery Wall (#more) with Circular "View" Cursor */}
+          <JunaMoreSitesWall onSelectSite={(s) => setSelectedSite(s)} />
 
-        {/* 3. Side-by-Side 2-Col Education (UMDP + DOI Paper) & Experience Timeline */}
-        <EducationExperienceSection />
+          {/* Curved Dome Arch + Word-Reveal About (#about) + Split-Word Glass Services (#services) */}
+          <JunaAboutAndServices />
 
-        {/* 4. 3 Interactive 3D Peeking Folder Cards */}
-        <FolderCardsSection onSelectFolder={setActivePortfolioTab} />
+          {/* S-Curve SVG Spline Process Timeline (#goes) */}
+          <JunaProcessSection />
 
-        {/* 5. Tabbed Portfolio Showcase (Proyek / Publikasi / Keahlian) + Gallery */}
-        <PortfolioShowcaseSection
-          activeTab={activePortfolioTab}
-          onChangeTab={setActivePortfolioTab}
-          onInspectProject={setSelectedProject}
-        />
+          {/* 3-Portrait Expanding Accordion Testimonials + Swiss Awards Table (#awards) */}
+          <JunaVoicesAndAwards />
 
-        {/* 6. 2-Col Contact + Find Me + Interactive Buku Tamu + Official Footer */}
-        <ContactGuestbookSection onReturnToCodex={handleReturnToCodex} />
-      </main>
+          {/* Bookend 3D Avatar Footer (#contact) */}
+          <JunaFooter
+            tone={tone}
+            onToggleTone={toggleTone}
+            onOpenWrite={openWrite}
+          />
+        </main>
+      )}
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+      {/* Clean Case Study Detail Modal */}
+      <JunaWorkDetailModal
+        work={selectedWork}
+        site={selectedSite}
+        onClose={() => {
+          setSelectedWork(null);
+          setSelectedSite(null);
+        }}
+        onContact={openWrite}
       />
-      <CvPreviewModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
 }
