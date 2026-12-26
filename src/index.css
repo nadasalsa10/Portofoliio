@@ -194,7 +194,7 @@
   border-color: currentColor;
 }
 
-/* Curved Dome Sweep into About section */
+/* Exact Juna Curved Dome Sweep Rising Over #more Wall (100% Seamless — Zero Horizontal Seam) */
 .jk-dome-top {
   position: relative;
 }
@@ -202,14 +202,14 @@
 .jk-dome-top::before {
   content: "";
   position: absolute;
-  left: -6vw;
-  right: -6vw;
-  top: -88px;
-  height: 120px;
-  background: var(--screen-gradient);
+  left: -8%;
+  right: -8%;
+  bottom: calc(100% - 1px);
+  height: 15svh;
+  background: var(--screen-top);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  transform-origin: bottom center;
-  transform: scaleY(var(--bow, 0.72));
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--bow, 0));
   pointer-events: none;
 }
 
@@ -240,6 +240,218 @@
 
 .jk-float-right {
   animation: floatSlowAlt 6.4s ease-in-out infinite;
+}
+
+/* Weightless staggered floating animations for the 3D peeking folder deck */
+@keyframes folderFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.9deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes folderFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, -10px, 0) rotate(0.8deg);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes folderFloatC {
+  0%,
+  100% {
+    transform: translate3d(0, -3px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(-1.1deg);
+  }
+}
+
+@keyframes folderShadowPulseA {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(0.82);
+    opacity: 0.22;
+  }
+}
+
+@keyframes folderShadowPulseB {
+  0%,
+  100% {
+    transform: scale(0.86);
+    opacity: 0.26;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.44;
+  }
+}
+
+.jk-folder-float-0 {
+  animation: folderFloatA 4.8s ease-in-out infinite;
+}
+.jk-folder-float-1 {
+  animation: folderFloatB 5.5s ease-in-out infinite;
+}
+.jk-folder-float-2 {
+  animation: folderFloatC 5.1s ease-in-out infinite;
+}
+
+.jk-folder-float-0:hover,
+.jk-folder-float-1:hover,
+.jk-folder-float-2:hover {
+  animation-play-state: paused;
+}
+
+.jk-folder-shadow-0 {
+  animation: folderShadowPulseA 4.8s ease-in-out infinite;
+}
+.jk-folder-shadow-1 {
+  animation: folderShadowPulseB 5.5s ease-in-out infinite;
+}
+.jk-folder-shadow-2 {
+  animation: folderShadowPulseA 5.1s ease-in-out -1.4s infinite;
+}
+
+/* ===== Tech Stack & Tools Kinetic Animations ===== */
+@keyframes toolsMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes toolsMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toolCardPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toolCardBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes toolsOrbDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -26px, 0) scale(1.12);
+  }
+}
+
+@keyframes toolsOrbDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-38px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes toolIconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.jk-tools-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.jk-marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: toolsMarqueeLeft var(--marquee-duration, 34s) linear infinite;
+}
+
+.jk-marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: toolsMarqueeRight var(--marquee-duration, 38s) linear infinite;
+}
+
+.jk-marquee-lane:hover .jk-marquee-track-left,
+.jk-marquee-lane:hover .jk-marquee-track-right {
+  animation-play-state: paused;
+}
+
+.jk-tool-pop {
+  animation: toolCardPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jk-tool-bob {
+  will-change: transform;
+  animation: toolCardBob 4.6s ease-in-out infinite;
+}
+
+.jk-tool-bob:hover {
+  animation-play-state: paused;
+}
+
+.jk-tools-orb-a {
+  animation: toolsOrbDriftA 11s ease-in-out infinite;
+}
+
+.jk-tools-orb-b {
+  animation: toolsOrbDriftB 13s ease-in-out infinite;
+}
+
+.jk-tool-card:hover .jk-tool-icon-badge {
+  animation: toolIconPulse 1.4s ease-in-out infinite;
 }
 
 /* Curtain wipe animation when switching to #write view */

@@ -1,25 +1,29 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Check } from '@phosphor-icons/react';
+import type { PortfolioCopy } from '../../data/junaI18n';
 import { NADA_INFO } from '../../data/junaPortfolio';
 import { JunaAvatarRig } from './JunaAvatarRig';
 
 interface JunaWriteViewProps {
+  copy: PortfolioCopy['write'];
   onBackHome: () => void;
 }
 
-/**
- * Exact Juna `#write` Interactive Contact View (screenshot steps/130):
- * - Smooth curtain-wipe SPA arrival
- * - Left: Large Geist Mono Mad-Libs conversational sentence form with underline inline inputs/selects
- * - Right: 3D Avatar holding smartphone displaying "Hello?"
- */
-export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
+export function JunaWriteView({ copy, onBackHome }: JunaWriteViewProps) {
   const [name, setName] = useState('');
   const [org, setOrg] = useState('');
-  const [need, setNeed] = useState('a UI/UX design');
-  const [timeline, setTimeline] = useState('this month');
+  const [needIdx, setNeedIdx] = useState(0);
+  const [timelineIdx, setTimelineIdx] = useState(0);
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+
+  const selectedNeed = copy.needOptions[needIdx] ?? copy.needOptions[0];
+  const selectedTimeline = copy.timelineOptions[timelineIdx] ?? copy.timelineOptions[0];
+
+  useEffect(() => {
+    if (needIdx >= copy.needOptions.length) setNeedIdx(0);
+    if (timelineIdx >= copy.timelineOptions.length) setTimelineIdx(0);
+  }, [copy.needOptions.length, copy.timelineOptions.length, needIdx, timelineIdx]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -44,13 +48,10 @@ export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
                 <Check size={24} weight="bold" aria-hidden="true" />
               </span>
               <h1 className="jk-mono text-[clamp(32px,4.2vw,58px)] text-[var(--ink)]">
-                Message sent to Nada.
+                {copy.sentTitle}
               </h1>
               <p className="max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">
-                Thank you, <strong className="text-[var(--ink)]">{name}</strong>! Your note about{' '}
-                <strong className="text-[var(--ink)]">{need}</strong> ({timeline}) is ready — Nada
-                will reply to <strong className="text-[var(--ink)]">{email}</strong> within two
-                days.
+                {copy.sentBody(name, selectedNeed, selectedTimeline, email)}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -63,21 +64,17 @@ export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
                   }}
                   className="jk-cta"
                 >
-                  <span>Write another note</span>
+                  <span>{copy.writeAnother}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={onBackHome}
-                  className="jk-tone-btn h-11 px-5"
-                >
-                  Back to portfolio
+                <button type="button" onClick={onBackHome} className="jk-tone-btn h-11 px-5">
+                  {copy.backPortfolio}
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
               <div className="jk-mono text-[clamp(22px,2.55vw,42px)] leading-[1.52] text-[var(--muted)]">
-                <span>Hi Nada, I’m </span>
+                <span>{copy.hi}</span>
                 <input
                   id="write-name"
                   name="name"
@@ -85,55 +82,57 @@ export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="your name"
-                  aria-label="Your name"
+                  placeholder={copy.namePlaceholder}
+                  aria-label={copy.namePlaceholder}
                   className="jk-madlib-input w-[9.5ch] sm:w-[11ch]"
                 />
                 <br />
-                <span>and I’m from </span>
+                <span>{copy.from}</span>
                 <input
                   id="write-org"
                   name="organization"
                   type="text"
                   value={org}
                   onChange={(e) => setOrg(e.target.value)}
-                  placeholder="a studio, company"
-                  aria-label="Your studio or company"
+                  placeholder={copy.orgPlaceholder}
+                  aria-label={copy.orgPlaceholder}
                   className="jk-madlib-input w-[14ch] sm:w-[17ch]"
                 />
                 <br />
-                <span>I need </span>
+                <span>{copy.need}</span>
                 <select
                   id="write-need"
                   name="need"
-                  value={need}
-                  onChange={(e) => setNeed(e.target.value)}
+                  value={needIdx}
+                  onChange={(e) => setNeedIdx(Number(e.target.value))}
                   aria-label="Project type"
                   className="jk-madlib-select cursor-pointer text-[var(--ink)]"
                 >
-                  <option value="a UI/UX design">a UI/UX design</option>
-                  <option value="a web dashboard">a web dashboard</option>
-                  <option value="an internship collab">an internship collab</option>
-                  <option value="a mobile prototype">a mobile prototype</option>
+                  {copy.needOptions.map((opt, idx) => (
+                    <option key={opt} value={idx}>
+                      {opt}
+                    </option>
+                  ))}
                 </select>
                 <br />
-                <span>and it should start </span>
+                <span>{copy.start}</span>
                 <select
                   id="write-timeline"
                   name="timeline"
-                  value={timeline}
-                  onChange={(e) => setTimeline(e.target.value)}
+                  value={timelineIdx}
+                  onChange={(e) => setTimelineIdx(Number(e.target.value))}
                   aria-label="Preferred start timeline"
                   className="jk-madlib-select cursor-pointer text-[var(--ink)]"
                 >
-                  <option value="this month">this month</option>
-                  <option value="next semester">next semester</option>
-                  <option value="soon">soon</option>
-                  <option value="when it’s good">when it’s good</option>
+                  {copy.timelineOptions.map((opt, idx) => (
+                    <option key={opt} value={idx}>
+                      {opt}
+                    </option>
+                  ))}
                 </select>
                 <span> .</span>
                 <br />
-                <span>Write back to </span>
+                <span>{copy.writeBack}</span>
                 <input
                   id="write-email"
                   name="email"
@@ -141,31 +140,29 @@ export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@mail.com"
-                  aria-label="Your email address"
+                  placeholder={copy.emailPlaceholder}
+                  aria-label={copy.emailPlaceholder}
                   className="jk-madlib-input w-[13.5ch] sm:w-[16ch]"
                 />
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-5">
                 <button type="submit" className="jk-cta">
-                  <span>Send it to Nada</span>
+                  <span>{copy.submit}</span>
                 </button>
-                <p className="text-[14px] text-[var(--muted)]">
-                  I answer within two days. UMDP Semester 5 · Open for internship.
-                </p>
+                <p className="text-[14px] text-[var(--muted)]">{copy.helper}</p>
               </div>
             </form>
           )}
         </div>
 
-        {/* Right: 3D Avatar Holding Phone Reading "Hello?" */}
+        {/* Right: 3D Avatar Holding Phone Reading "Hello?" / "Halo?" */}
         <div className="flex justify-center lg:col-span-5 lg:justify-end">
           <JunaAvatarRig
             sizeClassName="w-[min(82vw,540px)]"
             screenContent={
               <span className="jk-mono text-[clamp(10px,1.25vw,18px)] text-[var(--ink)]">
-                Hello?
+                {copy.phoneHello}
               </span>
             }
           />
@@ -209,7 +206,7 @@ export function JunaWriteView({ onBackHome }: JunaWriteViewProps) {
           onClick={onBackHome}
           className="text-[var(--ink)] underline-offset-4 hover:underline"
         >
-          ← Back to work
+          {copy.backToWork}
         </button>
       </div>
     </div>

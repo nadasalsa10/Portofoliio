@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { ArrowUpRight, Star } from '@phosphor-icons/react';
-import { AWARDS_LIST, VOICES_LIST } from '../../data/junaPortfolio';
+import type { PortfolioCopy } from '../../data/junaI18n';
 import { VariableHoverText } from './VariableHoverText';
 
-/**
- * Exact Juna `.voices` (3-portrait expanding flex accordion + 5 stars + quote)
- * followed by `#awards` (borderless 4-column Swiss typographic table).
- */
-export function JunaVoicesAndAwards() {
+interface JunaVoicesAndAwardsProps {
+  voices: PortfolioCopy['voices'];
+  awards: PortfolioCopy['awards'];
+}
+
+export function JunaVoicesAndAwards({ voices, awards }: JunaVoicesAndAwardsProps) {
   const [activeVoice, setActiveVoice] = useState(0);
-  const current = VOICES_LIST[activeVoice];
+  const current = voices[activeVoice] ?? voices[0];
 
   return (
     <div className="relative z-20" style={{ background: 'var(--screen-gradient)' }}>
@@ -18,7 +19,7 @@ export function JunaVoicesAndAwards() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.86fr_1fr] lg:gap-[7vw]">
           {/* Left: Interactive 3-Portrait Expanding Flex Accordion */}
           <div className="flex h-[min(54svh,500px)] w-full gap-2.5">
-            {VOICES_LIST.map((voice, idx) => {
+            {voices.map((voice, idx) => {
               const isActive = idx === activeVoice;
               return (
                 <button
@@ -81,11 +82,11 @@ export function JunaVoicesAndAwards() {
         className="mx-auto max-w-[1380px] px-5 pb-28 pt-16 sm:px-8 lg:px-14 lg:pb-36"
       >
         <h2 className="jk-mono mb-14 text-[clamp(36px,5vw,84px)] leading-[1.06] tracking-[-0.065em] text-[var(--ink)] sm:mb-20">
-          <VariableHoverText text="Awards & Honors" radius={220} maxWeight={700} maxScaleX={1.06} />
+          <VariableHoverText text={awards.heading} radius={220} maxWeight={700} maxScaleX={1.06} />
         </h2>
 
         <div className="space-y-1">
-          {AWARDS_LIST.map((row) => {
+          {awards.items.map((row) => {
             const inner = (
               <div className="group grid grid-cols-1 items-baseline gap-2 py-5 transition-colors sm:grid-cols-[110px_1.6fr_1fr_1fr] sm:gap-6 sm:py-6">
                 <span className="text-[17px] text-[var(--muted)]">{row.year}</span>

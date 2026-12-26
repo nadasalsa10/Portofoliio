@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ABOUT_PARAGRAPHS, SERVICES_LIST, type ServiceRowItem } from '../../data/junaPortfolio';
+import type { PortfolioCopy } from '../../data/junaI18n';
+import type { ServiceRowItem } from '../../data/junaPortfolio';
 
 function clamp(v: number, min = 0, max = 1) {
   return Math.max(min, Math.min(max, v));
@@ -93,7 +94,12 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
  * - Asymmetric 2-column About Me with word-by-word scroll opacity reveal (0.28 -> 1.0)
  * - 4 full-width split-word Service rows with frosted 3D glass icons revealing between words
  */
-export function JunaAboutAndServices() {
+interface JunaAboutAndServicesProps {
+  about: PortfolioCopy['about'];
+  services: PortfolioCopy['services'];
+}
+
+export function JunaAboutAndServices({ about, services }: JunaAboutAndServicesProps) {
   const aboutRef = useRef<HTMLElement>(null);
   const [aboutProgress, setAboutProgress] = useState(0);
   const [bow, setBow] = useState(0.85);
@@ -107,12 +113,13 @@ export function JunaAboutAndServices() {
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight;
-        // Dome bow flattens gracefully as About sweeps up
-        const domeP = clamp(rect.top / vh, 0, 1);
-        setBow(0.18 + domeP * 0.82);
+        // Exact Juna convex dome arch: peaks cleanly as #about sweeps up over #more, flattens to 0 at rest
+        const enterRatio = clamp(rect.top / vh, 0, 1);
+        const bowCurve = Math.sin(enterRatio * Math.PI);
+        setBow(bowCurve);
 
         // Word-by-word reveal progress across About
-        const wordP = clamp((vh * 0.85 - rect.top) / (vh * 0.92), 0, 1);
+        const wordP = clamp((vh * 0.82 - rect.top) / (vh * 0.88), 0, 1);
         setAboutProgress(wordP);
       });
     };
@@ -126,13 +133,13 @@ export function JunaAboutAndServices() {
     };
   }, []);
 
-  const allWords = ABOUT_PARAGRAPHS.map((p) => p.split(' '));
+  const allWords = about.paragraphs.map((p) => p.split(' '));
   const totalWords = allWords.reduce((acc, arr) => acc + arr.length, 0);
   let runningIdx = 0;
 
   return (
     <div
-      className="jk-dome-top relative z-20"
+      className="jk-dome-top relative z-20 md:-mt-[100svh]"
       style={
         {
           background: 'var(--screen-gradient)',
@@ -148,7 +155,7 @@ export function JunaAboutAndServices() {
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2.1fr] lg:gap-10">
           <div>
-            <p className="text-[17px] font-normal text-[var(--muted)]">About me</p>
+            <p className="text-[17px] font-normal text-[var(--muted)]">{about.label}</p>
           </div>
 
           <div className="space-y-[0.9em]">
@@ -184,10 +191,10 @@ export function JunaAboutAndServices() {
         id="services"
         className="mx-auto max-w-[1380px] px-5 pb-16 pt-[110px] sm:px-8 lg:px-14"
       >
-        <p className="mb-[4vh] text-[17px] font-normal text-[var(--muted)]">What I do</p>
+        <p className="mb-[4vh] text-[17px] font-normal text-[var(--muted)]">{services.label}</p>
 
         <div>
-          {SERVICES_LIST.map((service) => (
+          {services.items.map((service) => (
             <ServiceSplitRow key={service.id} service={service} />
           ))}
         </div>

@@ -1,18 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Check, X } from '@phosphor-icons/react';
+import type { Lang, PortfolioCopy } from '../../data/junaI18n';
 import type { FeaturedWorkItem, GallerySiteItem } from '../../data/junaPortfolio';
 import { DesktopWorkPreview, GalleryCardSurface } from './ProjectMockupCanvas';
 
 interface JunaWorkDetailModalProps {
+  lang: Lang;
   work: FeaturedWorkItem | null;
   site: GallerySiteItem | null;
+  copy: PortfolioCopy['modal'];
   onClose: () => void;
   onContact: () => void;
 }
 
 export function JunaWorkDetailModal({
+  lang,
   work,
   site,
+  copy,
   onClose,
   onContact,
 }: JunaWorkDetailModalProps) {
@@ -77,7 +82,11 @@ export function JunaWorkDetailModal({
         </div>
 
         <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)]">
-          {work ? <DesktopWorkPreview work={work} /> : site ? <GalleryCardSurface site={site} /> : null}
+          {work ? (
+            <DesktopWorkPreview work={work} lang={lang} />
+          ) : site ? (
+            <GalleryCardSurface site={site} lang={lang} />
+          ) : null}
         </div>
 
         <p className="mt-6 text-[15.5px] leading-relaxed text-[var(--muted)]">
@@ -117,7 +126,7 @@ export function JunaWorkDetailModal({
                 rel="noreferrer"
                 className="jk-cta"
               >
-                <span>Open DOI Paper</span>
+                <span>{copy.openDoi}</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ) : (
@@ -129,13 +138,13 @@ export function JunaWorkDetailModal({
                 }}
                 className="jk-cta"
               >
-                <span>Discuss this project</span>
+                <span>{copy.discuss}</span>
               </button>
             )}
           </div>
 
           <button type="button" onClick={onClose} className="jk-tone-btn h-11 px-5">
-            Close
+            {copy.close}
           </button>
         </div>
       </div>

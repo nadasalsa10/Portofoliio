@@ -29,8 +29,18 @@ export interface GallerySiteItem {
   year: string;
   url: string;
   summary: string;
+  image: string;
   palette: [string, string, string];
-  layoutType: 'dashboard' | 'editorial' | 'mobile' | 'booking' | 'api' | 'campus' | 'minimal' | 'portal' | 'system';
+  layoutType:
+    | 'ardoise'
+    | 'tierra'
+    | 'liore'
+    | 'sorel'
+    | 'slatehouse'
+    | 'gateless'
+    | 'florilegium'
+    | 'livia'
+    | 'halftime';
   headline: string;
   subline: string;
 }
@@ -187,113 +197,131 @@ export const FEATURED_WORKS: FeaturedWorkItem[] = [
 ];
 
 export const MORE_SITES: GallerySiteItem[] = [
-  {
-    id: 'g-xentra-owner',
-    title: 'Xentra Owner View',
-    role: 'Analytics & Audit Log',
-    year: '2026',
-    url: 'owner.xentra.warehouse',
-    summary: 'Tampilan read-only khusus pemilik CV Xentra dengan tren stok bulanan dan audit log.',
-    palette: ['#4d1330', '#9d2b5b', '#ffd1e5'],
-    layoutType: 'dashboard',
-    headline: 'Monthly Stock Trends',
-    subline: 'Owner Read-Only Audit',
-  },
-  {
-    id: 'g-qris-flow',
-    title: 'QRIS Ticket Checkout',
-    role: 'Payment Experience',
-    year: '2026',
-    url: 'pay.alquranakbar.id',
-    summary: 'Layar pembayaran QRIS cepat dan tiket digital instan untuk Museum Al-Qur’an Akbar.',
-    palette: ['#18312b', '#2d5c50', '#f0cf8c'],
-    layoutType: 'booking',
-    headline: 'Instant QRIS Pass',
-    subline: 'Museum Al-Qur’an Akbar',
-  },
-  {
-    id: 'g-nusaleka-reader',
-    title: 'Malin Kundang Reader',
-    role: 'Long-form Mobile UI',
-    year: '2026',
-    url: 'read.nusaleka.app',
-    summary: 'Pengalaman baca cerita rakyat panjang dengan filter provinsi & daftar favorit.',
-    palette: ['#f9efe5', '#b8503c', '#3b241c'],
-    layoutType: 'mobile',
-    headline: 'Legenda Nusantara',
-    subline: 'Sumatera Barat · Favorit',
-  },
-  {
-    id: 'g-rest-postman',
-    title: 'RESTful API & JWT Lab',
-    role: 'Backend & API Testing',
-    year: '2026',
-    url: 'api.nadasalsa.dev',
-    summary: 'Arsitektur endpoint RESTful API dengan NoSQL database, JWT auth, dan koleksi Postman.',
-    palette: ['#26142e', '#7e3b94', '#f7b2d9'],
-    layoutType: 'api',
-    headline: 'JWT Auth · NoSQL',
-    subline: 'Postman Tested Endpoints',
-  },
-  {
-    id: 'g-mdp-paper',
-    title: 'MDP Conference 5(2)',
-    role: 'Scientific Publication',
-    year: '2026',
-    url: 'doi.org/10.35957',
-    summary: 'Publikasi ilmiah pengembangan website pariwisata religi & tiket online Palembang.',
-    palette: ['#fff6fa', '#b33069', '#380f23'],
-    layoutType: 'editorial',
-    headline: 'Pariwisata Religi',
-    subline: 'MDP Student Conference',
-  },
+  // Row 0, Col 0 (Left-Top — Sorel monochrome art direction style)
   {
     id: 'g-sendrata-stage',
-    title: 'UKM Sendrata Showcase',
-    role: 'Creative Lead · UMDP',
+    title: 'Sendrata',
+    role: 'Creative Lead',
     year: '2025',
     url: 'sendrata.umdp.ac.id',
-    summary: 'Identitas visual pementasan seni & publikasi digital UKM Sendrata Palembang.',
-    palette: ['#381026', '#d64c89', '#ffe1ef'],
-    layoutType: 'campus',
-    headline: 'Seni & Ekspresi',
-    subline: 'UKM Sendrata UMDP',
+    summary: 'Arahan visual pementasan seni & publikasi digital UKM Sendrata Universitas Multi Data Palembang.',
+    image: '/images/juna/more_monochrome_art.jpg',
+    palette: ['#141416', '#ffffff', '#d4d4d8'],
+    layoutType: 'sorel',
+    headline: 'Art direction.\nDigital craft.',
+    subline: 'UKM SENDRATA · UMDP',
   },
+  // Row 0, Col 1 (Center-Top — Tierra warm architectural studio style)
   {
-    id: 'g-wireframe-kit',
-    title: 'User Flow & draw.io',
-    role: 'Information Architecture',
+    id: 'g-design-systems',
+    title: 'Tierra UI',
+    role: 'Design System',
     year: '2026',
-    url: 'flows.nadasalsa.dev',
-    summary: 'Diagram alur pengguna, pemetaan sistem informasi, dan wireframe low-to-high fidelity.',
-    palette: ['#f6e7ef', '#8d2455', '#2a0c1b'],
-    layoutType: 'system',
-    headline: 'End-to-End Flows',
-    subline: 'draw.io · Figma Systems',
+    url: 'systems.nadasalsa.dev',
+    summary: 'Eksplorasi sistem desain arsitektural, tipografi editorial, dan dokumentasi komponen Figma.',
+    image: '/images/juna/glass_creative.jpg',
+    palette: ['#3d2a21', '#fff8f2', '#e8d8cc'],
+    layoutType: 'tierra',
+    headline: 'Design house.',
+    subline: 'COMPONENTS · TOKENS · FIGMA',
   },
+  // Row 0, Col 2 (Right-Top — Florilegium sunlit hills SaaS hero style)
   {
-    id: 'g-xentra-csv',
-    title: 'Master Data & Export',
-    role: 'Enterprise Table UI',
+    id: 'g-xentra-saas',
+    title: 'Xentra Cloud',
+    role: 'Warehouse SaaS',
     year: '2026',
-    url: 'data.xentra.warehouse',
-    summary: 'Tabel master barang gudang dengan filter cepat, impor CSV/Excel, dan laporan PDF.',
-    palette: ['#2c1322', '#c85086', '#ffeaf3'],
-    layoutType: 'portal',
-    headline: 'Excel & PDF Engine',
-    subline: 'Zero-Error Stock Entry',
+    url: 'xentra.warehouse',
+    summary: 'Dashboard manajemen stok gudang CV Xentra Palembang dengan alert low-stock & laporan Excel/PDF.',
+    image: '/images/juna/more_landscape_hills.jpg',
+    palette: ['#18362a', '#ffffff', '#e4f0e8'],
+    layoutType: 'florilegium',
+    headline: 'Track every item\nbefore it runs low',
+    subline: 'CV Xentra Mesin Laundry · Kerja Praktik',
   },
+  // Row 1, Col 0 (Left-Mid — Slatehouse crisp white agency split-screen style)
+  {
+    id: 'g-xentra-studio',
+    title: 'Xentra Flow',
+    role: 'Dashboard UI',
+    year: '2026',
+    url: 'flow.xentra.warehouse',
+    summary: 'Perancangan alur stock-in/out otomatis, master data CSV, dan tampilan monitoring owner.',
+    image: '/images/juna/more_red_creative.jpg',
+    palette: ['#faf8f7', '#181415', '#7c6f72'],
+    layoutType: 'slatehouse',
+    headline: 'Clarity that\nscales daily.',
+    subline: 'User flows, dashboards & clean handoff specs.',
+  },
+  // Row 1, Col 1 (THE FULL-BLEED CENTERPIECE #5 — Ardoise twilight architecture style!)
+  {
+    id: 'g-alquran-akbar',
+    title: 'Al-Qur’an Akbar',
+    role: 'Tourism & QRIS',
+    year: '2026',
+    url: 'alquranakbar.id',
+    summary: 'Website pariwisata religi & tiket online QRIS Museum Al-Qur’an Akbar Palembang — terbit di MDP Student Conference 5(2).',
+    image: '/images/juna/more_center_hero.jpg',
+    palette: ['#1d1c22', '#ffffff', '#dcd8e2'],
+    layoutType: 'ardoise',
+    headline: 'Al-Akbar',
+    subline: 'We craft digital journeys for Palembang’s religious heritage.',
+  },
+  // Row 1, Col 2 (Right-Mid — Livia & Tomas airy watercolor Nusantara folklore style)
+  {
+    id: 'g-nusaleka',
+    title: 'Nusaleka',
+    role: 'Folklore App',
+    year: '2026',
+    url: 'nusaleka.app',
+    summary: '8 layar aplikasi mobile cerita rakyat Nusantara dengan pencarian, filter daerah, dan favorit tersimpan.',
+    image: '/images/juna/more_watercolor_nusantara.jpg',
+    palette: ['#f8f5ef', '#2c3d4f', '#5c6d7e'],
+    layoutType: 'livia',
+    headline: 'Nusaleka',
+    subline: 'INDONESIAN FOLKLORE & LEGENDS · 8 SCREENS',
+  },
+  // Row 2, Col 0 (Left-Bottom — Gateless warm sunlit portal style)
+  {
+    id: 'g-rest-portal',
+    title: 'API Studio',
+    role: 'REST & NoSQL',
+    year: '2026',
+    url: 'api.nadasalsa.dev',
+    summary: 'Integrasi RESTful API, basis data NoSQL, autentikasi JWT, dan pengujian endpoint Postman.',
+    image: '/images/juna/glass_webapi.jpg',
+    palette: ['#d8cfc6', '#ffffff', '#f4ece4'],
+    layoutType: 'gateless',
+    headline: 'A cleaner\npoint of view.',
+    subline: 'RESTFUL API · JWT · POSTMAN',
+  },
+  // Row 2, Col 1 (Center-Bottom — Lioré London dark luxury editorial split style)
+  {
+    id: 'g-mdp-journal',
+    title: 'MDP Vol. 5(2)',
+    role: 'Publication',
+    year: '2026',
+    url: 'doi.org/10.35957',
+    summary: 'Publikasi ilmiah MDP Student Conference 2026 studi kasus pariwisata religi & tiket online Palembang.',
+    image: '/images/juna/voice_1.jpg',
+    palette: ['#151214', '#fff5f8', '#c4b4ba'],
+    layoutType: 'liore',
+    headline: 'Research is\nno accident,\nit is craft.',
+    subline: 'MDP STUDENT CONFERENCE · 2026',
+  },
+  // Row 2, Col 2 (Right-Bottom — Half Time bright minimalist editorial tech style)
   {
     id: 'g-design-docs',
-    title: 'Design Documentation',
-    role: 'Handoff & Specs',
+    title: 'Spec Kit',
+    role: 'Design Docs',
     year: '2026',
     url: 'specs.nadasalsa.dev',
-    summary: 'Dokumentasi komponen, spesifikasi interaktif, dan laporan akademik terstruktur.',
-    palette: ['#fef3f7', '#a62c63', '#361022'],
-    layoutType: 'minimal',
-    headline: 'Clean Specs',
-    subline: 'Ready for Developers',
+    summary: 'Dokumentasi antarmuka, diagram alur draw.io, dan spesifikasi komponen siap dikembangkan.',
+    image: '/images/juna/glass_dashboard.jpg',
+    palette: ['#f9f6f7', '#2b1220', '#7e5a6b'],
+    layoutType: 'halftime',
+    headline: 'Built in Figma.\nShipped in code.',
+    subline: 'DESIGN DOCUMENTATION · UMDP',
   },
 ];
 

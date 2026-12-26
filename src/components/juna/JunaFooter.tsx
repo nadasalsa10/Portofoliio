@@ -1,4 +1,5 @@
-import { EnvelopeSimple, GithubLogo, LinkedinLogo, WhatsappLogo } from '@phosphor-icons/react';
+import { EnvelopeSimple, GithubLogo, Globe, LinkedinLogo, WhatsappLogo } from '@phosphor-icons/react';
+import type { Lang, PortfolioCopy } from '../../data/junaI18n';
 import { NADA_INFO } from '../../data/junaPortfolio';
 import { JunaAvatarRig } from './JunaAvatarRig';
 import { VariableHoverText } from './VariableHoverText';
@@ -6,18 +7,22 @@ import { VariableHoverText } from './VariableHoverText';
 interface JunaFooterProps {
   tone: 'pink' | 'light';
   onToggleTone: () => void;
+  lang: Lang;
+  onToggleLang: () => void;
+  copy: PortfolioCopy['footer'];
+  navCopy: PortfolioCopy['nav'];
   onOpenWrite: () => void;
 }
 
-/**
- * Exact Juna Bookend Footer (`footer#contact`, screenshot steps/121):
- * - Top-left .ask: top max(16vh, 104px), left 32px, h2 clamp(32px, 3.7vw, 62px) + .cta
- * - Top-right .reach: top max(16vh, 104px), right 32px, 17px email + 44x44 icon targets
- * - Center returning HD Memoji Avatar anchored to bottom edge
- * - Soft .melt bottom gradient fade (46% height) behind edge-to-edge giant Geist Mono wordmark
- * - Bottom .base bar: bottom 18px, left/right 32px, 15px location + .tone button
- */
-export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps) {
+export function JunaFooter({
+  tone,
+  onToggleTone,
+  lang,
+  onToggleLang,
+  copy,
+  navCopy,
+  onOpenWrite,
+}: JunaFooterProps) {
   return (
     <footer
       id="contact"
@@ -28,10 +33,10 @@ export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps)
       <div className="relative z-30 flex w-full flex-wrap items-start justify-between gap-8">
         <div className="max-w-[440px]">
           <h2 className="jk-mono mb-[30px] text-[clamp(32px,3.7vw,62px)] leading-[1.08] tracking-[-0.065em] text-[var(--ink)]">
-            <VariableHoverText text={'Got a project\nin mind?'} radius={190} maxWeight={700} maxScaleX={1.055} />
+            <VariableHoverText text={copy.ask} radius={190} maxWeight={700} maxScaleX={1.055} />
           </h2>
           <button type="button" onClick={onOpenWrite} className="jk-cta">
-            <span>Tell me about it</span>
+            <span>{copy.cta}</span>
           </button>
         </div>
 
@@ -80,9 +85,7 @@ export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps)
             </a>
           </div>
 
-          <p className="mt-2 text-[15px] text-[var(--muted)]">
-            UMDP Semester 5 · Open for internship
-          </p>
+          <p className="mt-2 text-[15px] text-[var(--muted)]">{copy.availability}</p>
         </div>
       </div>
 
@@ -96,10 +99,10 @@ export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps)
             screenContent={
               <div className="flex flex-col items-center justify-center leading-tight">
                 <span className="jk-mono text-[clamp(10px,1.2vw,16px)] text-[var(--ink)]">
-                  Write to me
+                  {copy.phoneTitle}
                 </span>
                 <span className="mt-0.5 text-[clamp(5.5px,0.58vw,8.5px)] text-[var(--muted)]">
-                  I answer within two days
+                  {copy.phoneSub}
                 </span>
               </div>
             }
@@ -107,7 +110,7 @@ export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps)
         </div>
       </div>
 
-      {/* Exact Juna Soft Bottom `.melt` Gradient Fade Behind Wordmark */}
+      {/* Soft Bottom `.melt` Gradient Fade Behind Wordmark */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[38%]"
@@ -123,23 +126,34 @@ export function JunaFooter({ tone, onToggleTone, onOpenWrite }: JunaFooterProps)
       <div className="relative z-20 mt-auto w-full pt-[44vh]">
         <p
           aria-hidden="true"
-          className="jk-mono select-none whitespace-nowrap text-center text-[clamp(44px,11.6vw,184px)] leading-[1.02] tracking-[-0.07em] text-[var(--ink)]"
+          className="jk-mono select-none whitespace-nowrap text-center text-[clamp(40px,10.4vw,164px)] leading-[1.02] tracking-[-0.07em] text-[var(--ink)]"
         >
           <VariableHoverText text={NADA_INFO.fullName} radius={290} maxWeight={760} maxScaleX={1.07} />
         </p>
 
-        <div className="mt-4 flex items-center justify-between gap-4 text-[15px] text-[var(--muted)]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[15px] text-[var(--muted)]">
           <span>
             {NADA_INFO.location} · {NADA_INFO.university}
           </span>
-          <button
-            type="button"
-            onClick={onToggleTone}
-            aria-label={tone === 'pink' ? 'Switch to light pink theme' : 'Switch to deep pink gradient theme'}
-            className="jk-tone-btn"
-          >
-            {tone === 'pink' ? 'Light' : 'Pink'}
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onToggleLang}
+              aria-label={lang === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--glass-surface)] px-3.5 text-[13.5px] font-semibold tracking-[0.04em] text-[var(--ink)] backdrop-blur-md transition-all duration-200 hover:border-[var(--ink)]"
+            >
+              <Globe size={16} weight="regular" aria-hidden="true" />
+              <span>{lang.toUpperCase()}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTone}
+              aria-label={tone === 'pink' ? 'Switch to light pink theme' : 'Switch to deep pink gradient theme'}
+              className="jk-tone-btn"
+            >
+              {tone === 'pink' ? navCopy.light : navCopy.pink}
+            </button>
+          </div>
         </div>
       </div>
     </footer>

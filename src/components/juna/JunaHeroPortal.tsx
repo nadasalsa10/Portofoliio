@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { FEATURED_WORKS, NADA_INFO, type FeaturedWorkItem } from '../../data/junaPortfolio';
+import type { Lang, PortfolioCopy } from '../../data/junaI18n';
+import type { FeaturedWorkItem } from '../../data/junaPortfolio';
+import { HeroThreeProps } from './HeroThreeProps';
+import { InteractiveFolderDeck } from './InteractiveFolderDeck';
 import { JunaAvatarRig } from './JunaAvatarRig';
 import { DesktopWorkPreview, MobileWorkPreview } from './ProjectMockupCanvas';
 import { VariableHoverText } from './VariableHoverText';
 
 interface JunaHeroPortalProps {
+  lang: Lang;
+  copy: PortfolioCopy;
   onInspectWork: (work: FeaturedWorkItem) => void;
 }
 
@@ -22,51 +27,11 @@ function mapRange(v: number, inMin: number, inMax: number) {
  * - Act 2: Smooth zoom straight into the smartphone screen → centered statement + 5 floating preview cards
  * - Act 3 (#work): Sticky 2-column Featured Work Showcase (macOS browser + overlapping iPhone + 4-item switcher)
  */
-export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
+export function JunaHeroPortal({ lang, copy, onInspectWork }: JunaHeroPortalProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const leftPropRef = useRef<HTMLDivElement>(null);
-  const rightPropRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [manualWorkIdx, setManualWorkIdx] = useState<number | null>(null);
-
-  // Smooth 60fps cursor parallax for flanking 3D cursor & </> props
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const target = { x: 0, y: 0 };
-    const curr = { x: 0, y: 0 };
-    let rafId = 0;
-
-    const onMove = (e: PointerEvent) => {
-      target.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      target.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-    };
-    const onLeave = () => {
-      target.x = 0;
-      target.y = 0;
-    };
-
-    const tick = () => {
-      rafId = requestAnimationFrame(tick);
-      curr.x += (target.x - curr.x) * 0.08;
-      curr.y += (target.y - curr.y) * 0.08;
-
-      if (leftPropRef.current) {
-        leftPropRef.current.style.transform = `translate3d(${(curr.x * 26).toFixed(1)}px, ${(curr.y * 18).toFixed(1)}px, 0) rotateY(${(curr.x * 14).toFixed(1)}deg) rotateX(${(-curr.y * 10).toFixed(1)}deg)`;
-      }
-      if (rightPropRef.current) {
-        rightPropRef.current.style.transform = `translate3d(${(curr.x * 22).toFixed(1)}px, ${(curr.y * 16).toFixed(1)}px, 0) rotateY(${(curr.x * 14).toFixed(1)}deg) rotateX(${(-curr.y * 10).toFixed(1)}deg)`;
-      }
-    };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerleave', onLeave);
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', onMove);
-      document.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
+  const works = copy.featuredWorks;
 
   useEffect(() => {
     let rafId = 0;
@@ -101,11 +66,11 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
   const act3In = mapRange(progress, 0.50, 0.60);
   const workPhaseP = mapRange(progress, 0.56, 0.98);
   const autoWorkIdx = Math.min(
-    FEATURED_WORKS.length - 1,
-    Math.floor(workPhaseP * FEATURED_WORKS.length)
+    works.length - 1,
+    Math.floor(workPhaseP * works.length)
   );
   const activeWorkIdx = manualWorkIdx !== null ? manualWorkIdx : autoWorkIdx;
-  const activeWork = FEATURED_WORKS[activeWorkIdx];
+  const activeWork = works[activeWorkIdx];
 
   // Clear manual override once user scrolls significantly within Act 3
   const lastAutoRef = useRef(autoWorkIdx);
@@ -117,7 +82,7 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
   }, [autoWorkIdx]);
 
   // Smooth intra-project desktop screen scroll
-  const perProjectSpan = 1 / FEATURED_WORKS.length;
+  const perProjectSpan = 1 / works.length;
   const localScroll = clamp(
     (workPhaseP - activeWorkIdx * perProjectSpan) / perProjectSpan,
     0,
@@ -159,86 +124,15 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
             }}
           >
             <h1 className="jk-mono pointer-events-auto cursor-default whitespace-nowrap text-[clamp(46px,8.7vw,130px)] leading-none tracking-[-0.07em] text-[var(--ink)]">
-              <VariableHoverText text={NADA_INFO.heroLeft} radius={260} maxWeight={760} maxScaleX={1.08} />
+              <VariableHoverText text={copy.hero.left} radius={260} maxWeight={760} maxScaleX={1.08} />
             </h1>
             <span className="jk-mono pointer-events-auto cursor-default whitespace-nowrap text-[clamp(46px,8.7vw,130px)] leading-none tracking-[-0.07em] text-[var(--ink)]">
-              <VariableHoverText text={NADA_INFO.heroRight} radius={260} maxWeight={760} maxScaleX={1.08} />
+              <VariableHoverText text={copy.hero.right} radius={260} maxWeight={760} maxScaleX={1.08} />
             </span>
           </div>
 
-          {/* Viewport-Positioned Floating 3D Props — Exact Juna symmetry + cursor parallax */}
-          <div
-            ref={leftPropRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[11vw] top-[56%] z-10 hidden w-[clamp(90px,9vw,132px)] will-change-transform md:block"
-            style={{
-              opacity: act1Fade,
-              filter: 'drop-shadow(0 22px 30px rgba(45, 8, 28, 0.36))',
-            }}
-          >
-            <div className="jk-float-left">
-              <svg viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="heroCursorPinkFace" x1="18" y1="10" x2="96" y2="112" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#ffd4ea" />
-                    <stop offset="48%" stopColor="#ff8ec4" />
-                    <stop offset="100%" stopColor="#d83f87" />
-                  </linearGradient>
-                  <linearGradient id="heroCursorPinkEdge" x1="10" y1="12" x2="88" y2="118" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#ff5ea8" />
-                    <stop offset="100%" stopColor="#8f1d53" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M27 17C23.5 14 18 16.5 18.6 21.1L30.2 104.2C30.8 108.6 36.2 110.5 39.4 107.3L58.4 88.2L73.5 113.5C75.3 116.5 79.2 117.4 82.1 115.6L92.5 109.2C95.4 107.4 96.3 103.5 94.5 100.6L79.6 75.7L104.2 69.2C108.6 68 109.6 62.2 106 59.3L27 17Z"
-                  fill="url(#heroCursorPinkEdge)"
-                  transform="translate(-4, 6)"
-                />
-                <path
-                  d="M27 17C23.5 14 18 16.5 18.6 21.1L30.2 104.2C30.8 108.6 36.2 110.5 39.4 107.3L58.4 88.2L73.5 113.5C75.3 116.5 79.2 117.4 82.1 115.6L92.5 109.2C95.4 107.4 96.3 103.5 94.5 100.6L79.6 75.7L104.2 69.2C108.6 68 109.6 62.2 106 59.3L27 17Z"
-                  fill="url(#heroCursorPinkFace)"
-                  stroke="rgba(255,245,250,0.65)"
-                  strokeWidth="2"
-                />
-              </svg>
-            </div>
-          </div>
-
-          <div
-            ref={rightPropRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[10vw] top-[57%] z-10 hidden w-[clamp(118px,11.8vw,172px)] will-change-transform md:block"
-            style={{
-              opacity: act1Fade,
-              filter: 'drop-shadow(0 22px 30px rgba(45, 8, 28, 0.32))',
-            }}
-          >
-            <div className="jk-float-right">
-              <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="heroCodeWhite" x1="16" y1="12" x2="164" y2="96" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#ffffff" />
-                    <stop offset="65%" stopColor="#f8ebf2" />
-                    <stop offset="100%" stopColor="#dfc2d4" />
-                  </linearGradient>
-                  <linearGradient id="heroCodeDepth" x1="16" y1="20" x2="164" y2="104" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#d7b2c7" />
-                    <stop offset="100%" stopColor="#9c6886" />
-                  </linearGradient>
-                </defs>
-                <g transform="translate(0, 5)" stroke="url(#heroCodeDepth)" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M54 30L22 55L54 80" />
-                  <path d="M104 20L76 90" />
-                  <path d="M126 30L158 55L126 80" />
-                </g>
-                <g stroke="url(#heroCodeWhite)" strokeWidth="13.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M54 30L22 55L54 80" />
-                  <path d="M104 20L76 90" />
-                  <path d="M126 30L158 55L126 80" />
-                </g>
-              </svg>
-            </div>
-          </div>
+          {/* True Three.js WebGL Studio-Lit 3D Floating Pink Cursor & White </> Brackets */}
+          <HeroThreeProps opacity={act1Fade} />
 
           {/* Centered 3D Avatar + Zoom-Into-Laptop Transform */}
           <div
@@ -251,14 +145,9 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
             <JunaAvatarRig
               sizeClassName="w-[min(96vw,88vh)] max-w-[780px]"
               screenContent={
-                <div className="flex flex-col items-center justify-center">
-                  <span className="jk-mono whitespace-pre-line text-[clamp(10px,1.12vw,15px)] leading-[1.12] text-[var(--ink)]">
-                    {NADA_INFO.phoneHeadline}
-                  </span>
-                  <span className="mt-1 text-[clamp(5px,0.48vw,7px)] tracking-tight text-[var(--muted)]">
-                    UMDP · Sistem Informasi · IPK 3.55
-                  </span>
-                </div>
+                <span className="jk-mono whitespace-pre-line text-[clamp(10px,1.15vw,15px)] leading-[1.16] text-[var(--ink)]">
+                  {copy.hero.phoneHeadline}
+                </span>
               }
             />
           </div>
@@ -266,89 +155,40 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
           {/* Top spacer */}
           <div />
 
-          {/* Exact Juna Bottom-Left Notes (17px, line-height 1.4) & Bottom-Right .go Slide CTA */}
+          {/* Bottom-Right .go Slide CTA */}
           <div
-            className="relative z-30 flex flex-wrap items-end justify-between gap-4"
+            className="relative z-30 flex items-end justify-end"
             style={{ opacity: act1Fade }}
           >
-            <div className="text-[15.5px] leading-[1.4] tracking-[-0.008em] sm:text-[17px]">
-              <p className="font-normal text-[var(--ink)]">{NADA_INFO.heroNoteLine1}</p>
-              <p className="text-[var(--muted)]">{NADA_INFO.heroNoteLine2}</p>
-            </div>
-
             <button type="button" onClick={jumpToWork} className="jk-go">
               <span className="jk-go-track">
-                <span>See the work</span>
-                <span aria-hidden="true">See the work</span>
+                <span>{copy.hero.cta}</span>
+                <span aria-hidden="true">{copy.hero.cta}</span>
               </span>
             </button>
           </div>
         </div>
 
-        {/* ================= ACT 2: INSIDE THE SCREEN & FLOATING WORK COLLAGE ================= */}
+        {/* ================= ACT 2: INSIDE THE SCREEN + 3D PEEKING FOLDER DECK ================= */}
         <div
-          className="absolute inset-0 flex items-center justify-center overflow-hidden px-6"
+          className="absolute inset-0 flex items-center justify-center overflow-hidden px-5 pt-14 sm:px-8"
           style={{
             opacity: act2Opacity,
             pointerEvents: act2Opacity > 0.2 ? 'auto' : 'none',
           }}
         >
-          {/* 5 Parallax Floating Website Preview Cards (Mirrors Juna's steps/46 collage!) */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            {/* Top-left floating card */}
-            <div
-              className="absolute left-[4%] top-[18%] hidden aspect-[16/10] w-[clamp(170px,19vw,270px)] overflow-hidden rounded-xl border border-white/15 shadow-2xl md:block"
-              style={{
-                transform: `translate3d(0, ${(1 - act2In) * 60 - (1 - act2Out) * 70}px, 0)`,
-              }}
-            >
-              <DesktopWorkPreview work={FEATURED_WORKS[0]} />
-            </div>
-
-            {/* Top-right floating card */}
-            <div
-              className="absolute right-[10%] top-[16%] hidden aspect-[16/10] w-[clamp(170px,18vw,255px)] overflow-hidden rounded-xl border border-white/15 shadow-2xl md:block"
-              style={{
-                transform: `translate3d(0, ${(1 - act2In) * 85 - (1 - act2Out) * 55}px, 0)`,
-              }}
-            >
-              <DesktopWorkPreview work={FEATURED_WORKS[1]} />
-            </div>
-
-            {/* Bottom-left floating card */}
-            <div
-              className="absolute bottom-[14%] left-[15%] hidden aspect-[16/10] w-[clamp(160px,16vw,230px)] overflow-hidden rounded-xl border border-white/15 shadow-2xl lg:block"
-              style={{
-                transform: `translate3d(0, ${(1 - act2In) * 95 - (1 - act2Out) * 85}px, 0)`,
-              }}
-            >
-              <DesktopWorkPreview work={FEATURED_WORKS[2]} />
-            </div>
-
-            {/* Bottom-right floating vertical mobile card */}
-            <div
-              className="absolute bottom-[10%] right-[13%] hidden aspect-[9/17] w-[clamp(100px,9.5vw,138px)] overflow-hidden rounded-2xl border border-white/20 shadow-2xl md:block"
-              style={{
-                transform: `translate3d(0, ${(1 - act2In) * 110 - (1 - act2Out) * 95}px, 0)`,
-              }}
-            >
-              <MobileWorkPreview work={FEATURED_WORKS[3]} />
-            </div>
-          </div>
-
-          {/* Center Statement */}
           <div
-            className="relative z-10 max-w-4xl text-center"
+            className="relative z-10 flex w-full max-w-[1120px] flex-col items-center text-center"
             style={{
-              transform: `scale(${(0.92 + act2In * 0.08).toFixed(3)})`,
+              transform: `scale(${(0.94 + act2In * 0.06).toFixed(3)})`,
             }}
           >
-            <h2 className="jk-mono text-[clamp(38px,6.4vw,96px)] text-[var(--ink)]">
-              <VariableHoverText text={NADA_INFO.phoneHeadline} radius={230} maxWeight={700} maxScaleX={1.06} />
+            <h2 className="jk-mono text-[clamp(34px,5.4vw,82px)] leading-[1.04] text-[var(--ink)]">
+              <VariableHoverText text={copy.hero.phoneHeadline} radius={230} maxWeight={700} maxScaleX={1.06} />
             </h2>
-            <p className="mt-5 text-[15px] text-[var(--muted)] sm:text-[17px]">
-              {NADA_INFO.phoneSubline}
-            </p>
+
+            {/* 3 Interactive Floating 3D Peeking Glassmorphic Folder Cards */}
+            <InteractiveFolderDeck copy={copy.folders} onJumpToWork={jumpToWork} />
           </div>
         </div>
 
@@ -395,7 +235,7 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
 
                 {/* Live Desktop Preview Viewport */}
                 <div className="aspect-[16/10] w-full overflow-hidden">
-                  <DesktopWorkPreview work={activeWork} scrollOffset={localScroll} />
+                  <DesktopWorkPreview work={activeWork} lang={lang} scrollOffset={localScroll} />
                 </div>
               </div>
 
@@ -410,7 +250,7 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
                 }}
               >
                 <div className="aspect-[9/18.2] w-full overflow-hidden rounded-[26px]">
-                  <MobileWorkPreview work={activeWork} />
+                  <MobileWorkPreview work={activeWork} lang={lang} />
                 </div>
               </div>
             </div>
@@ -431,25 +271,24 @@ export function JunaHeroPortal({ onInspectWork }: JunaHeroPortalProps) {
                   onClick={() => onInspectWork(activeWork)}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] underline-offset-4 hover:underline"
                 >
-                  <span>Read case study</span>
+                  <span>{copy.hero.readCaseStudy}</span>
                   <span aria-hidden="true">↗</span>
                 </button>
               </div>
 
               {/* Exact Juna 4-Item Vertical Switcher */}
               <div className="mt-10 flex flex-col items-start gap-2.5">
-                {FEATURED_WORKS.map((item, idx) => {
+                {works.map((item, idx) => {
                   const selected = idx === activeWorkIdx;
                   return (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setManualWorkIdx(idx)}
-                      className={`text-left text-[15.5px] transition-all duration-200 ${
-                        selected
-                          ? 'translate-x-1 font-medium text-[var(--ink)]'
-                          : 'font-normal text-[var(--subtle)] hover:text-[var(--ink)]'
-                      }`}
+                      className={`text-left text-[15.5px] transition-all duration-200 ${selected
+                        ? 'translate-x-1 font-medium text-[var(--ink)]'
+                        : 'font-normal text-[var(--subtle)] hover:text-[var(--ink)]'
+                        }`}
                     >
                       {item.name}
                     </button>

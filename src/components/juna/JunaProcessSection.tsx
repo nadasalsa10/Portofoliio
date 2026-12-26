@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROCESS_STEPS } from '../../data/junaPortfolio';
+import type { PortfolioCopy } from '../../data/junaI18n';
 import { VariableHoverText } from './VariableHoverText';
+
+interface JunaProcessSectionProps {
+  copy: PortfolioCopy['process'];
+}
 
 function clamp(v: number, min = 0, max = 1) {
   return Math.max(min, Math.min(max, v));
@@ -13,7 +17,7 @@ function clamp(v: number, min = 0, max = 1) {
  * - Accent stroke draws progressively on scroll with glowing tip dot & knot circles
  * - Opposite each step sits a massive ghosted Geist Mono numeral (`01`..`04`) filling vertically via clip-path
  */
-export function JunaProcessSection() {
+export function JunaProcessSection({ copy }: JunaProcessSectionProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const [drawP, setDrawP] = useState(0);
@@ -68,7 +72,7 @@ export function JunaProcessSection() {
     >
       <div className="mx-auto max-w-[1380px]">
         <h2 className="jk-mono text-[clamp(36px,5vw,84px)] leading-[1.06] tracking-[-0.065em] text-[var(--ink)]">
-          <VariableHoverText text="How a project goes" radius={220} maxWeight={700} maxScaleX={1.06} />
+          <VariableHoverText text={copy.heading} radius={220} maxWeight={700} maxScaleX={1.06} />
         </h2>
 
         <div ref={trackRef} className="relative mt-16 lg:mt-24">
@@ -125,7 +129,7 @@ export function JunaProcessSection() {
 
           {/* 4 Alternating Steps */}
           <div className="relative z-10 space-y-24 lg:space-y-0">
-            {PROCESS_STEPS.map((step, idx) => {
+            {copy.steps.map((step, idx) => {
               const stepStart = idx * 0.23;
               const fillP = clamp((drawP - stepStart) / 0.22, 0, 1);
               const isLeft = step.side === 'left';

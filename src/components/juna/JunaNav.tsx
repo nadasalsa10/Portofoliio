@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react';
+import { Globe } from '@phosphor-icons/react';
+import type { Lang, PortfolioCopy } from '../../data/junaI18n';
 import { NADA_INFO } from '../../data/junaPortfolio';
 
 interface JunaNavProps {
   tone: 'pink' | 'light';
   onToggleTone: () => void;
+  lang: Lang;
+  onToggleLang: () => void;
+  copy: PortfolioCopy['nav'];
   view: 'home' | 'write';
   onOpenWrite: () => void;
   onBackHome: (hash?: string) => void;
 }
 
 /**
- * Exact 64px Juna Top Bar (.bar):
- * - height: 64px; padding: 0 32px; font-size: 15px; font-weight: 500; border: none; background: transparent
- * - Visible cleanly over Hero & #work and in #write; fades away gracefully in lower sections & Footer
- *   (matching Juna's original `.bar` inside `.stage` and `#write`, zero horizontal border line).
+ * Exact 64px Juna Top Bar (.bar) with Globe EN/ID language pill + Light/Pink toggle
  */
 export function JunaNav({
   tone,
   onToggleTone,
+  lang,
+  onToggleLang,
+  copy,
   view,
   onOpenWrite,
   onBackHome,
@@ -33,7 +38,6 @@ export function JunaNav({
       const moreEl = document.getElementById('more');
       if (moreEl) {
         const rect = moreEl.getBoundingClientRect();
-        // Hide cleanly once user leaves the Hero/Work sticky portal, matching Juna's .stage .bar
         setHidden(rect.top < 72);
       } else {
         setHidden(false);
@@ -76,13 +80,14 @@ export function JunaNav({
           {NADA_INFO.brand}
         </a>
 
-        {/* Right Links (gap: 28px) + Tone Switcher (.tone) */}
-        <div className="flex items-center gap-4 sm:gap-7">
+        {/* Right Links + Globe EN/ID Pill + Tone Switcher */}
+        <div className="flex items-center gap-3 sm:gap-5 lg:gap-7">
           <nav aria-label="Primary navigation" className="hidden items-center gap-[28px] md:flex">
             {[
-              { href: '#work', label: 'Work' },
-              { href: '#services', label: 'Services' },
-              { href: '#about', label: 'About' },
+              { href: '#work', label: copy.work },
+              { href: '#services', label: copy.services },
+              { href: '#tools', label: copy.tools },
+              { href: '#about', label: copy.about },
             ].map((item) => (
               <a
                 key={item.href}
@@ -105,16 +110,28 @@ export function JunaNav({
                   : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              Contact
+              {copy.contact}
             </button>
           </nav>
 
           <button
             type="button"
             onClick={onOpenWrite}
-            className="text-[15px] font-medium text-[var(--ink)] md:hidden"
+            className="text-[14px] font-medium text-[var(--ink)] md:hidden"
           >
-            Contact
+            {copy.contact}
+          </button>
+
+          {/* Rounded Pill Language Filter matching uploaded Globe + EN/ID button */}
+          <button
+            type="button"
+            onClick={onToggleLang}
+            aria-label={lang === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'}
+            title={lang === 'en' ? 'Switch to Bahasa Indonesia (ID)' : 'Switch to English (EN)'}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--glass-surface)] px-3.5 text-[13.5px] font-semibold tracking-[0.04em] text-[var(--ink)] backdrop-blur-md transition-all duration-200 hover:border-[var(--ink)] hover:scale-[1.02]"
+          >
+            <Globe size={16} weight="regular" aria-hidden="true" />
+            <span>{lang.toUpperCase()}</span>
           </button>
 
           <button
@@ -123,7 +140,7 @@ export function JunaNav({
             aria-label={tone === 'pink' ? 'Switch to light pink theme' : 'Switch to deep pink gradient theme'}
             className="jk-tone-btn"
           >
-            {tone === 'pink' ? 'Light' : 'Pink'}
+            {tone === 'pink' ? copy.light : copy.pink}
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
+import { getPortfolioCopy, type Lang } from './data/junaI18n';
 import type { FeaturedWorkItem, GallerySiteItem } from './data/junaPortfolio';
 import { JunaAboutAndServices } from './components/juna/JunaAboutAndServices';
 import { JunaFooter } from './components/juna/JunaFooter';
@@ -7,11 +8,13 @@ import { JunaHeroPortal } from './components/juna/JunaHeroPortal';
 import { JunaMoreSitesWall } from './components/juna/JunaMoreSitesWall';
 import { JunaNav } from './components/juna/JunaNav';
 import { JunaProcessSection } from './components/juna/JunaProcessSection';
+import { JunaToolsSection } from './components/juna/JunaToolsSection';
 import { JunaVoicesAndAwards } from './components/juna/JunaVoicesAndAwards';
 import { JunaWorkDetailModal } from './components/juna/JunaWorkDetailModal';
 import { JunaWriteView } from './components/juna/JunaWriteView';
 
 const TONE_KEY = 'nada-juna-tone-v1';
+const LANG_KEY = 'nada-juna-lang-v1';
 
 export function App() {
   const [tone, setTone] = useState<'pink' | 'light'>(() => {
@@ -24,11 +27,26 @@ export function App() {
     return 'pink';
   });
 
-  const [view, setView] = useState<'home' | 'write'>('home');
-  const [selectedWork, setSelectedWork] = useState<FeaturedWorkItem | null>(null);
-  const [selectedSite, setSelectedSite] = useState<GallerySiteItem | null>(null);
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'id') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'en';
+  });
 
-  // Apply pink-gradient or light-pink theme attribute to <html>
+  const [view, setView] = useState<'home' | 'write'>('home');
+  const [selectedWorkId, setSelectedWorkId] = useState<string | null>(null);
+  const [selectedSiteId, setSelectedSiteId] = useState<string | null>(null);
+
+  const copy = getPortfolioCopy(lang);
+  const selectedWork: FeaturedWorkItem | null =
+    selectedWorkId ? copy.featuredWorks.find((w) => w.id === selectedWorkId) ?? null : null;
+  const selectedSite: GallerySiteItem | null =
+    selectedSiteId ? copy.more.sites.find((s) => s.id === selectedSiteId) ?? null : null;
+
   useEffect(() => {
     document.documentElement.setAttribute('data-tone', tone);
     try {
@@ -38,7 +56,15 @@ export function App() {
     }
   }, [tone]);
 
-  // Lenis silky smooth scroll (matching Juna's tactile scroll choreography)
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
+
   useEffect(() => {
     if (view !== 'home') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -61,13 +87,12 @@ export function App() {
     };
   }, [view]);
 
-  const toggleTone = () => {
-    setTone((prev) => (prev === 'pink' ? 'light' : 'pink'));
-  };
+  const toggleTone = () => setTone((prev) => (prev === 'pink' ? 'light' : 'pink'));
+  const toggleLang = () => setLang((prev) => (prev === 'en' ? 'id' : 'en'));
 
   const openWrite = () => {
-    setSelectedWork(null);
-    setSelectedSite(null);
+    setSelectedWorkId(null);
+    setSelectedSiteId(null);
     setView('write');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
@@ -85,7 +110,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen text-[var(--ink)]">
-      {/* Exact Juna 4 Vertical Hairline Grid Lines at 20%, 40%, 60%, 80% (.rules) */}
+      {/* 4 Vertical Hairline Grid Lines at 20%, 40%, 60%, 80% (.rules) */}
       <div aria-hidden="true" className="jk-rules">
         <span />
         <span />
@@ -93,41 +118,59 @@ export function App() {
         <span />
       </div>
 
-      {/* Exact Juna Subtle Tactile Film Grain Overlay (.grain) */}
+      {/* Subtle Tactile Film Grain Overlay (.grain) */}
       <div aria-hidden="true" className="jk-grain" />
 
-      {/* Fixed 64px Top Navigation Bar */}
+      {/* Fixed 64px Top Navigation Bar with Globe EN/ID Pill & Light/Pink Toggle */}
       <JunaNav
         tone={tone}
         onToggleTone={toggleTone}
+        lang={lang}
+        onToggleLang={toggleLang}
+        copy={copy.nav}
         view={view}
         onOpenWrite={openWrite}
         onBackHome={backHome}
       />
 
       {view === 'write' ? (
-        <JunaWriteView onBackHome={() => backHome('#top')} />
+        <JunaWriteView copy={copy.write} onBackHome={() => backHome('#top')} />
       ) : (
         <main className="relative z-10">
-          {/* Acts 1, 2 & 3 (#top -> Zoom into Phone -> #work Featured Showcase) */}
-          <JunaHeroPortal onInspectWork={(w) => setSelectedWork(w)} />
+          {/* Acts 1, 2 (Floating 3D Folders) & 3 (#work Featured Showcase) */}
+          <JunaHeroPortal
+            lang={lang}
+            copy={copy}
+            onInspectWork={(w) => setSelectedWorkId(w.id)}
+          />
 
-          {/* 3-Column Parallax Gallery Wall (#more) with Circular "View" Cursor */}
-          <JunaMoreSitesWall onSelectSite={(s) => setSelectedSite(s)} />
+          {/* 4-Stage Sticky Zoom-Out 3x3 Gallery Wall (#more) */}
+          <JunaMoreSitesWall
+            lang={lang}
+            copy={copy.more}
+            onSelectSite={(s) => setSelectedSiteId(s.id)}
+          />
 
           {/* Curved Dome Arch + Word-Reveal About (#about) + Split-Word Glass Services (#services) */}
-          <JunaAboutAndServices />
+          <JunaAboutAndServices about={copy.about} services={copy.services} />
+
+          {/* Dedicated Tech Stack & Tools Filterable Section (#tools) */}
+          <JunaToolsSection lang={lang} tone={tone} />
 
           {/* S-Curve SVG Spline Process Timeline (#goes) */}
-          <JunaProcessSection />
+          <JunaProcessSection copy={copy.process} />
 
           {/* 3-Portrait Expanding Accordion Testimonials + Swiss Awards Table (#awards) */}
-          <JunaVoicesAndAwards />
+          <JunaVoicesAndAwards voices={copy.voices} awards={copy.awards} />
 
           {/* Bookend 3D Avatar Footer (#contact) */}
           <JunaFooter
             tone={tone}
             onToggleTone={toggleTone}
+            lang={lang}
+            onToggleLang={toggleLang}
+            copy={copy.footer}
+            navCopy={copy.nav}
             onOpenWrite={openWrite}
           />
         </main>
@@ -135,11 +178,13 @@ export function App() {
 
       {/* Clean Case Study Detail Modal */}
       <JunaWorkDetailModal
+        lang={lang}
         work={selectedWork}
         site={selectedSite}
+        copy={copy.modal}
         onClose={() => {
-          setSelectedWork(null);
-          setSelectedSite(null);
+          setSelectedWorkId(null);
+          setSelectedSiteId(null);
         }}
         onContact={openWrite}
       />
