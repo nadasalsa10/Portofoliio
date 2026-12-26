@@ -1,5 +1,9 @@
 import type { Lang } from '../../data/junaI18n';
-import type { FeaturedWorkItem, GallerySiteItem } from '../../data/junaPortfolio';
+import {
+  XENTRA_MOCKUP_SCREENS,
+  type FeaturedWorkItem,
+  type GallerySiteItem,
+} from '../../data/junaPortfolio';
 
 /**
  * Clean, bilingual (EN/ID) miniature UI previews rendered inside:
@@ -14,99 +18,28 @@ import type { FeaturedWorkItem, GallerySiteItem } from '../../data/junaPortfolio
 export function DesktopWorkPreview({
   work,
   lang = 'en',
-  scrollOffset = 0,
+  xentraScreenIdx = 0,
 }: {
   work: FeaturedWorkItem;
   lang?: Lang;
   scrollOffset?: number;
+  xentraScreenIdx?: number;
 }) {
-  const shiftY = Math.max(-72, Math.min(0, -scrollOffset * 72));
+  const shiftY = 0;
   const id = lang === 'id';
 
   if (work.id === 'xentra') {
+    const screen = XENTRA_MOCKUP_SCREENS[xentraScreenIdx] ?? XENTRA_MOCKUP_SCREENS[0];
+
     return (
-      <div className="h-full w-full overflow-hidden bg-[#fff9fb] p-6 text-[#2b0d1d]">
-        <div
-          className="transition-transform duration-300 ease-out"
-          style={{ transform: `translateY(${shiftY}px)` }}
-        >
-          <div className="flex items-center justify-between border-b border-[#9d2b5b]/12 pb-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#9d2b5b] text-[10px] font-semibold text-white">
-                X
-              </span>
-              <span className="text-xs font-semibold tracking-tight">CV Xentra Warehouse</span>
-            </div>
-            <div className="flex items-center gap-2 text-[10px]">
-              <span className="rounded-md bg-[#fce8f0] px-2.5 py-1 font-medium text-[#9d2b5b]">
-                {id ? 'Ekspor Excel / PDF' : 'Export Excel / PDF'}
-              </span>
-              <span className="rounded-md bg-[#9d2b5b] px-2.5 py-1 font-medium text-white">
-                + Stock In / Out
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 grid grid-cols-3 gap-3">
-            {[
-              { label: id ? 'Total Barang' : 'Total Items', val: '1,248', note: '+4.2%', tone: '#9d2b5b' },
-              { label: id ? 'Stok Menipis' : 'Low Stock', val: '12 SKU', note: id ? 'Perlu Restok' : 'Restock', tone: '#d9485f' },
-              { label: id ? 'Transaksi' : 'Transactions', val: '384', note: id ? 'Otomatis' : 'Auto-Log', tone: '#2d7a5e' },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-[#9d2b5b]/10 bg-white p-3.5">
-                <p className="text-[10px] text-[#7a455d]">{stat.label}</p>
-                <p className="mt-1 font-mono text-lg font-medium text-[#2b0d1d]">{stat.val}</p>
-                <span className="mt-1 inline-block text-[9.5px] font-semibold" style={{ color: stat.tone }}>
-                  {stat.note}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 grid grid-cols-12 gap-3">
-            <div className="col-span-7 rounded-xl border border-[#9d2b5b]/10 bg-white p-4">
-              <div className="flex items-center justify-between text-[10px] font-medium text-[#7a455d]">
-                <span>{id ? 'Tren Stok Bulanan' : 'Monthly Stock Trend'}</span>
-                <span className="text-[#9d2b5b]">Sep – Nov 2026</span>
-              </div>
-              <div className="mt-4 flex h-24 items-end gap-2">
-                {[44, 68, 52, 82, 74, 94, 66, 86].map((h, i) => (
-                  <div
-                    key={i}
-                    className="flex-1 rounded-t-md"
-                    style={{
-                      height: `${h}%`,
-                      background:
-                        i === 5
-                          ? 'linear-gradient(180deg, #c64b84, #9d2b5b)'
-                          : 'rgba(157, 43, 91, 0.18)',
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="col-span-5 rounded-xl border border-[#9d2b5b]/10 bg-white p-4">
-              <p className="text-[10px] font-medium text-[#7a455d]">
-                {id ? 'Peringatan Stok' : 'Low-Stock Alerts'}
-              </p>
-              <div className="mt-3 space-y-2 text-[10px]">
-                {[
-                  { item: 'Dryer Belt 42mm', qty: '3 pcs', c: '#d9485f' },
-                  { item: 'Valve Solenoid', qty: '7 pcs', c: '#d9822b' },
-                  { item: 'Bearing 6205', qty: '28 pcs', c: '#2d7a5e' },
-                ].map((row) => (
-                  <div key={row.item} className="flex items-center justify-between rounded-lg bg-[#fff6f9] px-2.5 py-1.5">
-                    <span className="truncate font-medium text-[#2b0d1d]">{row.item}</span>
-                    <span className="shrink-0 font-semibold" style={{ color: row.c }}>
-                      {row.qty}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="relative h-full w-full overflow-hidden bg-[#f8f9fb]">
+        <img
+          src={screen.src}
+          alt={`CV Xentra Laundry Palembang — ${id ? screen.labelId : screen.labelEn}`}
+          className={`h-full w-full object-cover ${
+            screen.isLandscape ? 'object-center' : 'object-top'
+          }`}
+        />
       </div>
     );
   }
@@ -289,35 +222,12 @@ export function MobileWorkPreview({
 
   if (work.id === 'xentra') {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#fff9fb] p-3.5 text-[#2b0d1d]">
-        <div>
-          <div className="flex items-center justify-between text-[9px] font-semibold text-[#9d2b5b]">
-            <span>XENTRA</span>
-            <span>OWNER</span>
-          </div>
-          <div className="mt-2.5 rounded-xl bg-[#9d2b5b] p-3 text-white">
-            <p className="text-[8.5px] opacity-80">{id ? 'Stok Aktif' : 'Active Stock'}</p>
-            <p className="mt-0.5 font-mono text-lg font-medium">1,248</p>
-            <p className="mt-1 text-[8px] text-[#ffd4e7]">
-              {id ? '12 item perlu restok' : '12 items low stock'}
-            </p>
-          </div>
-          <div className="mt-3 space-y-1.5 text-[9px]">
-            {[
-              [id ? 'Masuk' : 'Stock In', '+42'],
-              [id ? 'Keluar' : 'Stock Out', '-19'],
-              ['PDF Report', id ? 'Siap' : 'Ready'],
-            ].map(([k, v]) => (
-              <div key={k} className="flex justify-between rounded-lg bg-white px-2.5 py-2 shadow-sm">
-                <span className="text-[#6d3b52]">{k}</span>
-                <span className="font-semibold text-[#9d2b5b]">{v}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-lg bg-[#fce7f0] py-1.5 text-center text-[8.5px] font-semibold text-[#9d2b5b]">
-          {id ? 'Audit Tersinkron' : 'Audit Synced'}
-        </div>
+      <div className="h-full w-full overflow-hidden bg-[#fbf7f4]">
+        <img
+          src="/images/projects/xentra/login-mobile.jpg"
+          alt="Xentra Stock — Mobile Login UI"
+          className="h-full w-full object-cover object-top"
+        />
       </div>
     );
   }

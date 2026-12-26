@@ -89,19 +89,15 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
 }
 
 /**
- * Exact Juna `#about` + `#services` sections:
- * - Curved dome arch sweeping up from the Gallery Wall
- * - Asymmetric 2-column About Me with word-by-word scroll opacity reveal (0.28 -> 1.0)
- * - 4 full-width split-word Service rows with frosted 3D glass icons revealing between words
+ * Curved convex dome arch sweeping up over `#more` Gallery Wall into `#services`
+ * (4 full-width split-word Service rows with frosted 3D glass icons revealing between words).
  */
 interface JunaAboutAndServicesProps {
-  about: PortfolioCopy['about'];
   services: PortfolioCopy['services'];
 }
 
-export function JunaAboutAndServices({ about, services }: JunaAboutAndServicesProps) {
-  const aboutRef = useRef<HTMLElement>(null);
-  const [aboutProgress, setAboutProgress] = useState(0);
+export function JunaAboutAndServices({ services }: JunaAboutAndServicesProps) {
+  const domeRef = useRef<HTMLDivElement>(null);
   const [bow, setBow] = useState(0.85);
 
   useEffect(() => {
@@ -109,18 +105,14 @@ export function JunaAboutAndServices({ about, services }: JunaAboutAndServicesPr
     const onScroll = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const el = aboutRef.current;
+        const el = domeRef.current;
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight;
-        // Exact Juna convex dome arch: peaks cleanly as #about sweeps up over #more, flattens to 0 at rest
+        // Convex dome arch: peaks cleanly as #services sweeps up over #more, flattens to 0 at rest
         const enterRatio = clamp(rect.top / vh, 0, 1);
         const bowCurve = Math.sin(enterRatio * Math.PI);
         setBow(bowCurve);
-
-        // Word-by-word reveal progress across About
-        const wordP = clamp((vh * 0.82 - rect.top) / (vh * 0.88), 0, 1);
-        setAboutProgress(wordP);
       });
     };
     onScroll();
@@ -133,12 +125,9 @@ export function JunaAboutAndServices({ about, services }: JunaAboutAndServicesPr
     };
   }, []);
 
-  const allWords = about.paragraphs.map((p) => p.split(' '));
-  const totalWords = allWords.reduce((acc, arr) => acc + arr.length, 0);
-  let runningIdx = 0;
-
   return (
     <div
+      ref={domeRef}
       className="jk-dome-top relative z-20 md:-mt-[100svh]"
       style={
         {
@@ -147,49 +136,10 @@ export function JunaAboutAndServices({ about, services }: JunaAboutAndServicesPr
         } as React.CSSProperties
       }
     >
-      {/* ================= ABOUT ME (#about) ================= */}
-      <section
-        id="about"
-        ref={aboutRef}
-        className="mx-auto max-w-[1380px] px-5 pb-[130px] pt-[150px] sm:px-8 lg:px-14"
-      >
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2.1fr] lg:gap-10">
-          <div>
-            <p className="text-[17px] font-normal text-[var(--muted)]">{about.label}</p>
-          </div>
-
-          <div className="space-y-[0.9em]">
-            {allWords.map((words, pIdx) => (
-              <p
-                key={pIdx}
-                className="text-[clamp(25px,2.8vw,44px)] font-normal leading-[1.25] tracking-[-0.03em] text-[var(--ink)]"
-              >
-                {words.map((word, wIdx) => {
-                  const threshold = runningIdx / Math.max(1, totalWords);
-                  runningIdx += 1;
-                  const lit = clamp((aboutProgress - threshold * 0.82) / 0.16, 0, 1);
-                  const opacity = 0.3 + lit * 0.7;
-                  return (
-                    <span
-                      key={`${pIdx}-${wIdx}`}
-                      style={{ opacity }}
-                      className="transition-opacity duration-150"
-                    >
-                      {word}
-                      {wIdx < words.length - 1 ? ' ' : ''}
-                    </span>
-                  );
-                })}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ================= WHAT I DO / SERVICES (#services) — Exact Juna Borderless Rows ================= */}
       <section
         id="services"
-        className="mx-auto max-w-[1380px] px-5 pb-16 pt-[110px] sm:px-8 lg:px-14"
+        className="mx-auto max-w-[1380px] px-5 pb-16 pt-[150px] sm:px-8 lg:px-14"
       >
         <p className="mb-[4vh] text-[17px] font-normal text-[var(--muted)]">{services.label}</p>
 

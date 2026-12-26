@@ -84,10 +84,10 @@ export function JunaNav({
         <div className="flex items-center gap-3 sm:gap-5 lg:gap-7">
           <nav aria-label="Primary navigation" className="hidden items-center gap-[28px] md:flex">
             {[
+              { href: '#about', label: copy.about },
               { href: '#work', label: copy.work },
               { href: '#services', label: copy.services },
               { href: '#tools', label: copy.tools },
-              { href: '#about', label: copy.about },
             ].map((item) => (
               <a
                 key={item.href}

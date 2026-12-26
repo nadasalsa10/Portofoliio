@@ -318,9 +318,9 @@ const EN_COPY: PortfolioCopy = {
   featuredWorks: [
     {
       ...FEATURED_WORKS[0],
-      tagline: 'Warehouse stock management dashboard',
-      meta: 'Internship UI/UX, 2026',
-      category: 'Internship',
+      tagline: 'Manajemen Stock',
+      meta: 'KP Expo 2026',
+      category: 'KP Expo 2026',
       role: 'UI/UX Designer · CV Xentra Mesin Laundry',
       description:
         'End-to-end Warehouse Stock Management Information System featuring live stock metrics, low-stock alerts, CSV master data, stock-in/out logs, PDF reports, and an owner monitoring view.',
@@ -333,7 +333,7 @@ const EN_COPY: PortfolioCopy = {
     },
     {
       ...FEATURED_WORKS[1],
-      tagline: 'Religious tourism & online QRIS ticketing',
+      tagline: 'Information-Based Religious Tourism & Online Ticketing',
       meta: 'UI/UX & MDP Publication, 2026',
       category: 'Booking App',
       role: 'UI/UX Designer · MDP Journal Vol. 5(2)',

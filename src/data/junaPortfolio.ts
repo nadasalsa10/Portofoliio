@@ -3,6 +3,64 @@
  * the Juna Kortüm template flow (Hero → Work → More Sites → About → Services → Process → Voices → Awards → Footer / Write).
  */
 
+export interface ProjectMockupScreen {
+  id: string;
+  labelEn: string;
+  labelId: string;
+  path: string;
+  src: string;
+  isLandscape?: boolean;
+}
+
+export const XENTRA_MOCKUP_SCREENS: ProjectMockupScreen[] = [
+  {
+    id: 'dashboard',
+    labelEn: 'Dashboard',
+    labelId: 'Dashboard',
+    path: 'xentra.warehouse/dashboard',
+    src: '/images/projects/xentra/dashboard.png',
+  },
+  {
+    id: 'login',
+    labelEn: 'Login Page',
+    labelId: 'Halaman Login',
+    path: 'xentra.warehouse/login',
+    src: '/images/projects/xentra/login.jpg',
+    isLandscape: true,
+  },
+];
+
+export const AL_AKBAR_MOBILE_SCREENS: ProjectMockupScreen[] = [
+  {
+    id: 'onboarding',
+    labelEn: 'Onboarding',
+    labelId: 'Onboarding',
+    path: 'alquranakbar.id/welcome',
+    src: '/images/projects/al-akbar/onboarding.png',
+  },
+  {
+    id: 'beranda',
+    labelEn: 'Home',
+    labelId: 'Beranda',
+    path: 'alquranakbar.id/home',
+    src: '/images/projects/al-akbar/beranda.png',
+  },
+  {
+    id: 'detail-pesanan',
+    labelEn: 'Order Detail',
+    labelId: 'Detail Pesanan',
+    path: 'alquranakbar.id/order',
+    src: '/images/projects/al-akbar/detail-pesanan.png',
+  },
+  {
+    id: 'pembayaran',
+    labelEn: 'QRIS Payment',
+    labelId: 'Pembayaran',
+    path: 'alquranakbar.id/payment',
+    src: '/images/projects/al-akbar/pembayaran.png',
+  },
+];
+
 export interface FeaturedWorkItem {
   id: string;
   name: string;
@@ -105,11 +163,11 @@ export const NADA_INFO = {
 export const FEATURED_WORKS: FeaturedWorkItem[] = [
   {
     id: 'xentra',
-    name: 'Xentra Stock',
+    name: 'CV Xentra Laundry Palembang',
     url: 'xentra.warehouse',
-    tagline: 'Warehouse stock management dashboard',
-    meta: 'Kerja Praktik UI/UX, 2026',
-    category: 'Kerja Praktik',
+    tagline: 'Manajemen Stock',
+    meta: 'KP Expo 2026',
+    category: 'KP Expo 2026',
     period: 'Sep – Nov 2026',
     role: 'UI/UX Designer · CV Xentra Mesin Laundry Palembang',
     description:
@@ -128,9 +186,9 @@ export const FEATURED_WORKS: FeaturedWorkItem[] = [
   },
   {
     id: 'alquran-akbar',
-    name: 'Al-Qur’an Akbar',
+    name: 'Museum Al-Qur’an Akbar Palembang',
     url: 'alquranakbar.id',
-    tagline: 'Religious tourism & online QRIS ticketing',
+    tagline: 'Pariwisata Religi Berbasis Informasi dan Tiket Online',
     meta: 'UI/UX & MDP Publication, 2026',
     category: 'Booking App',
     period: 'Okt 2025 – Jan 2026',
@@ -233,7 +291,7 @@ export const MORE_SITES: GallerySiteItem[] = [
     year: '2026',
     url: 'xentra.warehouse',
     summary: 'Dashboard manajemen stok gudang CV Xentra Palembang dengan alert low-stock & laporan Excel/PDF.',
-    image: '/images/juna/more_landscape_hills.jpg',
+    image: '/images/projects/xentra/dashboard.png',
     palette: ['#18362a', '#ffffff', '#e4f0e8'],
     layoutType: 'florilegium',
     headline: 'Track every item\nbefore it runs low',
@@ -247,7 +305,7 @@ export const MORE_SITES: GallerySiteItem[] = [
     year: '2026',
     url: 'flow.xentra.warehouse',
     summary: 'Perancangan alur stock-in/out otomatis, master data CSV, dan tampilan monitoring owner.',
-    image: '/images/juna/more_red_creative.jpg',
+    image: '/images/projects/xentra/login.jpg',
     palette: ['#faf8f7', '#181415', '#7c6f72'],
     layoutType: 'slatehouse',
     headline: 'Clarity that\nscales daily.',

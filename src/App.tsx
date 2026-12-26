@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import { getPortfolioCopy, type Lang } from './data/junaI18n';
 import type { FeaturedWorkItem, GallerySiteItem } from './data/junaPortfolio';
 import { JunaAboutAndServices } from './components/juna/JunaAboutAndServices';
+import { JunaAboutSection } from './components/juna/JunaAboutSection';
 import { JunaFooter } from './components/juna/JunaFooter';
 import { JunaHeroPortal } from './components/juna/JunaHeroPortal';
 import { JunaMoreSitesWall } from './components/juna/JunaMoreSitesWall';
@@ -11,6 +12,7 @@ import { JunaProcessSection } from './components/juna/JunaProcessSection';
 import { JunaToolsSection } from './components/juna/JunaToolsSection';
 import { JunaVoicesAndAwards } from './components/juna/JunaVoicesAndAwards';
 import { JunaWorkDetailModal } from './components/juna/JunaWorkDetailModal';
+import { JunaWorkShowcase } from './components/juna/JunaWorkShowcase';
 import { JunaWriteView } from './components/juna/JunaWriteView';
 
 const TONE_KEY = 'nada-juna-tone-v1';
@@ -137,8 +139,14 @@ export function App() {
         <JunaWriteView copy={copy.write} onBackHome={() => backHome('#top')} />
       ) : (
         <main className="relative z-10">
-          {/* Acts 1, 2 (Floating 3D Folders) & 3 (#work Featured Showcase) */}
-          <JunaHeroPortal
+          {/* Acts 1 & 2: 3D Avatar Hero + Floating 3D Folders */}
+          <JunaHeroPortal copy={copy} />
+
+          {/* 01 / About Me (#about) — Moved BEFORE Projects, with Airmail Bio Card & 3D Flip Portrait */}
+          <JunaAboutSection lang={lang} tone={tone} />
+
+          {/* Sticky 2-Column Featured Work Showcase (#work) */}
+          <JunaWorkShowcase
             lang={lang}
             copy={copy}
             onInspectWork={(w) => setSelectedWorkId(w.id)}
@@ -151,10 +159,10 @@ export function App() {
             onSelectSite={(s) => setSelectedSiteId(s.id)}
           />
 
-          {/* Curved Dome Arch + Word-Reveal About (#about) + Split-Word Glass Services (#services) */}
-          <JunaAboutAndServices about={copy.about} services={copy.services} />
+          {/* Curved Dome Arch + Split-Word Glass Services (#services) */}
+          <JunaAboutAndServices services={copy.services} />
 
-          {/* Dedicated Tech Stack & Tools Filterable Section (#tools) */}
+          {/* Dedicated Kinetic Tech Stack & Tools Section (#tools) */}
           <JunaToolsSection lang={lang} tone={tone} />
 
           {/* S-Curve SVG Spline Process Timeline (#goes) */}
