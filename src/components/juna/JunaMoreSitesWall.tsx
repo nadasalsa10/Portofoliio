@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MORE_SITES, type GallerySiteItem } from '../../data/junaPortfolio';
 import { GalleryCardSurface } from './ProjectMockupCanvas';
+import { VariableHoverText } from './VariableHoverText';
 
 interface JunaMoreSitesWallProps {
   onSelectSite: (site: GallerySiteItem) => void;
@@ -84,7 +85,7 @@ export function JunaMoreSitesWall({ onSelectSite }: JunaMoreSitesWallProps) {
     >
       <div className="mx-auto max-w-[1380px]">
         <h2 className="jk-mono mb-14 text-[clamp(36px,5vw,76px)] text-[var(--ink)] sm:mb-20">
-          More works I built
+          <VariableHoverText text="More works I built" radius={220} maxWeight={700} maxScaleX={1.06} />
         </h2>
 
         <div className="grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-9">

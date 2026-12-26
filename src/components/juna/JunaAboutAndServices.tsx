@@ -36,7 +36,6 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
   }, []);
 
   const activeK = hovered ? Math.max(k, 0.95) : k;
-  const iconWidthEm = activeK * 1.32;
   const textOpacity = 0.36 + activeK * 0.64;
 
   return (
@@ -44,11 +43,11 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
       ref={rowRef}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="grid min-h-[24vh] grid-cols-1 items-center gap-5 border-t border-[var(--line)] py-8 lg:grid-cols-[1fr_270px] lg:gap-10 lg:py-10"
+      className="grid min-h-[27vh] grid-cols-1 items-center gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-[clamp(28px,3vw,52px)]"
     >
-      {/* Giant Geist Mono Split-Word Title with Inline Frosted Pink 3D Glass Icon */}
+      {/* Exact Juna Borderless Split-Word Geist Mono Row with Inline Frosted Pink 3D Glass Tile */}
       <div
-        className="jk-mono flex flex-wrap items-center text-[clamp(36px,5.2vw,88px)] leading-[1.04] transition-opacity duration-200 lg:flex-nowrap lg:whitespace-nowrap"
+        className="jk-mono flex flex-wrap items-center text-[clamp(36px,5.6vw,96px)] leading-[1.12] tracking-[-0.065em] transition-opacity duration-200 lg:flex-nowrap lg:whitespace-nowrap"
         style={{ opacity: textOpacity, color: 'var(--ink)' }}
       >
         <span>{service.leftWord}</span>
@@ -58,11 +57,11 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
           aria-hidden="true"
           className="relative inline-flex shrink-0 items-center justify-center overflow-hidden align-middle transition-[width,margin] duration-300 ease-out"
           style={{
-            width: `${iconWidthEm.toFixed(3)}em`,
-            height: '0.96em',
-            marginLeft: activeK > 0.08 ? '0.24em' : '0.18em',
-            marginRight: activeK > 0.08 ? '0.24em' : '0.18em',
-            borderRadius: '0.14em',
+            width: `${(activeK * 1.38).toFixed(3)}em`,
+            height: '0.88em',
+            marginLeft: activeK > 0.08 ? '0.22em' : '0.16em',
+            marginRight: activeK > 0.08 ? '0.22em' : '0.16em',
+            borderRadius: '0.09em',
             opacity: clamp(activeK * 1.4, 0, 1),
           }}
         >
@@ -71,7 +70,7 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
             alt=""
             className="h-full w-full object-cover transition-transform duration-500 ease-out"
             style={{
-              transform: `scale(${(1.38 - activeK * 0.32).toFixed(3)})`,
+              transform: `scale(${(1.42 - activeK * 0.36).toFixed(3)})`,
             }}
           />
         </span>
@@ -79,8 +78,8 @@ function ServiceSplitRow({ service }: { service: ServiceRowItem }) {
         <span>{service.rightWord}</span>
       </div>
 
-      {/* Right Pricing/Stack & Description Column */}
-      <div className="text-[14.5px] leading-[1.5]">
+      {/* Exact Juna 270px Right Column (17px, line-height 1.45) */}
+      <div className="text-[17px] leading-[1.45]">
         <p className="font-medium text-[var(--ink)]">{service.priceLabel}</p>
         <p className="mt-1 text-[var(--muted)]">{service.description}</p>
       </div>
@@ -145,24 +144,24 @@ export function JunaAboutAndServices() {
       <section
         id="about"
         ref={aboutRef}
-        className="mx-auto max-w-[1380px] px-5 pb-28 pt-28 sm:px-8 lg:px-14 lg:pb-36 lg:pt-40"
+        className="mx-auto max-w-[1380px] px-5 pb-[130px] pt-[150px] sm:px-8 lg:px-14"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2.1fr] lg:gap-10">
           <div>
-            <p className="text-[16px] text-[var(--muted)]">About me</p>
+            <p className="text-[17px] font-normal text-[var(--muted)]">About me</p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-[0.9em]">
             {allWords.map((words, pIdx) => (
               <p
                 key={pIdx}
-                className="text-[clamp(24px,2.75vw,42px)] font-normal leading-[1.24] tracking-[-0.03em] text-[var(--ink)]"
+                className="text-[clamp(25px,2.8vw,44px)] font-normal leading-[1.25] tracking-[-0.03em] text-[var(--ink)]"
               >
                 {words.map((word, wIdx) => {
                   const threshold = runningIdx / Math.max(1, totalWords);
                   runningIdx += 1;
                   const lit = clamp((aboutProgress - threshold * 0.82) / 0.16, 0, 1);
-                  const opacity = 0.28 + lit * 0.72;
+                  const opacity = 0.3 + lit * 0.7;
                   return (
                     <span
                       key={`${pIdx}-${wIdx}`}
@@ -180,14 +179,14 @@ export function JunaAboutAndServices() {
         </div>
       </section>
 
-      {/* ================= WHAT I DO / SERVICES (#services) ================= */}
+      {/* ================= WHAT I DO / SERVICES (#services) — Exact Juna Borderless Rows ================= */}
       <section
         id="services"
-        className="mx-auto max-w-[1380px] border-t border-[var(--line)] px-5 pb-28 pt-16 sm:px-8 lg:px-14 lg:pb-36"
+        className="mx-auto max-w-[1380px] px-5 pb-16 pt-[110px] sm:px-8 lg:px-14"
       >
-        <p className="mb-10 text-[16px] text-[var(--muted)]">What I do</p>
+        <p className="mb-[4vh] text-[17px] font-normal text-[var(--muted)]">What I do</p>
 
-        <div className="border-b border-[var(--line)]">
+        <div>
           {SERVICES_LIST.map((service) => (
             <ServiceSplitRow key={service.id} service={service} />
           ))}

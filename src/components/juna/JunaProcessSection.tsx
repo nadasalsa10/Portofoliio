@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROCESS_STEPS } from '../../data/junaPortfolio';
+import { VariableHoverText } from './VariableHoverText';
 
 function clamp(v: number, min = 0, max = 1) {
   return Math.max(min, Math.min(max, v));
@@ -66,8 +67,8 @@ export function JunaProcessSection() {
       style={{ background: 'var(--screen-gradient)' }}
     >
       <div className="mx-auto max-w-[1380px]">
-        <h2 className="jk-mono text-[clamp(36px,5vw,76px)] text-[var(--ink)]">
-          How a project goes
+        <h2 className="jk-mono text-[clamp(36px,5vw,84px)] leading-[1.06] tracking-[-0.065em] text-[var(--ink)]">
+          <VariableHoverText text="How a project goes" radius={220} maxWeight={700} maxScaleX={1.06} />
         </h2>
 
         <div ref={trackRef} className="relative mt-16 lg:mt-24">
@@ -132,7 +133,7 @@ export function JunaProcessSection() {
               return (
                 <div
                   key={step.number}
-                  className="grid min-h-[54vh] grid-cols-1 items-center gap-8 lg:min-h-[68svh] lg:grid-cols-2 lg:gap-16"
+                  className="grid min-h-[480px] grid-cols-1 items-center gap-8 lg:h-[74svh] lg:grid-cols-2 lg:gap-16"
                 >
                   {/* Step Copy */}
                   <div
@@ -142,11 +143,11 @@ export function JunaProcessSection() {
                         : 'lg:order-2 lg:pl-8 lg:pr-24'
                     }`}
                   >
-                    <p className="text-[14.5px] text-[var(--muted)]">{step.timeframe}</p>
-                    <h3 className="jk-mono mt-3 text-[clamp(34px,4.2vw,62px)] text-[var(--ink)]">
-                      {step.title}
+                    <p className="text-[17px] text-[var(--muted)]">{step.timeframe}</p>
+                    <h3 className="jk-mono mb-[18px] mt-[8px] text-[clamp(34px,4.2vw,62px)] leading-[1.08] tracking-[-0.065em] text-[var(--ink)]">
+                      <VariableHoverText text={step.title} radius={190} maxWeight={680} maxScaleX={1.05} />
                     </h3>
-                    <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.6] text-[var(--muted)]">
+                    <p className="max-w-[460px] text-[18px] leading-[1.55] text-[var(--muted)]">
                       {step.description}
                     </p>
                   </div>
@@ -161,11 +162,11 @@ export function JunaProcessSection() {
                     }`}
                   >
                     <div className="relative inline-block">
-                      <span className="jk-mono block text-[clamp(120px,18vw,290px)] leading-none text-[var(--ink)] opacity-[0.10]">
+                      <span className="jk-mono block text-[clamp(150px,19vw,320px)] leading-[0.8] tracking-[-0.05em] text-[var(--ink)] opacity-[0.09]">
                         {step.number}
                       </span>
                       <span
-                        className="jk-mono pointer-events-none absolute inset-0 block text-[clamp(120px,18vw,290px)] leading-none text-[var(--ink)] opacity-[0.38]"
+                        className="jk-mono pointer-events-none absolute inset-0 block text-[clamp(150px,19vw,320px)] leading-[0.8] tracking-[-0.05em] text-[var(--ink)] opacity-[0.35]"
                         style={{
                           clipPath: `inset(${((1 - fillP) * 100).toFixed(1)}% 0 0 0)`,
                         }}

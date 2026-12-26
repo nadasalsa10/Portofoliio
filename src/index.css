@@ -9,6 +9,9 @@
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.7s ease, color 0.7s ease;
   }
 
@@ -19,7 +22,6 @@
     background-attachment: fixed;
     color: var(--ink);
     overflow-x: clip;
-    selection-color: var(--accent-text);
   }
 
   ::selection {
@@ -33,7 +35,7 @@
   }
 }
 
-/* Signature Juna Geist Mono tight light display typography */
+/* Exact Juna Geist Mono tight light display typography */
 .jk-mono {
   font-family: var(--font-mono);
   font-weight: 300;
@@ -41,27 +43,37 @@
   line-height: 1.06;
 }
 
-/* Subtle Architectural Vertical Hairline Grid Rules (.rules) */
+/* Exact Juna 4 vertical hairline architectural grid lines at 20%, 40%, 60%, 80% */
 .jk-rules {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 0 32px;
 }
 
 .jk-rules > span {
-  border-right: 1px solid var(--line);
-  opacity: 0.55;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  opacity: 0.5;
 }
 
-.jk-rules > span:last-child {
-  border-right: none;
+.jk-rules > span:nth-child(1) {
+  left: 20%;
+}
+.jk-rules > span:nth-child(2) {
+  left: 40%;
+}
+.jk-rules > span:nth-child(3) {
+  left: 60%;
+}
+.jk-rules > span:nth-child(4) {
+  left: 80%;
 }
 
-/* Subtle Tactile Film Grain Overlay (.grain) */
+/* Exact Juna Subtle Tactile Film Grain Overlay (.grain) */
 .jk-grain {
   position: fixed;
   inset: 0;
@@ -71,26 +83,69 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
 }
 
-/* Juna Primary CTA Button with Rising Accent Curtain Fill (.cta) */
+/* Exact Juna Hero `.go` Button — height 46px, padding 0 19px, double-text vertical slide hover */
+.jk-go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 19px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--ink-invert);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.jk-go-track {
+  position: relative;
+  display: block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.jk-go-track > span {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.jk-go:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.jk-go:hover .jk-go-track > span {
+  transform: translateY(-100%);
+}
+
+/* Exact Juna `.cta` Button (Footer & Write) — height 48px, padding 0 20px, rising accent curtain */
 .jk-cta {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 22px;
+  height: 48px;
+  padding: 0 20px;
   border-radius: 8px;
   background: var(--ink);
   color: var(--ink-invert);
   font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
   overflow: hidden;
   cursor: pointer;
   border: none;
-  transition: transform 0.25s var(--ease-juna), color 0.32s ease;
+  transition: color 0.35s ease;
 }
 
 .jk-cta::before {
@@ -99,7 +154,7 @@
   inset: 0;
   background: var(--accent);
   transform: translateY(102%);
-  transition: transform 0.36s var(--ease-juna);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
   z-index: 0;
 }
 
@@ -109,7 +164,6 @@
 
 .jk-cta:hover {
   color: var(--accent-text);
-  transform: translateY(-1px);
 }
 
 .jk-cta > * {
@@ -117,28 +171,27 @@
   z-index: 1;
 }
 
-/* Top Bar Tone Switcher Button (.tone) */
+/* Exact Juna Top Bar Tone Switcher Button (.tone) */
 .jk-tone-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 66px;
+  min-width: 62px;
   height: 36px;
-  padding: 0 14px;
+  padding: 0 13px;
   border-radius: 7px;
   border: 1px solid var(--line);
-  background: transparent;
+  background: none;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
 .jk-tone-btn:hover {
-  border-color: var(--accent);
-  background: var(--glass-surface);
+  border-color: currentColor;
 }
 
 /* Curved Dome Sweep into About section */
@@ -164,20 +217,20 @@
 @keyframes floatSlow {
   0%,
   100% {
-    transform: translateY(0px) rotate(var(--r0, -10deg));
+    transform: translateY(0px) rotate(-6deg);
   }
   50% {
-    transform: translateY(-14px) rotate(var(--r1, -5deg));
+    transform: translateY(-13px) rotate(-2deg);
   }
 }
 
 @keyframes floatSlowAlt {
   0%,
   100% {
-    transform: translateY(0px) rotate(var(--r0, 8deg));
+    transform: translateY(0px) rotate(5deg);
   }
   50% {
-    transform: translateY(12px) rotate(var(--r1, 13deg));
+    transform: translateY(12px) rotate(9deg);
   }
 }
 

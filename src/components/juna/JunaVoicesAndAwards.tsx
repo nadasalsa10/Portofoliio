@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Star } from '@phosphor-icons/react';
 import { AWARDS_LIST, VOICES_LIST } from '../../data/junaPortfolio';
+import { VariableHoverText } from './VariableHoverText';
 
 /**
  * Exact Juna `.voices` (3-portrait expanding flex accordion + 5 stars + quote)
@@ -79,22 +80,22 @@ export function JunaVoicesAndAwards() {
         id="awards"
         className="mx-auto max-w-[1380px] px-5 pb-28 pt-16 sm:px-8 lg:px-14 lg:pb-36"
       >
-        <h2 className="jk-mono mb-14 text-[clamp(36px,5vw,76px)] text-[var(--ink)] sm:mb-20">
-          Awards &amp; Honors
+        <h2 className="jk-mono mb-14 text-[clamp(36px,5vw,84px)] leading-[1.06] tracking-[-0.065em] text-[var(--ink)] sm:mb-20">
+          <VariableHoverText text="Awards & Honors" radius={220} maxWeight={700} maxScaleX={1.06} />
         </h2>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           {AWARDS_LIST.map((row) => {
             const inner = (
-              <div className="group grid grid-cols-1 items-baseline gap-2 py-5 transition-colors sm:grid-cols-[110px_1.5fr_1fr_1fr] sm:gap-6 sm:py-6">
-                <span className="text-[14.5px] text-[var(--muted)]">{row.year}</span>
-                <span className="jk-mono text-[clamp(24px,2.7vw,40px)] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+              <div className="group grid grid-cols-1 items-baseline gap-2 py-5 transition-colors sm:grid-cols-[110px_1.6fr_1fr_1fr] sm:gap-6 sm:py-6">
+                <span className="text-[17px] text-[var(--muted)]">{row.year}</span>
+                <span className="jk-mono text-[clamp(26px,3.2vw,48px)] tracking-[-0.065em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                   {row.title}
                 </span>
-                <span className="text-[14.5px] text-[var(--muted)]">{row.organization}</span>
-                <span className="inline-flex items-center gap-1 text-[14.5px] font-medium text-[var(--ink)] sm:justify-end">
+                <span className="text-[17px] text-[var(--muted)]">{row.organization}</span>
+                <span className="inline-flex items-center gap-1 text-[17px] font-medium text-[var(--ink)] sm:justify-end">
                   <span>{row.project}</span>
-                  {row.href && <ArrowUpRight size={14} className="text-[var(--accent)]" aria-hidden="true" />}
+                  {row.href && <ArrowUpRight size={15} className="text-[var(--accent)]" aria-hidden="true" />}
                 </span>
               </div>
             );

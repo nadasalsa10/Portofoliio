@@ -85,9 +85,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen text-[var(--ink)]">
-      {/* Exact Juna Architectural Vertical Hairline Grid Lines (.rules) */}
+      {/* Exact Juna 4 Vertical Hairline Grid Lines at 20%, 40%, 60%, 80% (.rules) */}
       <div aria-hidden="true" className="jk-rules">
-        <span />
         <span />
         <span />
         <span />
